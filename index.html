@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="et">
 <head>
@@ -6,14 +5,13 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#f6f8fc">
-    <meta name="description"
-          content="ÕpiLab – digitaalsed õppematerjalid ja interaktiivsed ülesanded.">
+    <meta name="theme-color" content="#f7f8fc">
 
     <title>ÕpiLab – digitaalne õppekeskkond</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
@@ -23,159 +21,239 @@
 
 <body>
 
+    <!-- HEADER -->
+
     <header class="header">
         <div class="header-inner">
 
-            <a class="brand" href="./">
-                <div class="logo">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.7"
-                         stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2"/>
-                        <path d="M12 7c3-3 7-3 10-2v14c-3-1-7-1-10 2"/>
-                        <path d="M12 7v14"/>
-                    </svg>
-                </div>
-
-                <span>Õpi<span class="brand-accent">Lab</span></span>
+            <a href="./" class="brand">
+                Õpi<span>Lab</span>
             </a>
 
-            <span class="header-label">Õppekeskkond</span>
+            <span class="header-text">
+                Digitaalne õppekeskkond
+            </span>
 
         </div>
     </header>
 
+
     <main class="container">
 
-        <section class="hero">
-            <span class="eyebrow">DIGITAALNE ÕPPEKESKKOND</span>
+        <!-- HERO -->
 
-            <h1>Õpime koos!</h1>
+        <section class="hero">
+
+            <div class="hero-decoration decoration-left"
+                 aria-hidden="true">
+                <span>+</span>
+                <span>×</span>
+                <span>÷</span>
+            </div>
+
+            <div class="hero-decoration decoration-right"
+                 aria-hidden="true">
+                <span>π</span>
+                <span>√</span>
+                <span>%</span>
+            </div>
+
+            <div class="hero-content">
+
+                <h1>Õpi, harjuta, avasta!</h1>
+
+                <p>
+                    Interaktiivsed ülesanded õppimiseks
+                    omas tempos.
+                </p>
+
+                <a href="#materials" class="hero-button">
+                    Leia ülesanne
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FILTERS -->
+
+        <section id="materials" class="materials">
+
+            <h2>Leia ülesanne</h2>
+
+            <p class="section-description">
+                Vali õppeaine ja klass, et leida sobivad ülesanded.
+            </p>
+
+            <div class="filter-group">
+
+                <h3 id="subject-label">1. Vali õppeaine</h3>
+
+                <div id="subject-buttons"
+                     class="filter-buttons"></div>
+
+                <select id="subject-select"
+                        class="mobile-select"
+                        aria-labelledby="subject-label">
+                </select>
+
+            </div>
+
+            <div class="filter-group">
+
+                <h3 id="grade-label">2. Vali klass</h3>
+
+                <div id="grade-buttons"
+                     class="filter-buttons"></div>
+
+                <select id="grade-select"
+                        class="mobile-select"
+                        aria-labelledby="grade-label">
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASKS -->
+
+        <section id="results" class="results" hidden>
+
+            <div class="results-header">
+
+                <h2 id="results-title"></h2>
+
+                <span id="results-count"
+                      class="results-count"
+                      aria-live="polite">
+                </span>
+
+            </div>
+
+            <div id="task-list" class="task-list"></div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="about">
+
+            <h2>ÕpiLabist</h2>
 
             <p>
-                Vali õppeaine ja klass ning
-                alusta õppimist omas tempos.
+                ÕpiLab on digitaalne õppekeskkond,
+                kus saad harjutada tunnis õpitut,
+                kinnistada teadmisi ja lahendada
+                interaktiivseid ülesandeid.
             </p>
-        </section>
 
-        <section class="selection-section">
+            <div class="access-info">
 
-            <h2 class="section-title">
-                <span class="step-number">01</span>
-                Vali õppeaine
-            </h2>
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-            <div class="subject-grid">
+                    <rect x="4" y="10"
+                          width="16" height="12" rx="3"/>
 
-                <button class="subject-card active"
-                        type="button"
-                        data-subject="matemaatika"
-                        aria-pressed="true">
-
-                    <div class="subject-icon">
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.7"
-                             stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="5" y="2" width="14" height="20" rx="3"/>
-                            <path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/>
-                        </svg>
-                    </div>
-
-                    <div class="subject-info">
-                        <h3>Matemaatika</h3>
-                        <p>Ülesanded ja harjutused</p>
-                    </div>
-
-                    <div class="selected-icon">
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2.5">
-                            <path d="m6 12 4 4 8-8"/>
-                        </svg>
-                    </div>
-
-                </button>
-
-            </div>
-
-        </section>
-
-        <section class="selection-section">
-
-            <h2 class="section-title">
-                <span class="step-number">02</span>
-                Vali klass
-            </h2>
-
-            <div class="class-grid" id="class-grid">
-                <!-- Klassid lisatakse JavaScripti abil -->
-            </div>
-
-            <noscript>
-                <p>Palun luba brauseris JavaScript.</p>
-            </noscript>
-
-        </section>
-
-        <section class="info-panel">
-
-            <div class="info-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.7"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="10" width="16" height="12" rx="3"/>
                     <path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/>
-                </svg>
-            </div>
 
-            <div>
-                <h3>Ülesannete avamine</h3>
+                </svg>
+
                 <p>
-                    Ülesande avamiseks sisesta õpetaja antud kood.
-                    Sisselogimine ei ole vajalik.
+                    Ülesande avamiseks kasuta õpetaja antud koodi.
                 </p>
+
             </div>
 
         </section>
 
     </main>
 
+
+    <!-- FOOTER -->
+
     <footer class="footer">
-        <p>© <span id="year">2026</span> ÕpiLab</p>
-        <p>Õppimine omas tempos.</p>
+
+        <div class="footer-inner">
+            <span>© <span id="year"></span> ÕpiLab</span>
+            <span>Õppimine omas tempos.</span>
+        </div>
+
     </footer>
 
-    <dialog id="class-dialog" class="class-dialog">
+
+    <!-- ACCESS CODE WINDOW -->
+
+    <dialog id="access-dialog" class="access-dialog"
+            aria-labelledby="dialog-title">
 
         <div class="dialog-content">
 
             <button type="button"
-                    class="close-button"
                     id="close-dialog"
+                    class="close-button"
                     aria-label="Sulge">
                 &times;
             </button>
 
-            <div class="dialog-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.7"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 7v5l3 2"/>
+            <div class="dialog-icon" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="4" y="10"
+                          width="16" height="12" rx="3"/>
+
+                    <path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/>
+
                 </svg>
+
             </div>
 
             <h2 id="dialog-title"></h2>
 
-            <p>
-                Selle klassi ülesanded lisatakse peagi.
-                Proovi hiljem uuesti!
+            <p class="dialog-description">
+                Sisesta õpetaja antud ligipääsukood.
             </p>
 
-            <button type="button"
-                    class="primary-button"
-                    id="back-button">
-                Tagasi avalehele
-            </button>
+            <form id="access-form">
+
+                <label for="access-code">
+                    Ligipääsukood
+                </label>
+
+                <input type="password"
+                       id="access-code"
+                       placeholder="Sisesta kood"
+                       autocomplete="off"
+                       autocapitalize="off"
+                       spellcheck="false"
+                       required>
+
+                <p id="access-message"
+                   class="access-message"
+                   role="status"></p>
+
+                <button type="submit"
+                        class="primary-button">
+
+                    Ava ülesanne
+
+                </button>
+
+            </form>
 
         </div>
 
