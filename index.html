@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f6f8fc">
+    <meta name="description"
+          content="ÕpiLab – digitaalsed õppematerjalid ja interaktiivsed ülesanded.">
+
+    <title>ÕpiLab – digitaalne õppekeskkond</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+
+            <a class="brand" href="./">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2"/>
+                        <path d="M12 7c3-3 7-3 10-2v14c-3-1-7-1-10 2"/>
+                        <path d="M12 7v14"/>
+                    </svg>
+                </div>
+
+                <span>Õpi<span class="brand-accent">Lab</span></span>
+            </a>
+
+            <span class="header-label">Õppekeskkond</span>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">DIGITAALNE ÕPPEKESKKOND</span>
+
+            <h1>Õpime koos!</h1>
+
+            <p>
+                Vali õppeaine ja klass ning
+                alusta õppimist omas tempos.
+            </p>
+        </section>
+
+        <section class="selection-section">
+
+            <h2 class="section-title">
+                <span class="step-number">01</span>
+                Vali õppeaine
+            </h2>
+
+            <div class="subject-grid">
+
+                <button class="subject-card active"
+                        type="button"
+                        data-subject="matemaatika"
+                        aria-pressed="true">
+
+                    <div class="subject-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="2" width="14" height="20" rx="3"/>
+                            <path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/>
+                        </svg>
+                    </div>
+
+                    <div class="subject-info">
+                        <h3>Matemaatika</h3>
+                        <p>Ülesanded ja harjutused</p>
+                    </div>
+
+                    <div class="selected-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 12 4 4 8-8"/>
+                        </svg>
+                    </div>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="selection-section">
+
+            <h2 class="section-title">
+                <span class="step-number">02</span>
+                Vali klass
+            </h2>
+
+            <div class="class-grid" id="class-grid">
+                <!-- Klassid lisatakse JavaScripti abil -->
+            </div>
+
+            <noscript>
+                <p>Palun luba brauseris JavaScript.</p>
+            </noscript>
+
+        </section>
+
+        <section class="info-panel">
+
+            <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="10" width="16" height="12" rx="3"/>
+                    <path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3>Ülesannete avamine</h3>
+                <p>
+                    Ülesande avamiseks sisesta õpetaja antud kood.
+                    Sisselogimine ei ole vajalik.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© <span id="year">2026</span> ÕpiLab</p>
+        <p>Õppimine omas tempos.</p>
+    </footer>
+
+    <dialog id="class-dialog" class="class-dialog">
+
+        <div class="dialog-content">
+
+            <button type="button"
+                    class="close-button"
+                    id="close-dialog"
+                    aria-label="Sulge">
+                &times;
+            </button>
+
+            <div class="dialog-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+
+            <h2 id="dialog-title"></h2>
+
+            <p>
+                Selle klassi ülesanded lisatakse peagi.
+                Proovi hiljem uuesti!
+            </p>
+
+            <button type="button"
+                    class="primary-button"
+                    id="back-button">
+                Tagasi avalehele
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+</html>
