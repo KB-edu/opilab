@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>ÕpiLab – testülesanne</title>
+
+    <script src="config.js"></script>
+
+    <style>
+        :root {
+            --primary: #7955cb;
+            --background: #f7f8fc;
+            --text: #302740;
+            --muted: #716b80;
+            --border: #e7e4ef;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 24px;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.4;
+        }
+
+        h1 {
+            font-size: 27px;
+        }
+
+        p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input:not([type="radio"]) {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .instructions {
+            background: #eee7ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .work-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 18px;
+        }
+
+        .work-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        #timer {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        #departures {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .progress {
+            height: 8px;
+            background: #eee7ff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--primary);
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .option:has(input:checked) {
+            background: #eee7ff;
+            border-color: #bba5eb;
+        }
+
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        .warning {
+            background: #fff0d5;
+            color: #805d20;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .success {
+            text-align: center;
+            background: #dff3eb;
+            padding: 24px;
+            border-radius: 16px;
+        }
+
+        .message {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        #save-status {
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 16px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="./">ÕpiLab</a>
+</header>
+
+<main>
+
+    <!-- TÖÖ ALUSTAMINE -->
+
+    <section id="start-screen" class="card">
+
+        <p>Matemaatika · 5. klass · TEST</p>
+
+        <h1>Geomeetrilised kujundid</h1>
+
+        <div class="instructions">
+            <strong>Enne alustamist</strong><br>
+
+            Ajalimiit: 20 minutit<br>
+            Küsimuste arv: 3<br>
+            Lubatud katsete arv: 1<br><br>
+
+            Kolmandal lehelt lahkumisel
+            lõpetatakse töö automaatselt.
+
+            Tulemused on nähtavad ainult õpetajale.
+        </div>
+
+        <form id="start-form">
+
+            <label for="access-code">
+                Ülesande ligipääsukood
+            </label>
+
+            <input id="access-code"
+                   type="password"
+                   autocomplete="off"
+                   required>
+
+            <label for="student-code">
+                Õpilase kood
+            </label>
+
+            <input id="student-code"
+                   type="text"
+                   placeholder="Nt R7K29"
+                   autocomplete="off"
+                   autocapitalize="characters"
+                   maxlength="5"
+                   required>
+
+            <button id="start-button" type="submit">
+                Alusta tööd
+            </button>
+
+        </form>
+
+        <p id="start-message"
+           class="message"
+           role="status"></p>
+
+    </section>
+
+
+    <!-- ÜLESANDED -->
+
+    <section id="work-screen" hidden>
+
+        <div class="work-header">
+
+            <div class="work-info">
+
+                <div>
+                    <strong>Aega jäänud</strong>
+
+                    <div id="departures">
+                        Lehelt lahkumised: 0/3
+                    </div>
+                </div>
+
+                <div id="timer">20:00</div>
+
+            </div>
+
+            <div class="progress">
+                <div id="progress-bar"></div>
+            </div>
+
+            <p id="save-status" role="status"></p>
+
+        </div>
+
+        <div id="warning"
+             class="warning"
+             role="alert"
+             hidden></div>
+
+        <div id="questions"></div>
+
+        <section class="card">
+
+            <button id="submit-button">
+                Esita töö õpetajale
+            </button>
+
+            <button id="retry-button"
+                    style="margin-top: 12px"
+                    hidden>
+                Proovi uuesti salvestada
+            </button>
+
+        </section>
+
+    </section>
+
+
+    <!-- TÖÖ LÕPETAMINE -->
+
+    <section id="finish-screen" class="card" hidden>
+
+        <div class="success">
+
+            <h2>Töö on lõpetatud!</h2>
+
+            <p id="finish-message"></p>
+
+        </div>
+
+        <p>
+            Õigeid vastuseid, punktisummat
+            ja hinnet ei kuvata.
+        </p>
+
+        <a href="./">Tagasi avalehele</a>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    const STORAGE_KEY = "opilab-demo-attempt-v1";
+
+    const $ = id => document.getElementById(id);
+
+    let state = null;
+
+    let saving = false;
+    let pending = false;
+
+
+    // SUPABASE API
+
+    async function rpc(functionName, parameters) {
+
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/rpc/${functionName}`,
+            {
+                method: "POST",
+
+                headers: {
+                    "apikey": SUPABASE_PUBLISHABLE_KEY,
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(parameters),
+
+                keepalive: true
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Ühenduse viga."
+            );
+        }
+
+        return data;
+    }
+
+
+    // AJUTINE SALVESTAMINE BRAUSERIS
+
+    function persist() {
+        sessionStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(state)
+        );
+    }
+
+
+    // TÖÖ ALUSTAMINE
+
+    $("start-form").addEventListener(
+        "submit",
+        async event => {
+
+            event.preventDefault();
+
+            $("start-button").disabled = true;
+            $("start-message").textContent =
+                "Ühendamine...";
+
+            try {
+
+                const data = await rpc(
+                    "opilab_demo_start",
+                    {
+                        p_code: $("access-code")
+                            .value.trim().toUpperCase(),
+
+                        p_student: $("student-code")
+                            .value.trim().toUpperCase()
+                    }
+                );
+
+                state = {
+                    token: data.token,
+                    questions: data.questions,
+                    answers: {},
+                    departures: 0,
+                    revision: 0,
+
+                    deadline:
+                        Date.now() + data.remaining,
+
+                    finish: false
+                };
+
+                persist();
+
+                $("start-form").reset();
+                showWork();
+
+            } catch (error) {
+
+                $("start-message").textContent =
+                    error.message;
+
+            } finally {
+
+                $("start-button").disabled = false;
+
+            }
+
+        }
+    );
+
+
+    // KÜSIMUSTE KUVAMINE
+
+    function showWork() {
+
+        $("start-screen").hidden = true;
+        $("work-screen").hidden = false;
+
+        $("questions").replaceChildren();
+
+        state.questions.forEach(
+            (question, index) => {
+
+                const card =
+                    document.createElement("section");
+
+                card.className = "card";
+
+                const title =
+                    document.createElement("h3");
+
+                title.textContent =
+                    `${index + 1}. ${question.text}`;
+
+                card.appendChild(title);
+
+                question.options.forEach(option => {
+
+                    const label =
+                        document.createElement("label");
+
+                    label.className = "option";
+
+                    const input =
+                        document.createElement("input");
+
+                    input.type = "radio";
+                    input.name = question.id;
+                    input.value = option;
+
+                    input.checked =
+                        state.answers[question.id]
+                        === option;
+
+                    input.addEventListener(
+                        "change",
+                        () => {
+
+                            if (state.finish) return;
+
+                            if (Date.now() >= state.deadline) {
+                                finishWork();
+                                return;
+                            }
+
+                            state.answers[question.id] =
+                                option;
+
+                            state.revision++;
+
+                            persist();
+                            updateProgress();
+                            sync();
+
+                        }
+                    );
+
+                    const text =
+                        document.createElement("span");
+
+                    text.textContent = option;
+
+                    label.append(input, text);
+                    card.appendChild(label);
+
+                });
+
+                $("questions").appendChild(card);
+
+            }
+        );
+
+        updateProgress();
+        updateWarning();
+
+        setLocked(state.finish);
+        updateTimer();
+    }
+
+
+    // PROGRESS
+
+    function updateProgress() {
+
+        if (!state) return;
+
+        const answered =
+            Object.keys(state.answers).length;
+
+        const total = state.questions.length;
+
+        $("progress-bar").style.width =
+            `${answered / total * 100}%`;
+    }
+
+
+    // AJALIMIIT
+
+    function updateTimer() {
+
+        if (!state) return;
+
+        const remaining = Math.max(
+            0,
+            Math.ceil(
+                (state.deadline - Date.now()) / 1000
+            )
+        );
+
+        const minutes = Math.floor(remaining / 60);
+        const seconds = remaining % 60;
+
+        $("timer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        $("timer").style.color =
+            remaining <= 60 ? "#c0392b" : "#7955cb";
+
+        if (remaining === 0 && !state.finish) {
+            finishWork();
+        }
+    }
+
+    setInterval(updateTimer, 500);
+
+
+    // LEHELT LAHKUMINE
+
+    function updateWarning() {
+
+        $("departures").textContent =
+            `Lehelt lahkumised: ${state.departures}/3`;
+
+        if (state.departures === 0) return;
+
+        $("warning").hidden = false;
+
+        if (state.departures === 1) {
+
+            $("warning").textContent =
+                "Hoiatus 1/3. Ära lahku töö ajal lehelt.";
+
+        } else if (state.departures === 2) {
+
+            $("warning").textContent =
+                "Hoiatus 2/3. Järgmisel lahkumisel " +
+                "lõpetatakse töö automaatselt.";
+
+        } else {
+
+            $("warning").textContent =
+                "Lubatud lahkumiste arv on täis.";
+
+        }
+    }
+
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!state) return;
+
+            if (document.hidden && !state.finish) {
+
+                if (Date.now() >= state.deadline) {
+                    finishWork();
+                    return;
+                }
+
+                state.departures = Math.min(
+                    3,
+                    state.departures + 1
+                );
+
+                state.revision++;
+
+                if (state.departures >= 3) {
+                    state.finish = true;
+                    setLocked(true);
+                }
+
+                persist();
+                updateWarning();
+                sync();
+
+            } else if (!document.hidden) {
+
+                updateTimer();
+
+                if (state) sync();
+
+            }
+
+        }
+    );
+
+
+    // VASTUSTE SALVESTAMINE
+
+    async function sync() {
+
+        if (!state) return;
+
+        pending = true;
+
+        if (saving) return;
+
+        saving = true;
+
+        try {
+
+            while (pending && state) {
+
+                pending = false;
+
+                $("save-status").textContent =
+                    "Salvestamine...";
+
+                const data = await rpc(
+                    "opilab_demo_save",
+                    {
+                        p_token: state.token,
+                        p_answers: state.answers,
+                        p_departures: state.departures,
+                        p_revision: state.revision,
+                        p_finish: state.finish
+                    }
+                );
+
+                if (data.finished) {
+
+                    showFinish(data.reason);
+                    return;
+
+                }
+
+                state.deadline =
+                    Date.now() + Number(data.remaining);
+
+                state.departures = Math.max(
+                    state.departures,
+                    data.departures
+                );
+
+                persist();
+
+                updateWarning();
+
+                $("save-status").textContent =
+                    "Vastused on salvestatud.";
+
+                $("retry-button").hidden = true;
+
+            }
+
+        } catch (error) {
+
+            $("save-status").textContent =
+                "Salvestamine ebaõnnestus. " +
+                "Kontrolli internetiühendust. " +
+                error.message;
+
+            $("retry-button").hidden = false;
+
+        } finally {
+
+            saving = false;
+
+        }
+    }
+
+
+    // TÖÖ LÕPETAMINE
+
+    function setLocked(locked) {
+
+        document.querySelectorAll(
+            '#questions input[type="radio"]'
+        ).forEach(input => {
+            input.disabled = locked;
+        });
+
+        $("submit-button").disabled = locked;
+    }
+
+
+    function finishWork() {
+
+        if (!state || state.finish) return;
+
+        state.finish = true;
+        state.revision++;
+
+        persist();
+        setLocked(true);
+        sync();
+    }
+
+
+    $("submit-button").addEventListener(
+        "click",
+        () => {
+
+            if (confirm(
+                "Kas soovid töö õpetajale esitada?"
+            )) {
+                finishWork();
+            }
+
+        }
+    );
+
+
+    $("retry-button").addEventListener(
+        "click",
+        sync
+    );
+
+    window.addEventListener("online", sync);
+
+
+    function showFinish(reason) {
+
+        const messages = {
+
+            submitted:
+                "Sinu töö on edukalt esitatud.",
+
+            time_limit:
+                "Ajalimiit on lõppenud. " +
+                "Salvestatud vastused on esitatud.",
+
+            page_exit:
+                "Lubatud lehelt lahkumiste arv " +
+                "on ületatud. Töö on esitatud."
+
+        };
+
+        $("finish-message").textContent =
+            messages[reason] || "Töö on esitatud.";
+
+        $("work-screen").hidden = true;
+        $("finish-screen").hidden = false;
+
+        sessionStorage.removeItem(STORAGE_KEY);
+
+        state = null;
+        pending = false;
+    }
+
+
+    // TAASTAMINE PÄRAST LEHE VÄRSKENDAMIST
+
+    try {
+
+        const saved =
+            sessionStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+
+            state = JSON.parse(saved);
+
+            if (
+                Date.now() >
+                state.deadline + 20 * 60 * 1000
+            ) {
+
+                sessionStorage.removeItem(STORAGE_KEY);
+                state = null;
+
+            } else {
+
+                showWork();
+                sync();
+
+            }
+        }
+
+    } catch (error) {
+
+        sessionStorage.removeItem(STORAGE_KEY);
+        state = null;
+
+        $("start-screen").hidden = false;
+        $("work-screen").hidden = true;
+
+    }
+
+</script>
+
+</body>
+</html>
