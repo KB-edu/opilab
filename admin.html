@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="et">
 <head>
@@ -420,11 +419,21 @@
 
                 <h2>Õpilaste tulemused</h2>
 
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            
                 <button
                     id="refreshButton"
                     class="secondary">
                     Värskenda
                 </button>
+            
+                <button
+                    id="exportButton"
+                    class="primary">
+                    Ekspordi CSV
+                </button>
+            
+            </div>
 
             </div>
 
@@ -805,8 +814,154 @@
             }
         }
     }
-
-
+    
+    // Tulemuste eksport CSV-failina.
+    
+    async function exportResults() {
+    
+        if (!accessToken || Date.now() >= expiresAt) {
+            await logout("Sessioon on aegunud.");
+            return;
+        }
+    
+        const currentToken = accessToken;
+    
+        $("exportButton").disabled = true;
+        $("exportButton").textContent = "Ekspordin...";
+    
+        try {
+    
+            const results = await api(
+                "/rest/v1/rpc/opilab_teacher_results",
+                {},
+                currentToken
+            );
+    
+            if (accessToken !== currentToken ||
+                Date.now() >= expiresAt) {
+                return;
+            }
+    
+            if (!Array.isArray(results) || !results.length) {
+                $("statusMessage").textContent =
+                    "Eksportimiseks puuduvad tulemused.";
+                return;
+            }
+    
+            const headers = [
+                "Õpilase kood",
+                "Punktid",
+                "Maksimum",
+                "Sooritusprotsent",
+                "Hinne",
+                "Kulunud aeg (min)",
+                "Lehelt lahkumised",
+                "Staatus",
+                "Esitamise aeg"
+            ];
+    
+            const statuses = {
+                submitted: "Esitatud",
+                time_limit: "Ajalimiit",
+                page_exit: "Automaatne lõpetamine"
+            };
+    
+            const rows = results.map(r => [
+    
+                r.student_code,
+                r.points,
+                r.max_points,
+                String(r.percentage).replace(".", ","),
+                r.grade,
+                String(r.duration_minutes).replace(".", ","),
+                r.departures,
+                statuses[r.reason] || "Muu",
+    
+                new Date(r.finished_at).toLocaleString(
+                    "et-EE",
+                    { timeZone: "Europe/Tallinn" }
+                )
+    
+            ]);
+    
+            function escapeCSV(value) {
+    
+                let text = String(value ?? "");
+    
+                // Kaitse Exceli valemite eest.
+    
+                if (/^\s*[=+\-@]/.test(text) ||
+                    /^[\t\r\n]/.test(text)) {
+                    text = "'" + text;
+                }
+    
+                return '"' +
+                    text.replace(/"/g, '""') +
+                    '"';
+            }
+    
+            const csv = [headers, ...rows]
+                .map(row => row.map(escapeCSV).join(";"))
+                .join("\r\n");
+    
+            const blob = new Blob(
+                ["\uFEFF", csv],
+                { type: "text/csv;charset=utf-8;" }
+            );
+    
+            const url = URL.createObjectURL(blob);
+    
+            const link = document.createElement("a");
+    
+            const date = new Date().toLocaleDateString(
+                "sv-SE",
+                { timeZone: "Europe/Tallinn" }
+            );
+    
+            link.href = url;
+    
+            link.download =
+                "OpiLab_tulemused_" + date + ".csv";
+    
+            document.body.appendChild(link);
+    
+            link.click();
+            link.remove();
+    
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+    
+            $("statusMessage").textContent =
+                "CSV-fail on loodud.";
+    
+        } catch (error) {
+    
+            if (accessToken !== currentToken) return;
+    
+            if (error.status === 401 ||
+                error.status === 403) {
+    
+                await logout("Ligipääs puudub.");
+    
+            } else {
+    
+                $("statusMessage").textContent =
+                    "Ekspordi viga: " + error.message;
+    
+            }
+    
+        } finally {
+    
+            $("exportButton").disabled = false;
+            $("exportButton").textContent = "Ekspordi CSV";
+    
+        }
+    }
+    
+    $("exportButton").addEventListener(
+        "click",
+        exportResults
+    );
+    
     // Nupud.
 
     $("loginButton").addEventListener(
