@@ -432,6 +432,12 @@
                     class="primary">
                     Ekspordi CSV
                 </button>
+
+                <button
+                    id="deleteAllButton"
+                    style="background: #fbe8e8; color: #ad4545;">
+                    Kustuta kõik tulemused
+                </button>
             
             </div>
 
@@ -469,539 +475,750 @@
     </main>
 
 </section>
-
-
+   
 <script>
 
-    // Sessiooni andmed ainult mälus.
+const $ = id => document.getElementById(id);
 
-    let accessToken = null;
-    let expiresAt = 0;
-    let expiryTimer = null;
+const SESSION_KEY = "opilab-teacher-session-v2";
+const SESSION_DURATION = 2 * 60 * 60 * 1000;
 
-    const $ = id => document.getElementById(id);
+let session = null;
+let expiryTimer = null;
+let busy = false;
 
-    const numberFormat = new Intl.NumberFormat(
-        "et-EE",
-        { maximumFractionDigits: 1 }
+const numberFormat = new Intl.NumberFormat(
+    "et-EE",
+    { maximumFractionDigits: 1 }
+);
+
+const statuses = {
+    submitted: "Esitatud",
+    time_limit: "Ajalimiit",
+    page_exit: "Automaatne lõpetamine"
+};
+
+
+// SUPABASE API
+
+async function api(path, body, token = null) {
+
+    const headers = {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+    };
+
+    if (token) {
+        headers.Authorization = "Bearer " + token;
+    }
+
+    const response = await fetch(
+        SUPABASE_URL + path,
+        {
+            method: "POST",
+            headers,
+            body: JSON.stringify(body),
+            cache: "no-store"
+        }
     );
 
+    const text = await response.text();
 
-    // API päring Supabase'i.
+    let data = null;
 
-    async function api(path, body, token = null) {
+    try {
+        data = text ? JSON.parse(text) : null;
+    } catch {
+        data = null;
+    }
 
-        const headers = {
-            "apikey": SUPABASE_PUBLISHABLE_KEY,
-            "Content-Type": "application/json"
-        };
+    if (!response.ok) {
 
-        if (token) {
-            headers.Authorization = "Bearer " + token;
-        }
+        const error = new Error(
+            data?.message ||
+            data?.msg ||
+            data?.error_description ||
+            "Päring ebaõnnestus."
+        );
 
-        const response = await fetch(
-            SUPABASE_URL + path,
+        error.status = response.status;
+
+        throw error;
+    }
+
+    return data;
+}
+
+
+// SESSIOONI SALVESTAMINE
+
+function saveSession() {
+
+    try {
+
+        sessionStorage.setItem(
+            SESSION_KEY,
+            JSON.stringify(session)
+        );
+
+    } catch {
+        // Kui brauser keelab salvestamise,
+        // jääb sessioon ainult mällu.
+    }
+}
+
+
+function clearSession() {
+
+    try {
+        sessionStorage.removeItem(SESSION_KEY);
+    } catch {}
+
+}
+
+
+function scheduleLogout() {
+
+    clearTimeout(expiryTimer);
+
+    if (!session) return;
+
+    expiryTimer = setTimeout(
+        () => logout("Sessioon on aegunud."),
+        Math.max(0, session.deadline - Date.now())
+    );
+}
+
+
+function sessionIsValid(current) {
+
+    return current &&
+        session === current &&
+        Date.now() < current.deadline;
+
+}
+
+
+// AUTOMAATNE TOKENI UUENDAMINE
+
+async function getAccessToken() {
+
+    const current = session;
+
+    if (!sessionIsValid(current)) {
+
+        logout("Sessioon on aegunud.");
+
+        throw new Error("Sessioon on aegunud.");
+    }
+
+    if (Date.now() >= current.tokenExpiresAt - 60000) {
+
+        const data = await api(
+            "/auth/v1/token?grant_type=refresh_token",
             {
-                method: "POST",
-                headers,
-                body: JSON.stringify(body),
-                cache: "no-store"
+                refresh_token: current.refreshToken
             }
         );
 
-        const text = await response.text();
+        if (!sessionIsValid(current)) {
 
-        let data = null;
-
-        if (text) {
-            try {
-                data = JSON.parse(text);
-            } catch {
-                data = null;
-            }
+            throw new Error("Sessioon on aegunud.");
         }
 
-        if (!response.ok) {
+        current.accessToken = data.access_token;
+        current.refreshToken = data.refresh_token;
 
-            const error = new Error(
-                data?.message ||
-                data?.msg ||
-                data?.error_description ||
-                "Päring ebaõnnestus."
-            );
+        current.tokenExpiresAt =
+            Date.now() + data.expires_in * 1000;
 
-            error.status = response.status;
-
-            throw error;
-        }
-
-        return data;
+        saveSession();
     }
 
+    return current.accessToken;
+}
 
-    // Õpetaja sisselogimine.
 
-    async function login() {
+// NUPPUDE OLEK
 
-        const email = $("email").value.trim();
-        const password = $("password").value;
+function setBusy(value) {
 
-        $("loginError").textContent = "";
+    busy = value;
 
-        if (!email || !password) {
-            $("loginError").textContent =
-                "Palun sisesta e-posti aadress ja parool.";
-            return;
-        }
+    $("loginButton").disabled = value;
+    $("refreshButton").disabled = value;
+    $("exportButton").disabled = value;
+    $("deleteAllButton").disabled = value;
 
-        $("loginButton").disabled = true;
-        $("loginButton").textContent = "Sisselogimine...";
+}
 
-        try {
 
-            const session = await api(
-                "/auth/v1/token?grant_type=password",
-                { email, password }
-            );
+// SISSELOGIMINE
 
-            accessToken = session.access_token;
+async function login() {
 
-            expiresAt = Date.now() +
-                session.expires_in * 1000;
+    if (busy) return;
 
-            $("password").value = "";
+    const email = $("email").value.trim();
+    const password = $("password").value;
 
-            // Kontrollime ligipääsu andmebaasis.
+    $("loginError").textContent = "";
 
-            const results = await api(
-                "/rest/v1/rpc/opilab_teacher_results",
-                {},
-                accessToken
-            );
+    if (!email || !password) {
 
-            renderResults(results);
+        $("loginError").textContent =
+            "Palun sisesta e-posti aadress ja parool.";
 
-            $("loginScreen").hidden = true;
-            $("dashboard").hidden = false;
-
-            clearTimeout(expiryTimer);
-
-            expiryTimer = setTimeout(
-                () => logout("Sessioon on aegunud."),
-                Math.max(0, expiresAt - Date.now())
-            );
-
-        } catch (error) {
-
-            accessToken = null;
-            expiresAt = 0;
-
-            $("password").value = "";
-
-            $("loginError").textContent =
-                "Sisselogimine ebaõnnestus: " +
-                error.message;
-
-        } finally {
-
-            $("loginButton").disabled = false;
-            $("loginButton").textContent = "Logi sisse";
-
-        }
+        return;
     }
 
+    setBusy(true);
 
-    // Tulemuste kuvamine.
+    $("loginButton").textContent = "Sisselogimine...";
 
-    function renderResults(results) {
+    try {
 
-        if (!Array.isArray(results)) {
-            throw new Error("Vigased tulemuste andmed.");
+        const data = await api(
+            "/auth/v1/token?grant_type=password",
+            { email, password }
+        );
+
+        session = {
+
+            accessToken: data.access_token,
+
+            refreshToken: data.refresh_token,
+
+            tokenExpiresAt:
+                Date.now() + data.expires_in * 1000,
+
+            deadline:
+                Date.now() + SESSION_DURATION
+
+        };
+
+        $("password").value = "";
+
+        const results = await api(
+            "/rest/v1/rpc/opilab_teacher_results",
+            {},
+            session.accessToken
+        );
+
+        renderResults(results);
+
+        saveSession();
+        scheduleLogout();
+
+        $("loginScreen").hidden = true;
+        $("dashboard").hidden = false;
+
+    } catch (error) {
+
+        logout(
+            "Sisselogimine ebaõnnestus: " +
+            error.message
+        );
+
+    } finally {
+
+        setBusy(false);
+
+        $("loginButton").textContent = "Logi sisse";
+    }
+}
+
+
+// SESSIOONI TAASTAMINE PÄRAST LEHE VÄRSKENDAMIST
+
+async function restoreSession() {
+
+    let saved;
+
+    try {
+
+        saved = JSON.parse(
+            sessionStorage.getItem(SESSION_KEY)
+        );
+
+    } catch {
+
+        clearSession();
+        return;
+    }
+
+    if (!saved) return;
+
+    if (
+        !saved.accessToken ||
+        !saved.refreshToken ||
+        !Number.isFinite(saved.deadline) ||
+        !Number.isFinite(saved.tokenExpiresAt) ||
+        saved.deadline <= Date.now()
+    ) {
+
+        clearSession();
+        return;
+    }
+
+    setBusy(true);
+
+    $("loginButton").textContent =
+        "Sessiooni taastamine...";
+
+    session = saved;
+
+    scheduleLogout();
+
+    try {
+
+        const current = session;
+        const token = await getAccessToken();
+
+        const results = await api(
+            "/rest/v1/rpc/opilab_teacher_results",
+            {},
+            token
+        );
+
+        if (!sessionIsValid(current)) return;
+
+        renderResults(results);
+
+        $("loginScreen").hidden = true;
+        $("dashboard").hidden = false;
+
+    } catch {
+
+        logout(
+            "Palun logi uuesti sisse."
+        );
+
+    } finally {
+
+        setBusy(false);
+
+        $("loginButton").textContent = "Logi sisse";
+    }
+}
+
+
+// TULEMUSTE KUVAMINE
+
+function renderResults(results) {
+
+    if (!Array.isArray(results)) {
+
+        throw new Error("Vigased tulemuste andmed.");
+    }
+
+    const tbody = $("resultsBody");
+
+    tbody.replaceChildren();
+
+    $("totalResults").textContent = results.length;
+
+    if (results.length) {
+
+        const averageGrade = results.reduce(
+            (sum, r) => sum + Number(r.grade), 0
+        ) / results.length;
+
+        const averagePercentage = results.reduce(
+            (sum, r) => sum + Number(r.percentage), 0
+        ) / results.length;
+
+        $("averageGrade").textContent =
+            numberFormat.format(averageGrade);
+
+        $("averagePercentage").textContent =
+            numberFormat.format(averagePercentage) + "%";
+
+    } else {
+
+        $("averageGrade").textContent = "–";
+        $("averagePercentage").textContent = "–";
+    }
+
+    results.forEach(result => {
+
+        const row = document.createElement("tr");
+
+        function addCell(value) {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value ?? "–";
+
+            row.appendChild(cell);
+
+            return cell;
         }
 
-        const tbody = $("resultsBody");
+        addCell(result.student_code);
 
-        tbody.replaceChildren();
+        addCell(
+            result.points + "/" + result.max_points
+        );
 
-        $("totalResults").textContent = results.length;
+        addCell(
+            numberFormat.format(result.percentage) + "%"
+        );
 
-        if (results.length) {
+        const gradeCell = addCell("");
 
-            const avgGrade = results.reduce(
-                (sum, r) => sum + Number(r.grade), 0
-            ) / results.length;
+        const grade = document.createElement("span");
 
-            const avgPercentage = results.reduce(
-                (sum, r) => sum + Number(r.percentage), 0
-            ) / results.length;
+        grade.className =
+            "grade grade-" + Number(result.grade);
 
-            $("averageGrade").textContent =
-                numberFormat.format(avgGrade);
+        grade.textContent = result.grade;
 
-            $("averagePercentage").textContent =
-                numberFormat.format(avgPercentage) + "%";
+        gradeCell.appendChild(grade);
+
+        addCell(
+            numberFormat.format(result.duration_minutes)
+        );
+
+        addCell(result.departures);
+
+        addCell(
+            statuses[result.reason] || "Muu"
+        );
+
+        addCell(
+            new Date(result.finished_at).toLocaleString(
+                "et-EE",
+                { timeZone: "Europe/Tallinn" }
+            )
+        );
+
+        tbody.appendChild(row);
+    });
+
+    $("statusMessage").textContent = results.length
+        ? "Tulemused on laaditud."
+        : "Tulemusi veel ei ole.";
+}
+
+
+// KAITSTUD TEGEVUSED
+
+async function runAction(action) {
+
+    if (busy) return;
+
+    const current = session;
+
+    setBusy(true);
+
+    try {
+
+        const token = await getAccessToken();
+
+        if (!sessionIsValid(current)) return;
+
+        await action(token, current);
+
+    } catch (error) {
+
+        if (session !== current) return;
+
+        if (
+            error.status === 401 ||
+            error.status === 403 ||
+            !sessionIsValid(current)
+        ) {
+
+            logout("Palun logi uuesti sisse.");
 
         } else {
 
-            $("averageGrade").textContent = "–";
-            $("averagePercentage").textContent = "–";
-
+            $("statusMessage").textContent =
+                "Viga: " + error.message;
         }
 
-        results.forEach(result => {
+    } finally {
 
-            const row = document.createElement("tr");
-
-            function addCell(value) {
-
-                const cell = document.createElement("td");
-
-                cell.textContent = value ?? "–";
-
-                row.appendChild(cell);
-
-                return cell;
-            }
-
-            addCell(result.student_code);
-
-            addCell(
-                result.points + "/" + result.max_points
-            );
-
-            addCell(
-                numberFormat.format(result.percentage) + "%"
-            );
-
-            const gradeCell = addCell("");
-
-            const grade = document.createElement("span");
-
-            grade.className =
-                "grade grade-" + Number(result.grade);
-
-            grade.textContent = result.grade;
-
-            gradeCell.appendChild(grade);
-
-            addCell(
-                numberFormat.format(result.duration_minutes)
-            );
-
-            addCell(result.departures);
-
-            const statuses = {
-                submitted: "Esitatud",
-                time_limit: "Ajalimiit",
-                page_exit: "Automaatne lõpetamine"
-            };
-
-            addCell(
-                statuses[result.reason] || "Muu"
-            );
-
-            addCell(
-                new Date(result.finished_at)
-                    .toLocaleString("et-EE", {
-                        timeZone: "Europe/Tallinn"
-                    })
-            );
-
-            tbody.appendChild(row);
-        });
-
-        $("statusMessage").textContent = results.length
-            ? "Tulemused on laaditud."
-            : "Tulemusi veel ei ole.";
+        setBusy(false);
     }
+}
 
 
-    // Tulemuste värskendamine.
+// TULEMUSTE VÄRSKENDAMINE
 
-    async function loadResults() {
+function loadResults() {
 
-        if (!accessToken ||
-            Date.now() >= expiresAt) {
-
-            await logout("Sessioon on aegunud.");
-            return;
-        }
-
-        const currentToken = accessToken;
-
-        $("refreshButton").disabled = true;
+    return runAction(async (token, current) => {
 
         $("statusMessage").textContent =
             "Tulemuste laadimine...";
 
-        try {
+        const results = await api(
+            "/rest/v1/rpc/opilab_teacher_results",
+            {},
+            token
+        );
 
-            const results = await api(
-                "/rest/v1/rpc/opilab_teacher_results",
-                {},
-                currentToken
-            );
+        if (sessionIsValid(current)) {
 
-            if (accessToken === currentToken) {
-                renderResults(results);
-            }
-
-        } catch (error) {
-
-            if (accessToken !== currentToken) {
-                return;
-            }
-
-            if (error.status === 401 ||
-                error.status === 403) {
-
-                await logout("Ligipääs puudub.");
-
-            } else {
-
-                $("statusMessage").textContent =
-                    "Viga: " + error.message;
-
-            }
-
-        } finally {
-
-            $("refreshButton").disabled = false;
-
+            renderResults(results);
         }
-    }
+
+    });
+}
 
 
-    // Väljalogimine.
+// CSV EKSPORT
 
-    async function logout(message = "") {
+function exportResults() {
 
-        const oldToken = accessToken;
+    return runAction(async (token, current) => {
 
-        accessToken = null;
-        expiresAt = 0;
+        const results = await api(
+            "/rest/v1/rpc/opilab_teacher_results",
+            {},
+            token
+        );
 
-        clearTimeout(expiryTimer);
+        if (!sessionIsValid(current)) return;
 
-        $("resultsBody").replaceChildren();
+        if (!Array.isArray(results) || !results.length) {
 
-        $("totalResults").textContent = "0";
-        $("averageGrade").textContent = "–";
-        $("averagePercentage").textContent = "–";
-        $("statusMessage").textContent = "";
+            $("statusMessage").textContent =
+                "Eksportimiseks puuduvad tulemused.";
 
-        $("email").value = "";
-        $("password").value = "";
-
-        $("dashboard").hidden = true;
-        $("loginScreen").hidden = false;
-
-        $("loginError").textContent = message;
-
-        if (oldToken) {
-
-            try {
-
-                await api(
-                    "/auth/v1/logout?scope=local",
-                    {},
-                    oldToken
-                );
-
-            } catch {
-                // Kohalik sessioon on juba lõpetatud.
-            }
-        }
-    }
-    
-    // Tulemuste eksport CSV-failina.
-    
-    async function exportResults() {
-    
-        if (!accessToken || Date.now() >= expiresAt) {
-            await logout("Sessioon on aegunud.");
             return;
         }
-    
-        const currentToken = accessToken;
-    
-        $("exportButton").disabled = true;
-        $("exportButton").textContent = "Ekspordin...";
-    
-        try {
-    
-            const results = await api(
-                "/rest/v1/rpc/opilab_teacher_results",
-                {},
-                currentToken
-            );
-    
-            if (accessToken !== currentToken ||
-                Date.now() >= expiresAt) {
-                return;
-            }
-    
-            if (!Array.isArray(results) || !results.length) {
-                $("statusMessage").textContent =
-                    "Eksportimiseks puuduvad tulemused.";
-                return;
-            }
-    
-            const headers = [
-                "Õpilase kood",
-                "Punktid",
-                "Maksimum",
-                "Sooritusprotsent",
-                "Hinne",
-                "Kulunud aeg (min)",
-                "Lehelt lahkumised",
-                "Staatus",
-                "Esitamise aeg"
-            ];
-    
-            const statuses = {
-                submitted: "Esitatud",
-                time_limit: "Ajalimiit",
-                page_exit: "Automaatne lõpetamine"
-            };
-    
-            const rows = results.map(r => [
-    
-                r.student_code,
-                r.points,
-                r.max_points,
-                String(r.percentage).replace(".", ","),
-                r.grade,
-                String(r.duration_minutes).replace(".", ","),
-                r.departures,
-                statuses[r.reason] || "Muu",
-    
-                new Date(r.finished_at).toLocaleString(
-                    "et-EE",
-                    { timeZone: "Europe/Tallinn" }
-                )
-    
-            ]);
-    
-            function escapeCSV(value) {
-    
-                let text = String(value ?? "");
-    
-                // Kaitse Exceli valemite eest.
-    
-                if (/^\s*[=+\-@]/.test(text) ||
-                    /^[\t\r\n]/.test(text)) {
-                    text = "'" + text;
-                }
-    
-                return '"' +
-                    text.replace(/"/g, '""') +
-                    '"';
-            }
-    
-            const csv = [headers, ...rows]
-                .map(row => row.map(escapeCSV).join(";"))
-                .join("\r\n");
-    
-            const blob = new Blob(
-                ["\uFEFF", csv],
-                { type: "text/csv;charset=utf-8;" }
-            );
-    
-            const url = URL.createObjectURL(blob);
-    
-            const link = document.createElement("a");
-    
-            const date = new Date().toLocaleDateString(
-                "sv-SE",
+
+        const headers = [
+            "Õpilase kood",
+            "Punktid",
+            "Maksimum",
+            "Sooritusprotsent",
+            "Hinne",
+            "Kulunud aeg (min)",
+            "Lehelt lahkumised",
+            "Staatus",
+            "Esitamise aeg"
+        ];
+
+        const rows = results.map(r => [
+
+            r.student_code,
+            r.points,
+            r.max_points,
+            String(r.percentage).replace(".", ","),
+            r.grade,
+            String(r.duration_minutes).replace(".", ","),
+            r.departures,
+            statuses[r.reason] || "Muu",
+
+            new Date(r.finished_at).toLocaleString(
+                "et-EE",
                 { timeZone: "Europe/Tallinn" }
-            );
-    
-            link.href = url;
-    
-            link.download =
-                "OpiLab_tulemused_" + date + ".csv";
-    
-            document.body.appendChild(link);
-    
-            link.click();
-            link.remove();
-    
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-    
-            $("statusMessage").textContent =
-                "CSV-fail on loodud.";
-    
-        } catch (error) {
-    
-            if (accessToken !== currentToken) return;
-    
-            if (error.status === 401 ||
-                error.status === 403) {
-    
-                await logout("Ligipääs puudub.");
-    
-            } else {
-    
-                $("statusMessage").textContent =
-                    "Ekspordi viga: " + error.message;
-    
+            )
+
+        ]);
+
+        function escapeCSV(value) {
+
+            let text = String(value ?? "");
+
+            if (
+                /^\s*[=+\-@]/.test(text) ||
+                /^[\t\r\n]/.test(text)
+            ) {
+
+                text = "'" + text;
             }
-    
-        } finally {
-    
-            $("exportButton").disabled = false;
-            $("exportButton").textContent = "Ekspordi CSV";
-    
+
+            return '"' +
+                text.replace(/"/g, '""') +
+                '"';
+        }
+
+        const csv = [headers, ...rows]
+            .map(row => row.map(escapeCSV).join(";"))
+            .join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF", csv],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        const date = new Date().toLocaleDateString(
+            "sv-SE",
+            { timeZone: "Europe/Tallinn" }
+        );
+
+        link.href = url;
+
+        link.download =
+            "OpiLab_tulemused_" + date + ".csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+        link.remove();
+
+        setTimeout(
+            () => URL.revokeObjectURL(url),
+            1000
+        );
+
+        $("statusMessage").textContent =
+            "CSV-fail on loodud.";
+
+    });
+}
+
+
+// KÕIKIDE TULEMUSTE KUSTUTAMINE
+
+function deleteAllResults() {
+
+    if (busy) return;
+
+    const confirmed = confirm(
+        "Kas oled kindel, et soovid kõik lõpetatud " +
+        "tööd kustutada?\n\n" +
+        "Seda tegevust ei saa tagasi võtta.\n\n" +
+        "Soovitame enne tulemused CSV-failina eksportida."
+    );
+
+    if (!confirmed) return;
+
+    return runAction(async (token, current) => {
+
+        $("statusMessage").textContent =
+            "Tulemuste kustutamine...";
+
+        const deleted = await api(
+            "/rest/v1/rpc/opilab_teacher_delete_all",
+            {},
+            token
+        );
+
+        if (!sessionIsValid(current)) return;
+
+        const results = await api(
+            "/rest/v1/rpc/opilab_teacher_results",
+            {},
+            token
+        );
+
+        if (!sessionIsValid(current)) return;
+
+        renderResults(results);
+
+        $("statusMessage").textContent =
+            "Kustutatud töid: " + deleted;
+
+    });
+}
+
+
+// VÄLJALOGIMINE
+
+function logout(message = "") {
+
+    const oldToken = session?.accessToken;
+
+    session = null;
+
+    clearTimeout(expiryTimer);
+    clearSession();
+
+    $("resultsBody").replaceChildren();
+
+    $("totalResults").textContent = "0";
+    $("averageGrade").textContent = "–";
+    $("averagePercentage").textContent = "–";
+
+    $("statusMessage").textContent = "";
+
+    $("email").value = "";
+    $("password").value = "";
+
+    $("dashboard").hidden = true;
+    $("loginScreen").hidden = false;
+
+    $("loginError").textContent = message;
+
+    if (oldToken) {
+
+        api(
+            "/auth/v1/logout?scope=local",
+            {},
+            oldToken
+        ).catch(() => {});
+
+    }
+}
+
+
+// NUPUD JA SÜNDMUSED
+
+$("loginButton").addEventListener(
+    "click", login
+);
+
+$("password").addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Enter" && !busy) {
+            login();
         }
     }
-    
-    $("exportButton").addEventListener(
-        "click",
-        exportResults
-    );
-    
-    // Nupud.
+);
 
-    $("loginButton").addEventListener(
-        "click",
-        login
-    );
+$("refreshButton").addEventListener(
+    "click", loadResults
+);
 
-    $("password").addEventListener(
-        "keydown",
-        event => {
+$("exportButton").addEventListener(
+    "click", exportResults
+);
 
-            if (event.key === "Enter" &&
-                !$("loginButton").disabled) {
+$("deleteAllButton").addEventListener(
+    "click", deleteAllResults
+);
 
-                login();
-            }
-        }
-    );
+$("logoutButton").addEventListener(
+    "click", () => logout()
+);
 
-    $("refreshButton").addEventListener(
-        "click",
-        loadResults
-    );
 
-    $("logoutButton").addEventListener(
-        "click",
-        () => logout()
-    );
+function checkSession() {
 
-    document.addEventListener(
-        "visibilitychange",
-        () => {
+    if (session && Date.now() >= session.deadline) {
 
-            if (accessToken &&
-                Date.now() >= expiresAt) {
+        logout("Sessioon on aegunud.");
+    }
 
-                logout("Sessioon on aegunud.");
-            }
-        }
-    );
+}
+
+
+document.addEventListener(
+    "visibilitychange",
+    checkSession
+);
+
+window.addEventListener(
+    "pageshow",
+    checkSession
+);
+
+
+// TAASTAME VARASEMA SESSIOONI
+
+restoreSession();
 
 </script>
 
