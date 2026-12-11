@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ÕpiLab – Õpetaja töölaud</title>
+
+    <script src="config.js"></script>
+
+    <style>
+        :root {
+            --background: #f6f5fb;
+            --purple: #7960bd;
+            --purple-light: #e9e1fa;
+            --green: #dff1e7;
+            --yellow: #fff0cf;
+            --text: #332d45;
+            --muted: #817a90;
+            --border: #e9e5ef;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 20px;
+            font-weight: 600;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .primary {
+            color: white;
+            background: var(--purple);
+        }
+
+        .secondary {
+            background: var(--purple-light);
+            color: #6951a9;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 36px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            box-shadow: 0 12px 40px #332d450a;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--purple);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #faf9fc;
+            padding: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--purple);
+        }
+
+        .login-button {
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            text-decoration: none;
+            color: var(--muted);
+        }
+
+        .error {
+            color: #ad4545;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 24px;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 24px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .stat-card {
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .stat-card:nth-child(1) {
+            background: var(--purple-light);
+        }
+
+        .stat-card:nth-child(2) {
+            background: var(--green);
+        }
+
+        .stat-card:nth-child(3) {
+            background: var(--yellow);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #faf9fc;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .grade {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .grade-5, .grade-4 {
+            color: #397b65;
+            background: #dff1e7;
+        }
+
+        .grade-3 {
+            color: #99762c;
+            background: #fff0cf;
+        }
+
+        .grade-2, .grade-1 {
+            color: #ad4545;
+            background: #f9dfdf;
+        }
+
+        .status-message {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 20px;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                padding: 18px 14px;
+            }
+
+            .statistics {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 18px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .stat-label {
+                margin: 0;
+            }
+
+            .stat-value {
+                font-size: 26px;
+            }
+
+            .panel {
+                padding: 14px;
+            }
+
+            .login-card {
+                padding: 26px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SISSELOGIMINE -->
+
+<section id="loginScreen" class="login-wrapper">
+
+    <div class="login-card">
+
+        <div class="logo">ÕpiLab</div>
+
+        <h1>Õpetaja töölaud</h1>
+
+        <p class="subtitle">
+            Logi sisse, et vaadata õpilaste tulemusi.
+        </p>
+
+        <label for="email">E-posti aadress</label>
+
+        <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            placeholder="E-posti aadress">
+
+        <label for="password">Parool</label>
+
+        <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Sisesta parool">
+
+        <button
+            id="loginButton"
+            type="button"
+            class="primary login-button">
+            Logi sisse
+        </button>
+
+        <p id="loginError"
+           class="error"
+           role="alert"></p>
+
+        <a href="index.html" class="back-link">
+            Tagasi avalehele
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ÕPETAJA TÖÖLAUD -->
+
+<section id="dashboard" hidden>
+
+    <header>
+        <div class="header-inner">
+
+            <div>
+                <div class="logo">ÕpiLab</div>
+                <div class="subtitle">
+                    Õpetaja töölaud
+                </div>
+            </div>
+
+            <button id="logoutButton" class="secondary">
+                Logi välja
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <h1>Tulemuste ülevaade</h1>
+
+        <p class="subtitle">
+            Matemaatika · 5. klass · Testülesanne
+        </p>
+
+        <div class="statistics">
+
+            <div class="stat-card">
+                <div class="stat-label">
+                    Esitatud tööd
+                </div>
+                <div id="totalResults"
+                     class="stat-value">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">
+                    Keskmine hinne
+                </div>
+                <div id="averageGrade"
+                     class="stat-value">–</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">
+                    Keskmine tulemus
+                </div>
+                <div id="averagePercentage"
+                     class="stat-value">–</div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>Õpilaste tulemused</h2>
+
+                <button
+                    id="refreshButton"
+                    class="secondary">
+                    Värskenda
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Õpilase kood</th>
+                            <th>Punktid</th>
+                            <th>Sooritus</th>
+                            <th>Hinne</th>
+                            <th>Aeg (min)</th>
+                            <th>Lahkumised</th>
+                            <th>Staatus</th>
+                            <th>Esitamise aeg</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="statusMessage"
+               class="status-message"
+               role="status"></p>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<script>
+
+    // Sessiooni andmed ainult mälus.
+
+    let accessToken = null;
+    let expiresAt = 0;
+    let expiryTimer = null;
+
+    const $ = id => document.getElementById(id);
+
+    const numberFormat = new Intl.NumberFormat(
+        "et-EE",
+        { maximumFractionDigits: 1 }
+    );
+
+
+    // API päring Supabase'i.
+
+    async function api(path, body, token = null) {
+
+        const headers = {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Content-Type": "application/json"
+        };
+
+        if (token) {
+            headers.Authorization = "Bearer " + token;
+        }
+
+        const response = await fetch(
+            SUPABASE_URL + path,
+            {
+                method: "POST",
+                headers,
+                body: JSON.stringify(body),
+                cache: "no-store"
+            }
+        );
+
+        const text = await response.text();
+
+        let data = null;
+
+        if (text) {
+            try {
+                data = JSON.parse(text);
+            } catch {
+                data = null;
+            }
+        }
+
+        if (!response.ok) {
+
+            const error = new Error(
+                data?.message ||
+                data?.msg ||
+                data?.error_description ||
+                "Päring ebaõnnestus."
+            );
+
+            error.status = response.status;
+
+            throw error;
+        }
+
+        return data;
+    }
+
+
+    // Õpetaja sisselogimine.
+
+    async function login() {
+
+        const email = $("email").value.trim();
+        const password = $("password").value;
+
+        $("loginError").textContent = "";
+
+        if (!email || !password) {
+            $("loginError").textContent =
+                "Palun sisesta e-posti aadress ja parool.";
+            return;
+        }
+
+        $("loginButton").disabled = true;
+        $("loginButton").textContent = "Sisselogimine...";
+
+        try {
+
+            const session = await api(
+                "/auth/v1/token?grant_type=password",
+                { email, password }
+            );
+
+            accessToken = session.access_token;
+
+            expiresAt = Date.now() +
+                session.expires_in * 1000;
+
+            $("password").value = "";
+
+            // Kontrollime ligipääsu andmebaasis.
+
+            const results = await api(
+                "/rest/v1/rpc/opilab_teacher_results",
+                {},
+                accessToken
+            );
+
+            renderResults(results);
+
+            $("loginScreen").hidden = true;
+            $("dashboard").hidden = false;
+
+            clearTimeout(expiryTimer);
+
+            expiryTimer = setTimeout(
+                () => logout("Sessioon on aegunud."),
+                Math.max(0, expiresAt - Date.now())
+            );
+
+        } catch (error) {
+
+            accessToken = null;
+            expiresAt = 0;
+
+            $("password").value = "";
+
+            $("loginError").textContent =
+                "Sisselogimine ebaõnnestus: " +
+                error.message;
+
+        } finally {
+
+            $("loginButton").disabled = false;
+            $("loginButton").textContent = "Logi sisse";
+
+        }
+    }
+
+
+    // Tulemuste kuvamine.
+
+    function renderResults(results) {
+
+        if (!Array.isArray(results)) {
+            throw new Error("Vigased tulemuste andmed.");
+        }
+
+        const tbody = $("resultsBody");
+
+        tbody.replaceChildren();
+
+        $("totalResults").textContent = results.length;
+
+        if (results.length) {
+
+            const avgGrade = results.reduce(
+                (sum, r) => sum + Number(r.grade), 0
+            ) / results.length;
+
+            const avgPercentage = results.reduce(
+                (sum, r) => sum + Number(r.percentage), 0
+            ) / results.length;
+
+            $("averageGrade").textContent =
+                numberFormat.format(avgGrade);
+
+            $("averagePercentage").textContent =
+                numberFormat.format(avgPercentage) + "%";
+
+        } else {
+
+            $("averageGrade").textContent = "–";
+            $("averagePercentage").textContent = "–";
+
+        }
+
+        results.forEach(result => {
+
+            const row = document.createElement("tr");
+
+            function addCell(value) {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value ?? "–";
+
+                row.appendChild(cell);
+
+                return cell;
+            }
+
+            addCell(result.student_code);
+
+            addCell(
+                result.points + "/" + result.max_points
+            );
+
+            addCell(
+                numberFormat.format(result.percentage) + "%"
+            );
+
+            const gradeCell = addCell("");
+
+            const grade = document.createElement("span");
+
+            grade.className =
+                "grade grade-" + Number(result.grade);
+
+            grade.textContent = result.grade;
+
+            gradeCell.appendChild(grade);
+
+            addCell(
+                numberFormat.format(result.duration_minutes)
+            );
+
+            addCell(result.departures);
+
+            const statuses = {
+                submitted: "Esitatud",
+                time_limit: "Ajalimiit",
+                page_exit: "Automaatne lõpetamine"
+            };
+
+            addCell(
+                statuses[result.reason] || "Muu"
+            );
+
+            addCell(
+                new Date(result.finished_at)
+                    .toLocaleString("et-EE", {
+                        timeZone: "Europe/Tallinn"
+                    })
+            );
+
+            tbody.appendChild(row);
+        });
+
+        $("statusMessage").textContent = results.length
+            ? "Tulemused on laaditud."
+            : "Tulemusi veel ei ole.";
+    }
+
+
+    // Tulemuste värskendamine.
+
+    async function loadResults() {
+
+        if (!accessToken ||
+            Date.now() >= expiresAt) {
+
+            await logout("Sessioon on aegunud.");
+            return;
+        }
+
+        const currentToken = accessToken;
+
+        $("refreshButton").disabled = true;
+
+        $("statusMessage").textContent =
+            "Tulemuste laadimine...";
+
+        try {
+
+            const results = await api(
+                "/rest/v1/rpc/opilab_teacher_results",
+                {},
+                currentToken
+            );
+
+            if (accessToken === currentToken) {
+                renderResults(results);
+            }
+
+        } catch (error) {
+
+            if (accessToken !== currentToken) {
+                return;
+            }
+
+            if (error.status === 401 ||
+                error.status === 403) {
+
+                await logout("Ligipääs puudub.");
+
+            } else {
+
+                $("statusMessage").textContent =
+                    "Viga: " + error.message;
+
+            }
+
+        } finally {
+
+            $("refreshButton").disabled = false;
+
+        }
+    }
+
+
+    // Väljalogimine.
+
+    async function logout(message = "") {
+
+        const oldToken = accessToken;
+
+        accessToken = null;
+        expiresAt = 0;
+
+        clearTimeout(expiryTimer);
+
+        $("resultsBody").replaceChildren();
+
+        $("totalResults").textContent = "0";
+        $("averageGrade").textContent = "–";
+        $("averagePercentage").textContent = "–";
+        $("statusMessage").textContent = "";
+
+        $("email").value = "";
+        $("password").value = "";
+
+        $("dashboard").hidden = true;
+        $("loginScreen").hidden = false;
+
+        $("loginError").textContent = message;
+
+        if (oldToken) {
+
+            try {
+
+                await api(
+                    "/auth/v1/logout?scope=local",
+                    {},
+                    oldToken
+                );
+
+            } catch {
+                // Kohalik sessioon on juba lõpetatud.
+            }
+        }
+    }
+
+
+    // Nupud.
+
+    $("loginButton").addEventListener(
+        "click",
+        login
+    );
+
+    $("password").addEventListener(
+        "keydown",
+        event => {
+
+            if (event.key === "Enter" &&
+                !$("loginButton").disabled) {
+
+                login();
+            }
+        }
+    );
+
+    $("refreshButton").addEventListener(
+        "click",
+        loadResults
+    );
+
+    $("logoutButton").addEventListener(
+        "click",
+        () => logout()
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (accessToken &&
+                Date.now() >= expiresAt) {
+
+                logout("Sessioon on aegunud.");
+            }
+        }
+    );
+
+</script>
+
+</body>
+</html>
