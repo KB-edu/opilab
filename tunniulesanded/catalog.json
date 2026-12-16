@@ -1,11 +1,11 @@
 [
     {
-        "id": "6-ringjoon-ja-ring",
+        "id": "6-ringjoon-ja-ring-01",
         "subject": "matemaatika",
         "grade": 6,
-        "title": "Ringjoon ja ring",
+        "title": "Ringjoon ja ring – I",
         "description": "Valemite treening: raadius, diameeter, ringjoone pikkus ja ringi pindala.",
         "createdAt": "2026-12-16",
-        "url": "tunniulesanded/matemaatika/6-klass/ringjoon-ja-ring/index.html"
+        "url": "tunniulesanded/matemaatika/6-klass/ringjoon-ja-ring/01-ulesanne.html"
     }
 ]
