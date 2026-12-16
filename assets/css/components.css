@@ -1,0 +1,89 @@
+/* ÕpiLab — shared headers, banners, buttons and footer */
+
+header{background:white;border-bottom:1px solid var(--line)}
+
+.header{max-width:1180px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px}
+
+.brand span,.back{color:var(--purple)}
+
+.back{font-size:13px}
+
+.container{max-width:1180px;margin:auto;padding:24px 20px 48px}
+
+.hero{padding:28px 32px;border-radius:22px;background:linear-gradient(120deg,#f1eaff,#dfd2f9);display:flex;justify-content:space-between;align-items:center;gap:20px}
+
+.eyebrow{font-size:12px;font-weight:700;color:var(--purple);letter-spacing:1px}
+
+.hero h1{font-size:clamp(26px,4vw,40px);margin:7px 0;color:var(--dark);line-height:1.2}
+
+.hero p{margin:8px 0 0;color:#65557f}
+
+.hero svg{width:140px;flex-shrink:0}
+
+.btn{border:1px solid var(--line);border-radius:10px;padding:11px 16px;background:#fff;font-weight:600;color:var(--text);font-size:14px}
+
+.primary{background:var(--purple);border-color:var(--purple);color:white}
+
+.next{background:var(--lav);color:var(--dark);border-color:#d8c8f4}
+
+.storage-info,footer{text-align:center;color:var(--muted);font-size:12px;margin:22px 0}
+
+footer{padding:0 15px 20px}
+
+header { background:rgba(255,255,255,.72); border-bottom:1px solid rgba(255,255,255,.95); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 3px 20px #234d7c08; }
+
+.brand { color:#192d50; letter-spacing:-1.3px; }
+
+.brand span { color:#3266cc; }
+
+.back { background:#ffffffb8; border:1px solid #fff; padding:8px 13px; border-radius:999px; box-shadow:0 2px 7px #284d7e0b; }
+
+.hero { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(115deg,#2351ac 0%,#387ad1 52%,#71bbd7 100%); border:1px solid #ffffffa6; box-shadow:0 12px 30px #245aa524,inset 0 1px 0 #ffffff66; border-radius:25px; }
+
+.hero::before,.hero::after { content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%; }
+
+.hero::before { width:330px;height:330px;right:-60px;top:-155px;background:linear-gradient(135deg,#ffffff33,#9ae6f650);border:1px solid #ffffff55; }
+
+.hero::after { width:230px;height:230px;right:110px;bottom:-170px;box-shadow:0 0 0 32px #ffffff13,0 0 0 64px #ffffff0b; }
+
+.hero .eyebrow {color:#e1efff;letter-spacing:1.2px;}
+
+.hero h1 {color:#fff;letter-spacing:-.8px;}
+
+.hero p {color:#f0f7ff;}
+
+.hero svg {filter:drop-shadow(0 8px 10px #123e7833);}
+
+.hero svg circle:first-child {fill:#d7efff;stroke:#ffffff;}
+
+.hero svg path,.hero svg circle:last-child {stroke:#2764ac;}
+
+.hero svg circle:last-child {fill:#2764ac;}
+
+.btn {border-radius:12px;border-color:#d8e3f0;background:#fff;box-shadow:0 3px 8px #2b52800b;}
+
+.btn.primary {color:white;background:linear-gradient(145deg,#4c84e7,#285cc7);border-color:#3468cc;box-shadow:0 4px 12px #2861c52b,inset 0 1px 0 #ffffff55;}
+
+.btn.next {background:linear-gradient(145deg,#eff6ff,#e0ebff);border-color:#c9dcf9;color:#194989;}
+
+header {
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  border-bottom: 1px solid rgba(255,255,255,.68);
+  box-shadow: 0 12px 28px rgba(72, 97, 151, 0.08);
+}
+
+.hero {
+  background: linear-gradient(130deg, rgba(65,126,233,.95) 0%, rgba(100,140,244,.88) 34%, rgba(143,171,255,.85) 70%, rgba(199,225,255,.74) 100%);
+  box-shadow: 0 22px 48px rgba(72, 109, 197, 0.18), inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.hero h1, .hero p, .eyebrow { color: #fff; }
+
+.hero p { color: rgba(255,255,255,.88); }
+
+.eyebrow { opacity: .95; }
+
