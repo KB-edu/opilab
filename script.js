@@ -1,5 +1,5 @@
 // ========================================
-// ÕPPEAINED JA ÜLESANDED
+// SETTINGS
 // ========================================
 
 const subjects = [
@@ -10,106 +10,37 @@ const subjects = [
     }
 ];
 
-const tasks = [
+const catalogPaths = {
+    lesson: "tunniulesanded/catalog.json",
+    homework: "kodused-ulesanded/catalog.json"
+};
 
-    // 5. KLASS
+const modeFolders = {
+    lesson: "tunniulesanded/",
+    homework: "kodused-ulesanded/"
+};
 
-    {
-        id: "geomeetrilised-kujundid",
-        subject: "matemaatika",
-        grade: 5,
-        title: "Geomeetrilised kujundid",
-        description: "Interaktiivne ülesanne"
-    },
-
-    {
-        id: "punkt-loik-murdjoon",
-        subject: "matemaatika",
-        grade: 5,
-        title: "Punkt, lõik ja murdjoon",
-        description: "Interaktiivne ülesanne"
-    },
-
-    {
-        id: "kiir-sirge-tasand",
-        subject: "matemaatika",
-        grade: 5,
-        title: "Kiir, sirge ja tasand",
-        description: "Interaktiivne ülesanne"
-    },
-
-    {
-        id: "arvkiir",
-        subject: "matemaatika",
-        grade: 5,
-        title: "Arvkiir",
-        description: "Interaktiivne ülesanne"
-    },
-
-
-    // 6. KLASS
-
-    {
-        id: "protsent",
-        subject: "matemaatika",
-        grade: 6,
-        title: "Protsent",
-        description: "Interaktiivne ülesanne"
-    },
-
-    {
-        id: "ringjoon-ja-ring",
-        subject: "matemaatika",
-        grade: 6,
-        title: "Ringjoon ja ring",
-        description: "Interaktiivne ülesanne"
-    },
-
-    {
-        id: "ringjoone-pikkus",
-        subject: "matemaatika",
-        grade: 6,
-        title: "Ringjoone pikkus",
-        description: "Interaktiivne ülesanne"
-    },
-
-
-    // 8. KLASS
-
-    {
-        id: "lineaarvorrandisusteemid",
-        subject: "matemaatika",
-        grade: 8,
-        title: "Lineaarvõrrandisüsteemid",
-        description: "Interaktiivne ülesanne"
-    },
-
-    {
-        id: "liitmisvote-asendusvote",
-        subject: "matemaatika",
-        grade: 8,
-        title: "Liitmisvõte ja asendusvõte",
-        description: "Interaktiivne ülesanne"
-    },
-
-    {
-        id: "liikumisulesanded",
-        subject: "matemaatika",
-        grade: 8,
-        title: "Liikumisülesanded",
-        description: "Interaktiivne ülesanne"
-    }
-
-];
+const TASK_LIMIT = 8;
 
 
 // ========================================
 // STATE
 // ========================================
 
+let selectedMode = "lesson";
 let selectedSubject = "matemaatika";
-let selectedGrade = null;
-let selectedTask = null;
+let selectedGrade = 5;
+let showAll = false;
+
+const catalogs = {
+    lesson: [],
+    homework: []
+};
+
+const catalogStatus = {
+    lesson: "loading",
+    homework: "loading"
+};
 
 
 // ========================================
@@ -119,17 +50,8 @@ let selectedTask = null;
 const subjectButtons =
     document.getElementById("subject-buttons");
 
-const subjectSelect =
-    document.getElementById("subject-select");
-
 const gradeButtons =
     document.getElementById("grade-buttons");
-
-const gradeSelect =
-    document.getElementById("grade-select");
-
-const results =
-    document.getElementById("results");
 
 const resultsTitle =
     document.getElementById("results-title");
@@ -140,76 +62,191 @@ const resultsCount =
 const taskList =
     document.getElementById("task-list");
 
-const dialog =
-    document.getElementById("access-dialog");
+const showAllButton =
+    document.getElementById("show-all");
 
-const dialogTitle =
-    document.getElementById("dialog-title");
-
-const accessForm =
-    document.getElementById("access-form");
-
-const accessCode =
-    document.getElementById("access-code");
-
-const accessMessage =
-    document.getElementById("access-message");
+const categoryButtons =
+    document.querySelectorAll(".category-card");
 
 
 // ========================================
-// ICONS
+// LOAD CATALOGS
 // ========================================
 
-const icons = {
+async function loadCatalog(mode) {
 
-    book: `
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.7"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+    catalogStatus[mode] = "loading";
 
-            <path d="M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2"/>
-            <path d="M12 7c3-3 7-3 10-2v14c-3-1-7-1-10 2"/>
-            <path d="M12 7v14"/>
+    try {
 
-        </svg>
-    `,
+        const response = await fetch(
+            catalogPaths[mode],
+            {
+                cache: "no-cache"
+            }
+        );
 
-    lock: `
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.7"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+        if (!response.ok) {
+            throw new Error(
+                `HTTP ${response.status}`
+            );
+        }
 
-            <rect x="4" y="10"
-                  width="16" height="12" rx="3"/>
+        const data = await response.json();
 
-            <path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/>
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid catalog");
+        }
 
-        </svg>
-    `,
+        catalogs[mode] = data.filter(task =>
+            task &&
+            typeof task.id === "string" &&
+            typeof task.title === "string" &&
+            typeof task.subject === "string" &&
+            Number.isInteger(task.grade) &&
+            getTaskUrl(task.url, mode)
+        );
 
-    arrow: `
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.7"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+        catalogStatus[mode] = "ready";
 
-            <path d="m9 6 6 6-6 6"/>
+    } catch (error) {
 
-        </svg>
-    `
+        console.error(
+            `Catalog error: ${mode}`,
+            error
+        );
 
-};
+        catalogStatus[mode] = "error";
+    }
+
+    if (selectedMode === mode) {
+        renderTasks();
+    }
+}
+
+
+// ========================================
+// SAFE TASK URL
+// ========================================
+
+function getTaskUrl(path, mode) {
+
+    if (
+        typeof path !== "string" ||
+        !path.trim()
+    ) {
+        return null;
+    }
+
+    try {
+
+        const url = new URL(
+            path,
+            document.baseURI
+        );
+
+        const folder = new URL(
+            modeFolders[mode],
+            document.baseURI
+        );
+
+        if (url.origin !== folder.origin) {
+            return null;
+        }
+
+        if (
+            !url.pathname.startsWith(
+                folder.pathname
+            )
+        ) {
+            return null;
+        }
+
+        return url.href;
+
+    } catch {
+
+        return null;
+
+    }
+}
+
+
+// ========================================
+// CATEGORIES
+// ========================================
+
+function renderCategories() {
+
+    categoryButtons.forEach(button => {
+
+        const active =
+            button.dataset.mode === selectedMode;
+
+        button.classList.toggle(
+            "active",
+            active
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
+}
+
+
+categoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedMode = button.dataset.mode;
+        showAll = false;
+
+        renderCategories();
+        renderTasks();
+
+    });
+
+});
+
+
+// ========================================
+// FILTER BUTTON
+// ========================================
+
+function createFilterButton(
+    label,
+    active,
+    onClick
+) {
+
+    const button =
+        document.createElement("button");
+
+    button.type = "button";
+    button.className = "filter-button";
+
+    button.textContent = label;
+
+    button.classList.toggle(
+        "active",
+        active
+    );
+
+    button.setAttribute(
+        "aria-pressed",
+        String(active)
+    );
+
+    button.addEventListener(
+        "click",
+        onClick
+    );
+
+    return button;
+}
 
 
 // ========================================
@@ -219,49 +256,36 @@ const icons = {
 function renderSubjects() {
 
     subjectButtons.replaceChildren();
-    subjectSelect.replaceChildren();
 
     subjects.forEach(subject => {
 
-        const button = document.createElement("button");
+        const button = createFilterButton(
+            subject.name,
+            subject.id === selectedSubject,
+            () => {
 
-        button.type = "button";
-        button.className = "filter-button";
-        button.textContent = subject.name;
+                selectedSubject = subject.id;
 
-        const isActive = subject.id === selectedSubject;
+                if (
+                    !subject.grades.includes(
+                        selectedGrade
+                    )
+                ) {
+                    selectedGrade =
+                        subject.grades[0];
+                }
 
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", String(isActive));
+                showAll = false;
 
-        button.addEventListener("click", () => {
-            changeSubject(subject.id);
-        });
+                renderSubjects();
+                renderGrades();
+                renderTasks();
+            }
+        );
 
         subjectButtons.appendChild(button);
 
-        const option = document.createElement("option");
-
-        option.value = subject.id;
-        option.textContent = subject.name;
-
-        subjectSelect.appendChild(option);
-
     });
-
-    subjectSelect.value = selectedSubject;
-
-}
-
-
-function changeSubject(subjectId) {
-
-    selectedSubject = subjectId;
-    selectedGrade = null;
-
-    renderSubjects();
-    renderGrades();
-    renderTasks();
 
 }
 
@@ -273,14 +297,6 @@ function changeSubject(subjectId) {
 function renderGrades() {
 
     gradeButtons.replaceChildren();
-    gradeSelect.replaceChildren();
-
-    const placeholder = document.createElement("option");
-
-    placeholder.value = "";
-    placeholder.textContent = "Vali klass";
-
-    gradeSelect.appendChild(placeholder);
 
     const subject = subjects.find(
         item => item.id === selectedSubject
@@ -290,229 +306,340 @@ function renderGrades() {
 
     subject.grades.forEach(grade => {
 
-        const button = document.createElement("button");
+        const button = createFilterButton(
+            `${grade}. klass`,
+            grade === selectedGrade,
+            () => {
 
-        button.type = "button";
-        button.className = "filter-button";
-        button.textContent = `${grade}. klass`;
+                selectedGrade = grade;
+                showAll = false;
 
-        const isActive = selectedGrade === grade;
+                renderGrades();
+                renderTasks();
 
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", String(isActive));
-
-        button.addEventListener("click", () => {
-            changeGrade(grade);
-        });
+            }
+        );
 
         gradeButtons.appendChild(button);
 
-        const option = document.createElement("option");
-
-        option.value = String(grade);
-        option.textContent = `${grade}. klass`;
-
-        gradeSelect.appendChild(option);
-
     });
-
-    gradeSelect.value = selectedGrade === null
-        ? ""
-        : String(selectedGrade);
-
-}
-
-
-function changeGrade(grade) {
-
-    selectedGrade = grade;
-
-    renderGrades();
-    renderTasks();
 
 }
 
 
 // ========================================
-// TASK LIST
+// EMPTY STATE
+// ========================================
+
+function showMessage(message) {
+
+    const empty =
+        document.createElement("div");
+
+    empty.className = "empty-state";
+
+    empty.textContent = message;
+
+    taskList.appendChild(empty);
+}
+
+
+// ========================================
+// TASK COVER
+// ========================================
+
+function createCover(task, mode, index) {
+
+    const cover =
+        document.createElement("div");
+
+    cover.className = "task-cover";
+
+    const symbols = [
+        "π", "×", "%", "√",
+        "÷", "x", "+", "="
+    ];
+
+    const symbol =
+        document.createElement("span");
+
+    symbol.className = "cover-symbol";
+
+    symbol.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    symbol.textContent = symbols[
+        index % symbols.length
+    ];
+
+    cover.appendChild(symbol);
+
+    const imageUrl = getTaskUrl(
+        task.cover,
+        mode
+    );
+
+    if (imageUrl) {
+
+        const image =
+            document.createElement("img");
+
+        image.alt = "";
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        image.addEventListener(
+            "error",
+            () => image.remove()
+        );
+
+        image.src = imageUrl;
+
+        cover.appendChild(image);
+    }
+
+    return cover;
+}
+
+
+// ========================================
+// TASK CARD
+// ========================================
+
+function createTaskCard(task, mode, index) {
+
+    const card =
+        document.createElement("a");
+
+    card.className = "task-card";
+
+    card.href = getTaskUrl(
+        task.url,
+        mode
+    );
+
+    const cover = createCover(
+        task,
+        mode,
+        index
+    );
+
+    const content =
+        document.createElement("div");
+
+    content.className = "task-content";
+
+    const title =
+        document.createElement("h3");
+
+    title.textContent = task.title;
+
+    const description =
+        document.createElement("p");
+
+    description.textContent =
+        task.description ||
+        "Interaktiivne ülesanne";
+
+    const meta =
+        document.createElement("div");
+
+    meta.className = "task-meta";
+
+    const type =
+        document.createElement("span");
+
+    type.className = "task-type";
+
+    type.textContent =
+        mode === "lesson"
+            ? "Harjutamine"
+            : "Kodutöö";
+
+    const arrow =
+        document.createElement("span");
+
+    arrow.className = "task-arrow";
+    arrow.textContent = "→";
+
+    arrow.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    meta.append(type, arrow);
+
+    content.append(
+        title,
+        description,
+        meta
+    );
+
+    card.append(
+        cover,
+        content
+    );
+
+    return card;
+}
+
+
+// ========================================
+// SORTING
+// ========================================
+
+function getDate(value) {
+
+    const date = Date.parse(value);
+
+    return Number.isFinite(date)
+        ? date
+        : 0;
+}
+
+
+// ========================================
+// RENDER TASKS
 // ========================================
 
 function renderTasks() {
 
     taskList.replaceChildren();
 
-    if (selectedGrade === null) {
+    showAllButton.hidden = true;
 
-        results.hidden = true;
-        return;
-
-    }
-
-    results.hidden = false;
+    const isLesson =
+        selectedMode === "lesson";
 
     const subject = subjects.find(
         item => item.id === selectedSubject
     );
 
-    const filteredTasks = tasks.filter(task =>
-        task.subject === selectedSubject &&
-        task.grade === selectedGrade
-    );
+    if (showAll) {
 
-    resultsTitle.textContent =
-        `${subject.name} – ${selectedGrade}. klass`;
+        resultsTitle.textContent =
+            isLesson
+                ? "Kõik tunniülesanded"
+                : "Kõik kodused ülesanded";
 
-    resultsCount.textContent =
-        filteredTasks.length === 1
-            ? "1 ülesanne"
-            : `${filteredTasks.length} ülesannet`;
+    } else {
 
-
-    if (filteredTasks.length === 0) {
-
-        const empty = document.createElement("div");
-
-        empty.className = "empty-state";
-
-        empty.textContent =
-            "Selle klassi ülesanded lisatakse peagi.";
-
-        taskList.appendChild(empty);
-
-        return;
+        resultsTitle.textContent =
+            isLesson
+                ? "Viimased tunniülesanded"
+                : "Viimased kodused ülesanded";
 
     }
 
+    const context =
+        `${subject.name} · ${selectedGrade}. klass`;
 
-    filteredTasks.forEach(task => {
+    resultsCount.textContent = context;
 
-        const card = document.createElement("button");
+    const status =
+        catalogStatus[selectedMode];
 
-        card.type = "button";
-        card.className = "task-card";
+    if (status === "loading") {
 
-        card.setAttribute(
-            "aria-label",
-            `${task.title}. Ava ülesanne koodiga.`
+        showMessage(
+            "Ülesannete laadimine..."
         );
 
-        const icon = document.createElement("span");
+        return;
+    }
 
-        icon.className = "task-icon";
-        icon.innerHTML = icons.book;
+    if (status === "error") {
 
-        const content = document.createElement("div");
+        showMessage(
+            "Ülesannete laadimine ebaõnnestus. " +
+            "Palun värskenda lehte."
+        );
 
-        content.className = "task-content";
+        return;
+    }
 
-        const title = document.createElement("h3");
-        title.textContent = task.title;
+    const filteredTasks =
+        catalogs[selectedMode]
+            .map((task, index) => ({
+                task,
+                index
+            }))
+            .filter(({ task }) =>
+                task.subject === selectedSubject &&
+                task.grade === selectedGrade
+            )
+            .sort((a, b) =>
+                getDate(b.task.createdAt) -
+                getDate(a.task.createdAt) ||
+                b.index - a.index
+            )
+            .map(({ task }) => task);
 
-        const description = document.createElement("p");
-        description.textContent = task.description;
+    const total = filteredTasks.length;
 
-        content.append(title, description);
+    const countText = total === 1
+        ? "1 ülesanne"
+        : `${total} ülesannet`;
 
-        const status = document.createElement("span");
+    resultsCount.textContent =
+        `${context} · ${countText}`;
 
-        status.className = "task-status";
-        status.innerHTML = icons.lock + icons.arrow;
+    if (total === 0) {
 
-        card.append(icon, content, status);
+        showMessage(
+            "Selle klassi ülesanded lisatakse peagi."
+        );
 
-        card.addEventListener("click", () => {
-            openTask(task);
-        });
+        return;
+    }
+
+    const visibleTasks = showAll
+        ? filteredTasks
+        : filteredTasks.slice(0, TASK_LIMIT);
+
+    visibleTasks.forEach((task, index) => {
+
+        const card = createTaskCard(
+            task,
+            selectedMode,
+            index
+        );
 
         taskList.appendChild(card);
 
     });
 
-}
+    showAllButton.hidden =
+        total <= TASK_LIMIT;
 
+    showAllButton.textContent = showAll
+        ? "Näita vähem ↑"
+        : "Vaata kõiki →";
 
-// ========================================
-// ACCESS DIALOG
-// ========================================
-
-function openTask(task) {
-
-    selectedTask = task;
-
-    dialogTitle.textContent = task.title;
-
-    accessForm.reset();
-    accessMessage.textContent = "";
-
-    dialog.showModal();
-
-    accessCode.focus();
+    showAllButton.setAttribute(
+        "aria-expanded",
+        String(showAll)
+    );
 
 }
 
 
-document.getElementById("close-dialog")
-    .addEventListener("click", () => {
-
-        dialog.close();
-
-    });
-
-
-dialog.addEventListener("click", event => {
-
-    if (event.target === dialog) {
-        dialog.close();
-    }
-
-});
-
-
-accessForm.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    if (!selectedTask) return;
-
-    const code = accessCode.value.trim();
-
-    if (!code) {
-
-        accessMessage.textContent =
-            "Palun sisesta ligipääsukood.";
-
-        return;
-
-    }
-
-    // Supabase ühendatakse järgmises etapis.
-    // Ligipääsukoode ei salvestata avalikku JavaScripti.
-
-    accessMessage.textContent =
-        "Ülesanne ei ole veel aktiveeritud. " +
-        "Palun küsi õpetajalt lisainfot.";
-
-});
-
-
 // ========================================
-// MOBILE SELECTS
+// SHOW ALL
 // ========================================
 
-subjectSelect.addEventListener("change", event => {
+showAllButton.addEventListener(
+    "click",
+    () => {
 
-    changeSubject(event.target.value);
+        showAll = !showAll;
 
-});
+        renderTasks();
 
-
-gradeSelect.addEventListener("change", event => {
-
-    const grade = event.target.value;
-
-    changeGrade(grade === "" ? null : Number(grade));
-
-});
+    }
+);
 
 
 // ========================================
@@ -522,6 +649,10 @@ gradeSelect.addEventListener("change", event => {
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
+renderCategories();
 renderSubjects();
 renderGrades();
 renderTasks();
+
+loadCatalog("lesson");
+loadCatalog("homework");
