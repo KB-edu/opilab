@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ringjoon ja ring – ÕpiLab</title>
+
+<style>
+:root {
+    --primary: #7955cb;
+    --primary-dark: #6540b2;
+    --lavender: #eee7ff;
+    --mint: #dff3eb;
+    --yellow: #fff0d5;
+    --background: #f7f8fc;
+    --surface: #ffffff;
+    --text: #302740;
+    --muted: #716b80;
+    --border: #e7e4ef;
+    --green: #27785b;
+    --red: #b54c5c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    max-width: 1150px;
+    margin: auto;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.back-link {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 24px 20px 50px;
+}
+
+.hero {
+    border-radius: 22px;
+    background: linear-gradient(135deg, #f0e9ff, #e1d5fa);
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(26px, 4vw, 37px);
+    line-height: 1.2;
+    color: #493076;
+    margin: 8px 0 12px;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 14px;
+    color: #6e598f;
+}
+
+.hero-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.7px;
+}
+
+.hero svg {
+    width: 160px;
+    flex-shrink: 0;
+}
+
+.progress-card {
+    margin-top: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.progress-info strong {
+    color: var(--primary-dark);
+}
+
+progress {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #edeaf3;
+}
+
+progress::-webkit-progress-bar {
+    background: #edeaf3;
+}
+
+progress::-webkit-progress-value {
+    background: #8c71d3;
+    border-radius: 10px;
+}
+
+progress::-moz-progress-bar {
+    background: #8c71d3;
+    border-radius: 10px;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.section-button {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 10px;
+    text-align: left;
+    min-width: 0;
+}
+
+.section-button strong {
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.section-button small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.section-button.active {
+    border-color: #b59ae9;
+    background: var(--lavender);
+    color: var(--primary-dark);
+}
+
+.section-button.complete {
+    border-color: #a7d7c6;
+    background: var(--mint);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 20px;
+    align-items: start;
+}
+
+.task-card, .reference, .reflection {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.task-card h2 {
+    font-size: 23px;
+    line-height: 1.4;
+    margin: 17px 0;
+}
+
+.task-status {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.diagram {
+    background: #f5f0ff;
+    border-radius: 14px;
+    margin: 15px 0;
+    text-align: center;
+    padding: 15px;
+}
+
+.diagram svg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+}
+
+.given {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+.given-box {
+    flex: 1;
+    min-width: 120px;
+    background: var(--lavender);
+    border-radius: 12px;
+    padding: 13px 16px;
+}
+
+.given-box.find {
+    background: var(--mint);
+}
+
+.given-box small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.given-box strong {
+    font-size: 18px;
+}
+
+.calculation {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px;
+    margin: 18px 0;
+}
+
+.calculation h3 {
+    color: var(--primary-dark);
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin: 16px 0 8px;
+}
+
+input, select, textarea {
+    min-width: 0;
+    width: 100%;
+    font: inherit;
+    border: 1px solid #dcd7e7;
+    border-radius: 10px;
+    background: #fcfbff;
+    padding: 11px;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #eee7ff;
+}
+
+input.wrong, select.wrong {
+    border-color: #d97b87;
+    background: #fff0f2;
+}
+
+input.correct, select.correct {
+    border-color: #86c3aa;
+    background: #effaf5;
+}
+
+.math-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.math-row input {
+    width: 80px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.answer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.answer-row input {
+    max-width: 170px;
+}
+
+.answer-row select {
+    max-width: 115px;
+}
+
+.pi-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.choice {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 10px 0;
+    cursor: pointer;
+    background: #fcfbff;
+}
+
+.choice input {
+    width: auto;
+    accent-color: var(--primary);
+}
+
+.choice:has(input:checked) {
+    background: var(--lavender);
+    border-color: #b59ae9;
+}
+
+.hint {
+    margin: 20px 0;
+    background: var(--yellow);
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.feedback {
+    margin: 18px 0;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+.feedback.success {
+    background: var(--mint);
+    color: var(--green);
+}
+
+.feedback.error {
+    background: #fff0f2;
+    color: var(--red);
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.btn {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 18px;
+    background: white;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn.primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.btn.next {
+    background: var(--lavender);
+    color: var(--primary-dark);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.reference {
+    padding: 20px;
+    position: sticky;
+    top: 16px;
+}
+
+.reference summary {
+    color: var(--primary-dark);
+    font-size: 18px;
+}
+
+.reference table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.reference td {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 5px;
+}
+
+.reference td:first-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.formula-card {
+    padding: 13px;
+    background: #f5f1fc;
+    margin: 9px 0;
+    border-radius: 10px;
+}
+
+.formula-card small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.formula-card strong {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.formula-card.area {
+    background: var(--lavender);
+}
+
+.reference-note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.concepts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    text-align: center;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.concepts svg {
+    width: 100%;
+    max-width: 100px;
+}
+
+.reflection h2 {
+    margin-top: 0;
+}
+
+.reflection-result {
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--lavender);
+    text-align: center;
+}
+
+.reflection-result strong {
+    display: block;
+    font-size: 34px;
+    color: var(--primary-dark);
+}
+
+.reflection label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.reflection textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.storage-info {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 24px;
+}
+
+footer {
+    font-size: 12px;
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 3px solid #b59ae9;
+    outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    .workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reference {
+        position: static;
+        grid-row: 1;
+    }
+
+    .sections {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 14px 12px 30px;
+    }
+
+    .hero {
+        padding: 22px 18px;
+    }
+
+    .hero svg {
+        display: none;
+    }
+
+    .task-card, .reflection {
+        padding: 17px;
+    }
+
+    .task-card h2 {
+        font-size: 19px;
+    }
+
+    .calculation {
+        padding: 13px;
+    }
+
+    .math-row {
+        gap: 5px;
+        font-size: 16px;
+    }
+
+    .math-row input {
+        width: 59px;
+        padding: 9px 5px;
+        font-size: 15px;
+    }
+
+    .navigation .btn {
+        flex: 1;
+        padding: 11px 9px;
+    }
+
+    .section-button {
+        padding: 10px 8px;
+    }
+
+    .section-button strong {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <a class="logo" href="../../../../index.html">
+            Õpi<span>Lab</span>
+        </a>
+
+        <a class="back-link" href="../../../../index.html">
+            ← Tagasi ülesannete juurde
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <div class="hero-label">
+                MATEMAATIKA · 6. KLASS · 45 MIN
+            </div>
+
+            <h1>Ringjoon ja ring</h1>
+
+            <p>
+                Vali valem, asenda tähed arvudega,
+                arvuta ja kontrolli vastust.
+            </p>
+        </div>
+
+        <svg viewBox="0 0 180 140" aria-hidden="true">
+            <circle cx="90" cy="70" r="55"
+                    fill="#c9b6ee"
+                    stroke="#7955cb"
+                    stroke-width="2"/>
+
+            <path d="M35 70 H145"
+                  stroke="#388b75"
+                  stroke-width="2"/>
+
+            <path d="M90 70 V15"
+                  stroke="#bc8652"
+                  stroke-width="2"/>
+
+            <circle cx="90" cy="70" r="3" fill="#7955cb"/>
+
+            <text x="100" y="45" fill="#97652f"
+                  font-size="16">r</text>
+
+            <text x="60" y="62" fill="#27785b"
+                  font-size="16">d</text>
+
+            <text x="90" y="103" text-anchor="middle"
+                  fill="#6540b2" font-size="22">S</text>
+        </svg>
+    </section>
+
+    <section class="progress-card">
+        <div class="progress-info">
+            <strong id="progress-text">0 / 24 ülesannet</strong>
+            <span id="storage-timer">Harjutamise aeg: 45 min</span>
+        </div>
+
+        <progress id="progress" value="0" max="24"></progress>
+    </section>
+
+    <nav id="sections" class="sections"
+         aria-label="Ülesannete osad"></nav>
+
+    <div class="workspace">
+
+        <div id="task-area"></div>
+
+        <aside class="reference">
+            <details id="formula-reference" open>
+                <summary>Valemid ja tähised</summary>
+
+                <div class="concepts">
+                    <div>
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="39"
+                                    fill="none"
+                                    stroke="#7955cb"
+                                    stroke-width="3"/>
+                        </svg>
+                        <strong>Ringjoon</strong>
+                    </div>
+
+                    <div>
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="39"
+                                    fill="#c9b6ee"
+                                    stroke="#7955cb"
+                                    stroke-width="2"/>
+                        </svg>
+                        <strong>Ring</strong>
+                    </div>
+                </div>
+
+                <table>
+                    <tr><td>r</td><td>raadius</td></tr>
+                    <tr><td>d</td><td>diameeter</td></tr>
+                    <tr><td>C</td><td>ringjoone pikkus</td></tr>
+                    <tr><td>S</td><td>ringi pindala</td></tr>
+                    <tr><td>π</td><td>pii ≈ 3,14</td></tr>
+                </table>
+
+                <div class="formula-card">
+                    <small>Raadius</small>
+                    <strong>r = d : 2</strong>
+                </div>
+
+                <div class="formula-card">
+                    <small>Diameeter</small>
+                    <strong>d = 2 · r</strong>
+                </div>
+
+                <div class="formula-card">
+                    <small>Ringjoone pikkus</small>
+                    <strong>C = π · d</strong>
+                </div>
+
+                <div class="formula-card">
+                    <small>Ringjoone pikkus</small>
+                    <strong>C = 2 · π · r</strong>
+                </div>
+
+                <div class="formula-card area">
+                    <small>Ringi pindala</small>
+                    <strong>S = π · r²</strong>
+                    <br>
+                    S = π · r · r
+                </div>
+
+                <p class="reference-note">
+                    r² = r · r
+                </p>
+
+                <p class="reference-note">
+                    <strong>Pikkusühikud:</strong><br>
+                    mm, cm, dm, m
+                </p>
+
+                <p class="reference-note">
+                    <strong>Pindalaühikud:</strong><br>
+                    mm², cm², dm², m²
+                </p>
+
+                <p class="reference-note">
+                    Kui on antud diameeter, aga valemis
+                    on vaja raadiust, leia kõigepealt
+                    raadius.
+                </p>
+            </details>
+        </aside>
+
+    </div>
+
+    <p id="storage-info" class="storage-info">
+        Tunniülesanne. Vastuseid ei saadeta õpetajale.
+        Edenemine salvestatakse ajutiselt kuni 60 minutiks.
+    </p>
+
+</main>
+
+<footer>
+    ÕpiLab · Matemaatika · Õppimine omas tempos
+</footer>
+
+<script src="../../../storage.js"></script>
+
+<script>
+
+// ==========================================
+// SETTINGS
+// ==========================================
+
+const TASK_ID = "6-ringjoon-ja-ring-v1";
+const TTL = 60 * 60 * 1000;
+const PI = 3.14;
+
+const formulas = {
+    radius: "r = d : 2",
+    diameter: "d = 2 · r",
+    circumferenceD: "C = π · d",
+    circumferenceR: "C = 2 · π · r",
+    area: "S = π · r²"
+};
+
+const units = [
+    "mm", "cm", "dm", "m",
+    "mm²", "cm²", "dm²", "m²"
+];
+
+const format = n =>
+    Number(n.toFixed(2)).toString().replace(".", ",");
+
+function round(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+
+// ==========================================
+// CALCULATION BUILDER
+// ==========================================
+
+function calculation(type, value, unit) {
+
+    let letter;
+    let values;
+    let operator;
+    let result;
+    let resultUnit;
+    let title;
+
+    switch (type) {
+
+        case "radius":
+            letter = "r";
+            values = [value, 2];
+            operator = ":";
+            result = value / 2;
+            resultUnit = unit;
+            title = "Leia raadius.";
+            break;
+
+        case "diameter":
+            letter = "d";
+            values = [2, value];
+            operator = "·";
+            result = 2 * value;
+            resultUnit = unit;
+            title = "Leia diameeter.";
+            break;
+
+        case "circumferenceD":
+            letter = "C";
+            values = [PI, value];
+            operator = "·";
+            result = PI * value;
+            resultUnit = unit;
+            title = "Leia ringjoone pikkus.";
+            break;
+
+        case "circumferenceR":
+            letter = "C";
+            values = [2, PI, value];
+            operator = "·";
+            result = 2 * PI * value;
+            resultUnit = unit;
+            title = "Leia ringjoone pikkus.";
+            break;
+
+        case "area":
+            letter = "S";
+            values = [PI, value, value];
+            operator = "·";
+            result = PI * value * value;
+            resultUnit = unit + "²";
+            title = "Leia ringi pindala.";
+            break;
+    }
+
+    return {
+        type,
+        letter,
+        values,
+        operator,
+        result: round(result),
+        unit: resultUnit,
+        title
+    };
+}
+
+function choice(prompt, options, correct, hint) {
+    return {
+        kind: "choice",
+        prompt,
+        options,
+        correct,
+        hint
+    };
+}
+
+function exercise(prompt, given, find, steps, hint, diagram) {
+    return {
+        kind: "calculation",
+        prompt,
+        given,
+        find,
+        steps,
+        hint,
+        diagram
+    };
+}
+
+
+// ==========================================
+// TASKS
+// ==========================================
+
+const sections = [
+
+    // --------------------------------------
+    // 1. TÄHISED JA MÕISTED
+    // --------------------------------------
+
+    {
+        title: "Tähised ja mõisted",
+        minutes: 5,
+        tasks: [
+
+            choice(
+                "Millise tähega tähistatakse raadiust?",
+                ["d", "C", "r", "S"],
+                "r",
+                "Raadius ühendab ringi keskpunkti ja ringjoone punkti."
+            ),
+
+            choice(
+                "Millise tähega tähistatakse diameetrit?",
+                ["r", "d", "π", "S"],
+                "d",
+                "Diameeter ehk läbimõõt läbib ringi keskpunkti."
+            ),
+
+            choice(
+                "Mida tähistab täht C?",
+                [
+                    "Ringi pindala",
+                    "Raadius",
+                    "Diameeter",
+                    "Ringjoone pikkus"
+                ],
+                "Ringjoone pikkus",
+                "C näitab, kui pikk on ringi piirjoon."
+            ),
+
+            choice(
+                "Mida tähistab täht S?",
+                [
+                    "Ringi pindala",
+                    "Ringjoone pikkus",
+                    "Raadius",
+                    "Diameeter"
+                ],
+                "Ringi pindala",
+                "Pindala näitab, kui suure osa tasandist kujund katab."
+            ),
+
+            choice(
+                "Millist π ligikaudset väärtust kasutame?",
+                ["3,41", "2,14", "3,14", "4,13"],
+                "3,14",
+                "Tuleta meelde pii väärtus."
+            ),
+
+            choice(
+                "Milline väide ringi ja ringjoone kohta on õige?",
+                [
+                    "Ring ja ringjoon on täpselt sama mõiste.",
+                    "Ringjoon on ringi piirjoon.",
+                    "Ringjoon sisaldab kogu ringi sisepiirkonda.",
+                    "Ringil ei ole pindala."
+                ],
+                "Ringjoon on ringi piirjoon.",
+                "Mõtle pitsale: ringjoon on pitsat ümbritsev piirjoon, ring on kogu pitsa."
+            )
+        ]
+    },
+
+
+    // --------------------------------------
+    // 2. RAADIUS JA DIAMEETER
+    // --------------------------------------
+
+    {
+        title: "Raadius ja diameeter",
+        minutes: 7,
+        tasks: [
+
+            exercise(
+                "Arvuta ringi diameeter.",
+                "r = 6 cm",
+                "d = ?",
+                [
+                    calculation("diameter", 6, "cm")
+                ],
+                "Diameeter koosneb kahest raadiusest.",
+                {type: "r", value: 6, unit: "cm"}
+            ),
+
+            exercise(
+                "Arvuta ringi raadius.",
+                "d = 18 cm",
+                "r = ?",
+                [
+                    calculation("radius", 18, "cm")
+                ],
+                "Raadius on pool diameetrist.",
+                {type: "d", value: 18, unit: "cm"}
+            ),
+
+            exercise(
+                "Arvuta ringi diameeter.",
+                "r = 4,5 dm",
+                "d = ?",
+                [
+                    calculation("diameter", 4.5, "dm")
+                ],
+                "Kirjuta kõigepealt valem ja asenda r antud arvuga.",
+                {type: "r", value: 4.5, unit: "dm"}
+            ),
+
+            exercise(
+                "Arvuta ringi raadius.",
+                "d = 15 mm",
+                "r = ?",
+                [
+                    calculation("radius", 15, "mm")
+                ],
+                "Diameeter tuleb jagada kahega.",
+                {type: "d", value: 15, unit: "mm"}
+            )
+        ]
+    },
+
+
+    // --------------------------------------
+    // 3. RINGJOONE PIKKUS
+    // --------------------------------------
+
+    {
+        title: "Ringjoone pikkus",
+        minutes: 10,
+        tasks: [
+
+            exercise(
+                "Arvuta ringjoone pikkus.",
+                "d = 10 cm",
+                "C = ?",
+                [
+                    calculation("circumferenceD", 10, "cm")
+                ],
+                "Vali valem, milles kasutatakse diameetrit.",
+                {type: "d", value: 10, unit: "cm"}
+            ),
+
+            exercise(
+                "Arvuta ringjoone pikkus.",
+                "r = 5 cm",
+                "C = ?",
+                [
+                    calculation("circumferenceR", 5, "cm")
+                ],
+                "Vali valem, milles kasutatakse raadiust.",
+                {type: "r", value: 5, unit: "cm"}
+            ),
+
+            exercise(
+                "Leia ringjoone pikkus.",
+                "d = 12 dm",
+                "C = ?",
+                [
+                    calculation("circumferenceD", 12, "dm")
+                ],
+                "Asenda π arvuga 3,14 ja d antud diameetriga."
+            ),
+
+            exercise(
+                "Leia ringjoone pikkus.",
+                "r = 7 mm",
+                "C = ?",
+                [
+                    calculation("circumferenceR", 7, "mm")
+                ],
+                "Ära unusta valemis olevat arvu 2."
+            ),
+
+            exercise(
+                "Leia kõigepealt diameeter ja seejärel ringjoone pikkus.",
+                "r = 3 cm",
+                "d = ?; C = ?",
+                [
+                    calculation("diameter", 3, "cm"),
+                    calculation("circumferenceD", 6, "cm")
+                ],
+                "Kasuta esimeses sammus raadiust. Teises sammus kasuta leitud diameetrit."
+            )
+        ]
+    },
+
+
+    // --------------------------------------
+    // 4. RINGI PINDALA
+    // --------------------------------------
+
+    {
+        title: "Ringi pindala",
+        minutes: 11,
+        tasks: [
+
+            exercise(
+                "Arvuta ringi pindala.",
+                "r = 3 cm",
+                "S = ?",
+                [
+                    calculation("area", 3, "cm")
+                ],
+                "r² tähendab r · r, mitte r · 2.",
+                {type: "r", value: 3, unit: "cm"}
+            ),
+
+            exercise(
+                "Arvuta ringi pindala.",
+                "r = 5 dm",
+                "S = ?",
+                [
+                    calculation("area", 5, "dm")
+                ],
+                "Asenda mõlemad raadiused arvuga 5.",
+                {type: "r", value: 5, unit: "dm"}
+            ),
+
+            exercise(
+                "Arvuta ringi pindala, kui on antud diameeter.",
+                "d = 8 dm",
+                "S = ?",
+                [
+                    calculation("radius", 8, "dm"),
+                    calculation("area", 4, "dm")
+                ],
+                "Pindala valemis kasutatakse raadiust. Leia see kõigepealt.",
+                {type: "d", value: 8, unit: "dm"}
+            ),
+
+            exercise(
+                "Leia ringi pindala.",
+                "d = 14 cm",
+                "S = ?",
+                [
+                    calculation("radius", 14, "cm"),
+                    calculation("area", 7, "cm")
+                ],
+                "Ära pane diameetrit otse pindala valemisse."
+            ),
+
+            exercise(
+                "Leia ringjoone pikkus ja ringi pindala.",
+                "r = 4 cm",
+                "C = ?; S = ?",
+                [
+                    calculation("circumferenceR", 4, "cm"),
+                    calculation("area", 4, "cm")
+                ],
+                "Ringjoone pikkusel ja ringi pindalal on erinevad valemid ning erinevad ühikud."
+            )
+        ]
+    },
+
+
+    // --------------------------------------
+    // 5. TEKSTÜLESANDED
+    // --------------------------------------
+
+    {
+        title: "Tekstülesanded",
+        minutes: 9,
+        tasks: [
+
+            exercise(
+                "Ümmarguse pitsa läbimõõt on 30 cm. Kui pikk on pitsa serv?",
+                "d = 30 cm",
+                "C = ?",
+                [
+                    calculation("circumferenceD", 30, "cm")
+                ],
+                "Pitsa serv on ringjoon. Otsime ringjoone pikkust.",
+                {type: "d", value: 30, unit: "cm"}
+            ),
+
+            exercise(
+                "Ümmarguse lillepeenra raadius on 2 m. Kui palju on vaja äärist, et ümbritseda kogu lillepeenar?",
+                "r = 2 m",
+                "C = ?",
+                [
+                    calculation("circumferenceR", 2, "m")
+                ],
+                "Ääris paigaldatakse ümber lillepeenra. Leia ringjoone pikkus."
+            ),
+
+            exercise(
+                "Ümmarguse vaiba läbimõõt on 4 m. Kui suur on vaiba pindala?",
+                "d = 4 m",
+                "S = ?",
+                [
+                    calculation("radius", 4, "m"),
+                    calculation("area", 2, "m")
+                ],
+                "Vaiba pindala leidmiseks on vaja raadiust.",
+                {type: "d", value: 4, unit: "m"}
+            ),
+
+            exercise(
+                "Ümmarguse laua raadius on 6 dm. Leia lauaplaadi serva pikkus ja lauaplaadi pindala.",
+                "r = 6 dm",
+                "C = ?; S = ?",
+                [
+                    calculation("circumferenceR", 6, "dm"),
+                    calculation("area", 6, "dm")
+                ],
+                "Serva pikkus on C. Lauaplaadi pindala on S. Kontrolli ka mõõtühikuid."
+            )
+        ]
+    }
+];
+
+
+// ==========================================
+// FLATTEN TASK LIST
+// ==========================================
+
+const tasks = [];
+
+sections.forEach((section, sectionIndex) => {
+
+    section.start = tasks.length;
+
+    section.tasks.forEach((task, index) => {
+        tasks.push({
+            ...task,
+            id: `s${sectionIndex}-q${index}`,
+            sectionIndex
+        });
+    });
+
+});
+
+const TOTAL = tasks.length;
+
+
+// ==========================================
+// TEMPORARY STORAGE
+// ==========================================
+
+function newState() {
+    return {
+        position: 0,
+        answers: {},
+        completed: {},
+        reflection: {},
+        expiresAt: null
+    };
+}
+
+let state = newState();
+
+const storageAvailable =
+    typeof LessonStorage !== "undefined";
+
+if (storageAvailable) {
+
+    const saved = LessonStorage.load(TASK_ID);
+
+    if (
+        saved &&
+        saved.answers &&
+        saved.completed &&
+        saved.reflection &&
+        saved.expiresAt > Date.now()
+    ) {
+        state = saved;
+
+        state.position = Math.max(
+            0,
+            Math.min(TOTAL, Number(state.position) || 0)
+        );
+    }
+
+}
+
+function saveState() {
+
+    if (!state.expiresAt) {
+        state.expiresAt = Date.now() + TTL;
+    }
+
+    const saved = storageAvailable &&
+        LessonStorage.save(TASK_ID, state);
+
+    if (!saved) {
+        document.getElementById("storage-info").textContent =
+            "Brauseris ei õnnestunud edenemist salvestada. " +
+            "Vastused säilivad ainult avatud lehel.";
+    }
+
+}
+
+function resetState() {
+
+    if (storageAvailable) {
+        try {
+            LessonStorage.clear(TASK_ID);
+        } catch (error) {
+            console.warn("Storage unavailable", error);
+        }
+    }
+
+    state = newState();
+
+    render();
+}
+
+function checkExpiration() {
+
+    if (
+        state.expiresAt &&
+        Date.now() >= state.expiresAt
+    ) {
+        resetState();
+
+        alert(
+            "60 minutit on möödunud. " +
+            "Ajutiselt salvestatud vastused on kustutatud."
+        );
+
+        return true;
+    }
+
+    return false;
+}
+
+function updateTimer() {
+
+    if (checkExpiration()) return;
+
+    const timer =
+        document.getElementById("storage-timer");
+
+    if (!state.expiresAt) {
+        timer.textContent = "Harjutamise aeg: 45 min";
+        return;
+    }
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((state.expiresAt - Date.now()) / 1000)
+    );
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    timer.textContent =
+        `Salvestus: ${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+setInterval(updateTimer, 1000);
+
+
+// ==========================================
+// DOM HELPERS
+// ==========================================
+
+const taskArea = document.getElementById("task-area");
+
+let currentFields = [];
+
+function element(tag, className, text) {
+
+    const node = document.createElement(tag);
+
+    if (className) {
+        node.className = className;
+    }
+
+    if (text !== undefined) {
+        node.textContent = text;
+    }
+
+    return node;
+}
+
+function completedCount() {
+    return tasks.filter(task =>
+        state.completed[task.id] === true
+    ).length;
+}
+
+function updateProgress() {
+
+    const count = completedCount();
+
+    const progress =
+        document.getElementById("progress");
+
+    progress.max = TOTAL;
+    progress.value = count;
+
+    document.getElementById("progress-text").textContent =
+        `${count} / ${TOTAL} ülesannet tehtud`;
+
+    renderSections();
+}
+
+function navigate(position) {
+
+    if (checkExpiration()) return;
+
+    state.position = Math.max(
+        0,
+        Math.min(TOTAL, position)
+    );
+
+    saveState();
+    render();
+
+    document.querySelector(".workspace")
+        .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+}
+
+
+// ==========================================
+// SECTION NAVIGATION
+// ==========================================
+
+function renderSections() {
+
+    const container =
+        document.getElementById("sections");
+
+    container.replaceChildren();
+
+    sections.forEach((section, index) => {
+
+        const done = tasks.filter(task =>
+            task.sectionIndex === index &&
+            state.completed[task.id]
+        ).length;
+
+        const button = element(
+            "button",
+            "section-button"
+        );
+
+        button.type = "button";
+
+        button.append(
+            element("strong", "", `${index + 1}. ${section.title}`),
+            element("small", "", `${done}/${section.tasks.length} · ${section.minutes} min`)
+        );
+
+        if (done === section.tasks.length) {
+            button.classList.add("complete");
+        }
+
+        if (
+            tasks[state.position] &&
+            tasks[state.position].sectionIndex === index
+        ) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+
+            const firstIncomplete = tasks.findIndex(task =>
+                task.sectionIndex === index &&
+                !state.completed[task.id]
+            );
+
+            navigate(
+                firstIncomplete >= 0
+                    ? firstIncomplete
+                    : section.start
+            );
+        });
+
+        container.appendChild(button);
+    });
+
+    const finalButton = element(
+        "button",
+        "section-button"
+    );
+
+    finalButton.type = "button";
+
+    finalButton.append(
+        element("strong", "", "6. Kokkuvõte"),
+        element("small", "", "3 min")
+    );
+
+    if (state.position === TOTAL) {
+        finalButton.classList.add("active");
+    }
+
+    finalButton.addEventListener("click", () => {
+        navigate(TOTAL);
+    });
+
+    container.appendChild(finalButton);
+}
+
+
+// ==========================================
+// ANSWER HANDLING
+// ==========================================
+
+function setAnswer(task, key, value) {
+
+    if (checkExpiration()) return;
+
+    if (!state.answers[task.id]) {
+        state.answers[task.id] = {};
+    }
+
+    state.answers[task.id][key] = value;
+
+    delete state.completed[task.id];
+
+    const feedback =
+        document.getElementById("feedback");
+
+    if (feedback) {
+        feedback.hidden = true;
+    }
+
+    const status =
+        document.getElementById("task-status");
+
+    if (status) {
+        status.textContent = "";
+    }
+
+    currentFields.forEach(field => {
+
+        if (field.node) {
+            field.node.classList.remove(
+                "wrong",
+                "correct"
+            );
+        }
+
+    });
+
+    saveState();
+    updateProgress();
+}
+
+function getAnswer(task, key) {
+    return state.answers[task.id]?.[key] ?? "";
+}
+
+function numericCorrect(value, expected) {
+
+    if (
+        typeof value !== "string" ||
+        value.trim() === ""
+    ) {
+        return false;
+    }
+
+    const normalized =
+        value.trim().replace(",", ".");
+
+    if (!/^-?\d+(?:\.\d+)?$/.test(normalized)) {
+        return false;
+    }
+
+    return Math.abs(
+        Number(normalized) - expected
+    ) < 0.000001;
+}
+
+
+// ==========================================
+// CREATE INPUTS
+// ==========================================
+
+function numberInput(task, key, expected, message, label) {
+
+    const input = element("input");
+
+    input.type = "text";
+    input.inputMode = "decimal";
+    input.autocomplete = "off";
+    input.placeholder = "?";
+
+    input.setAttribute("aria-label", label);
+    input.value = getAnswer(task, key);
+
+    input.addEventListener("input", () => {
+        setAnswer(task, key, input.value);
+    });
+
+    currentFields.push({
+        key,
+        node: input,
+        expected,
+        numeric: true,
+        message
+    });
+
+    return input;
+}
+
+function selectInput(task, key, options, expected, message, label) {
+
+    const select = element("select");
+
+    select.setAttribute("aria-label", label);
+
+    const placeholder = element(
+        "option",
+        "",
+        "Vali..."
+    );
+
+    placeholder.value = "";
+    select.appendChild(placeholder);
+
+    options.forEach(([value, name]) => {
+
+        const option =
+            element("option", "", name);
+
+        option.value = value;
+        select.appendChild(option);
+    });
+
+    select.value = getAnswer(task, key);
+
+    select.addEventListener("change", () => {
+        setAnswer(task, key, select.value);
+    });
+
+    currentFields.push({
+        key,
+        node: select,
+        expected,
+        numeric: false,
+        message
+    });
+
+    return select;
+}
+
+
+// ==========================================
+// DIAGRAM
+// ==========================================
+
+function createDiagram(task) {
+
+    const diagram = task.diagram;
+
+    const box = element("div", "diagram");
+
+    const area = task.steps.some(
+        step => step.type === "area"
+    );
+
+    const fill = area ? "#d9c9f5" : "#ffffff";
+
+    const lineStart = diagram.type === "d" ? 65 : 130;
+
+    const label =
+        `${diagram.type} = ${format(diagram.value)} ${diagram.unit}`;
+
+    box.innerHTML = `
+        <svg viewBox="0 0 260 155"
+             role="img"
+             aria-label="${label}">
+
+            <circle cx="130" cy="77" r="65"
+                    fill="${fill}"
+                    stroke="#7955cb"
+                    stroke-width="2.5"/>
+
+            <path d="M${lineStart} 77 H195"
+                  stroke="#6540b2"
+                  stroke-width="2"/>
+
+            <circle cx="130" cy="77" r="3"
+                    fill="#6540b2"/>
+
+            <text x="130" y="62"
+                  text-anchor="middle"
+                  font-size="13"
+                  fill="#493076">${label}</text>
+
+        </svg>
+    `;
+
+    return box;
+}
+
+
+// ==========================================
+// CALCULATION UI
+// ==========================================
+
+function createCalculation(task, step, index) {
+
+    const box = element("div", "calculation");
+
+    box.appendChild(
+        element(
+            "h3",
+            "",
+            `${index + 1}. ${step.title}`
+        )
+    );
+
+    const key = `step${index}`;
+
+    // Step 1: formula
+
+    box.appendChild(
+        element(
+            "label",
+            "field-label",
+            "a) Vali õige valem."
+        )
+    );
+
+    box.appendChild(
+        selectInput(
+            task,
+            `${key}-formula`,
+            Object.entries(formulas),
+            step.type,
+            `Samm ${index + 1}: kontrolli valemit. Mõtle, mida tuleb leida ja milline suurus on antud.`,
+            "Valem"
+        )
+    );
+
+    // Step 2: substitution
+
+    box.appendChild(
+        element(
+            "label",
+            "field-label",
+            "b) Asenda valemis tähed arvudega."
+        )
+    );
+
+    const math = element("div", "math-row");
+
+    math.appendChild(
+        element("span", "", `${step.letter} =`)
+    );
+
+    step.values.forEach((value, valueIndex) => {
+
+        if (valueIndex > 0) {
+            math.appendChild(
+                element("span", "", step.operator)
+            );
+        }
+
+        math.appendChild(
+            numberInput(
+                task,
+                `${key}-number${valueIndex}`,
+                value,
+                `Samm ${index + 1}: kontrolli arvude asendamist valemis.`,
+                `Asendatav arv ${valueIndex + 1}`
+            )
+        );
+    });
+
+    box.appendChild(math);
+
+    if (
+        step.type === "area" ||
+        step.type.startsWith("circumference")
+    ) {
+        box.appendChild(
+            element(
+                "div",
+                "pi-note",
+                "Kasuta π ≈ 3,14."
+            )
+        );
+    }
+
+    if (step.type === "area") {
+        box.appendChild(
+            element(
+                "div",
+                "pi-note",
+                "Pea meeles: r² = r · r."
+            )
+        );
+    }
+
+    // Step 3: result
+
+    box.appendChild(
+        element(
+            "label",
+            "field-label",
+            "c) Arvuta ja kirjuta vastus koos ühikuga."
+        )
+    );
+
+    const answerRow = element(
+        "div",
+        "answer-row"
+    );
+
+    answerRow.appendChild(
+        element("strong", "", `${step.letter} =`)
+    );
+
+    answerRow.appendChild(
+        numberInput(
+            task,
+            `${key}-result`,
+            step.result,
+            `Samm ${index + 1}: valem ja asendus tuleb läbi arvutada. Kontrolli arvutamist.`,
+            "Arvutuse tulemus"
+        )
+    );
+
+    answerRow.appendChild(
+        selectInput(
+            task,
+            `${key}-unit`,
+            units.map(unit => [unit, unit]),
+            step.unit,
+            `Samm ${index + 1}: kontrolli mõõtühikut. Pindalaühik peab olema ruutühik.`,
+            "Mõõtühik"
+        )
+    );
+
+    box.appendChild(answerRow);
+
+    return box;
+}
+
+
+// ==========================================
+// CHOICE QUESTIONS
+// ==========================================
+
+function createChoices(task, container) {
+
+    task.options.forEach(option => {
+
+        const label = element("label", "choice");
+
+        const input = element("input");
+
+        input.type = "radio";
+        input.name = "choice";
+        input.value = option;
+
+        input.checked =
+            getAnswer(task, "choice") === option;
+
+        input.addEventListener("change", () => {
+            setAnswer(task, "choice", option);
+        });
+
+        label.append(
+            input,
+            element("span", "", option)
+        );
+
+        container.appendChild(label);
+    });
+
+    currentFields.push({
+        key: "choice",
+        expected: task.correct,
+        numeric: false,
+        message: "Vaata tähiseid ja mõisteid ning proovi uuesti."
+    });
+}
+
+
+// ==========================================
+// CHECK ANSWERS
+// ==========================================
+
+function checkTask(task, silent = false) {
+
+    if (checkExpiration()) return;
+
+    const errors = [];
+
+    currentFields.forEach(field => {
+
+        const answer =
+            getAnswer(task, field.key);
+
+        const correct = field.numeric
+            ? numericCorrect(answer, field.expected)
+            : answer === field.expected;
+
+        if (field.node) {
+
+            field.node.classList.toggle(
+                "correct",
+                correct
+            );
+
+            field.node.classList.toggle(
+                "wrong",
+                !correct
+            );
+        }
+
+        if (!correct) {
+            errors.push(field.message);
+        }
+    });
+
+    const feedback =
+        document.getElementById("feedback");
+
+    const status =
+        document.getElementById("task-status");
+
+    feedback.hidden = false;
+
+    if (errors.length === 0) {
+
+        state.completed[task.id] = true;
+
+        feedback.className =
+            "feedback success";
+
+        status.textContent = "Tehtud";
+
+        if (task.kind === "choice") {
+
+            feedback.textContent =
+                "Õige! Tubli töö.\n" + task.hint;
+
+        } else {
+
+            const solutions = task.steps.map(step => {
+
+                const substitution =
+                    step.values.map(format).join(
+                        ` ${step.operator} `
+                    );
+
+                return (
+                    formulas[step.type] + "\n" +
+                    step.letter + " = " +
+                    substitution + " = " +
+                    format(step.result) + " " +
+                    step.unit
+                );
+            });
+
+            feedback.textContent =
+                "Õige! Kõik sammud on õigesti tehtud.\n\n" +
+                solutions.join("\n\n");
+        }
+
+    } else {
+
+        delete state.completed[task.id];
+
+        feedback.className =
+            "feedback error";
+
+        feedback.textContent =
+            "Kontrolli veel kord.\n" + errors[0];
+
+        status.textContent = "";
+    }
+
+    if (!silent) {
+        saveState();
+    }
+
+    updateProgress();
+}
+
+
+// ==========================================
+// RENDER TASK
+// ==========================================
+
+function renderTask(task) {
+
+    const card = element("article", "task-card");
+
+    const header = element("div", "task-header");
+
+    header.appendChild(
+        element(
+            "span",
+            "",
+            `${sections[task.sectionIndex].title} · Ülesanne ${state.position + 1}/${TOTAL}`
+        )
+    );
+
+    const status =
+        element("span", "task-status");
+
+    status.id = "task-status";
+
+    header.appendChild(status);
+    card.appendChild(header);
+
+    card.appendChild(
+        element("h2", "", task.prompt)
+    );
+
+    if (task.kind === "choice") {
+
+        createChoices(task, card);
+
+    } else {
+
+        if (task.diagram) {
+            card.appendChild(
+                createDiagram(task)
+            );
+        }
+
+        const given = element("div", "given");
+
+        const first = element("div", "given-box");
+
+        first.append(
+            element("small", "", "Antud"),
+            element("strong", "", task.given)
+        );
+
+        const second = element(
+            "div",
+            "given-box find"
+        );
+
+        second.append(
+            element("small", "", "Leida"),
+            element("strong", "", task.find)
+        );
+
+        given.append(first, second);
+
+        card.appendChild(given);
+
+        task.steps.forEach((step, index) => {
+
+            card.appendChild(
+                createCalculation(task, step, index)
+            );
+
+        });
+
+    }
+
+    // Hint
+
+    const hint = element("details", "hint");
+
+    hint.append(
+        element("summary", "", "Vajan vihjet"),
+        element("p", "", task.hint)
+    );
+
+    card.appendChild(hint);
+
+    // Feedback
+
+    const feedback = element("div", "feedback");
+
+    feedback.id = "feedback";
+    feedback.hidden = true;
+    feedback.setAttribute("aria-live", "polite");
+
+    card.appendChild(feedback);
+
+    // Navigation
+
+    const nav = element("div", "navigation");
+
+    const previous = element(
+        "button",
+        "btn",
+        "← Eelmine"
+    );
+
+    previous.type = "button";
+    previous.disabled = state.position === 0;
+
+    previous.addEventListener("click", () => {
+        navigate(state.position - 1);
+    });
+
+    const check = element(
+        "button",
+        "btn primary",
+        "Kontrolli vastust"
+    );
+
+    check.type = "button";
+
+    check.addEventListener("click", () => {
+        checkTask(task);
+    });
+
+    const next = element(
+        "button",
+        "btn next",
+        state.position === TOTAL - 1
+            ? "Kokkuvõte →"
+            : "Järgmine →"
+    );
+
+    next.type = "button";
+
+    next.addEventListener("click", () => {
+        navigate(state.position + 1);
+    });
+
+    nav.append(previous, check, next);
+
+    card.appendChild(nav);
+
+    taskArea.appendChild(card);
+
+    if (state.completed[task.id]) {
+        checkTask(task, true);
+    }
+}
+
+
+// ==========================================
+// REFLECTION
+// ==========================================
+
+function renderReflection() {
+
+    const card = element("section", "reflection");
+
+    card.appendChild(
+        element("h2", "", "Kokkuvõte ja eneseanalüüs")
+    );
+
+    const count = completedCount();
+
+    const result = element(
+        "div",
+        "reflection-result"
+    );
+
+    result.append(
+        element("strong", "", `${count} / ${TOTAL}`),
+        element("span", "", "Ülesannet õigesti lahendatud")
+    );
+
+    card.appendChild(result);
+
+    card.appendChild(
+        element(
+            "p",
+            "",
+            count === TOTAL
+                ? "Tubli! Kõik ülesanded on lahendatud."
+                : "Soovi korral saad pooleliolevate ülesannete juurde tagasi minna."
+        )
+    );
+
+    const questions = [
+
+        {
+            id: "radius",
+            title: "Oskan leida raadiust ja diameetrit."
+        },
+
+        {
+            id: "circumference",
+            title: "Oskan arvutada ringjoone pikkust."
+        },
+
+        {
+            id: "area",
+            title: "Oskan arvutada ringi pindala."
+        },
+
+        {
+            id: "substitution",
+            title: "Oskan valida valemi ja asendada tähed arvudega."
+        }
+
+    ];
+
+    questions.forEach(question => {
+
+        card.appendChild(
+            element("label", "", question.title)
+        );
+
+        const select = element("select");
+
+        const options = [
+            "",
+            "Oskan iseseisvalt",
+            "Oskan abiga",
+            "Vajan veel harjutamist"
+        ];
+
+        options.forEach(value => {
+
+            const option = element(
+                "option",
+                "",
+                value || "Vali vastus..."
+            );
+
+            option.value = value;
+            select.appendChild(option);
+        });
+
+        select.value =
+            state.reflection[question.id] || "";
+
+        select.addEventListener("change", () => {
+
+            if (checkExpiration()) return;
+
+            state.reflection[question.id] =
+                select.value;
+
+            saveState();
+        });
+
+        card.appendChild(select);
+    });
+
+    card.appendChild(
+        element(
+            "label",
+            "",
+            "Mida pean veel harjutama?"
+        )
+    );
+
+    const note = element("textarea");
+
+    note.placeholder = "Kirjuta lühidalt...";
+    note.value = state.reflection.note || "";
+
+    note.addEventListener("input", () => {
+
+        if (checkExpiration()) return;
+
+        state.reflection.note = note.value;
+
+        saveState();
+    });
+
+    card.appendChild(note);
+
+    const nav = element("div", "navigation");
+
+    const back = element(
+        "button",
+        "btn primary",
+        "Tagasi ülesannete juurde"
+    );
+
+    back.type = "button";
+
+    back.addEventListener("click", () => {
+
+        const incomplete = tasks.findIndex(
+            task => !state.completed[task.id]
+        );
+
+        navigate(
+            incomplete >= 0 ? incomplete : 0
+        );
+    });
+
+    const reset = element(
+        "button",
+        "btn",
+        "Alusta uuesti"
+    );
+
+    reset.type = "button";
+
+    reset.addEventListener("click", () => {
+
+        const confirmed = confirm(
+            "Kas soovid kõik vastused kustutada ja uuesti alustada?"
+        );
+
+        if (confirmed) {
+            resetState();
+        }
+    });
+
+    nav.append(back, reset);
+
+    card.appendChild(nav);
+
+    card.appendChild(
+        element(
+            "p",
+            "storage-info",
+            "See on harjutus, mitte kontrolltöö. Vastuseid õpetajale ei saadeta."
+        )
+    );
+
+    taskArea.appendChild(card);
+}
+
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+function render() {
+
+    taskArea.replaceChildren();
+    currentFields = [];
+
+    updateProgress();
+
+    if (state.position === TOTAL) {
+
+        renderReflection();
+
+    } else {
+
+        renderTask(
+            tasks[state.position]
+        );
+
+    }
+
+    updateTimer();
+}
+
+if (window.matchMedia("(max-width: 850px)").matches) {
+    document.getElementById("formula-reference").open = false;
+}
+
+render();
+
+</script>
+
+</body>
+</html>
