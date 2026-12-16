@@ -21,8 +21,6 @@
 
 <body>
 
-    <!-- HEADER -->
-
     <header class="header">
         <div class="header-inner">
 
@@ -36,7 +34,6 @@
 
         </div>
     </header>
-
 
     <main class="container">
 
@@ -67,75 +64,141 @@
                     omas tempos.
                 </p>
 
-                <a href="#materials" class="hero-button">
-                    Leia ülesanne
-                </a>
-
             </div>
 
         </section>
 
+        <!-- ÜLESANDE LIIK -->
 
-        <!-- FILTERS -->
+        <section class="categories"
+                 aria-label="Ülesande liik">
+
+            <button type="button"
+                    class="category-card active"
+                    data-mode="lesson"
+                    aria-pressed="true">
+
+                <span class="category-icon lesson-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2"/>
+                        <path d="M12 7c3-3 7-3 10-2v14c-3-1-7-1-10 2"/>
+                        <path d="M12 7v14"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="category-content">
+                    <strong>Tunniülesanded</strong>
+                    <small>Õpi ja harjuta tunnis</small>
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="category-card"
+                    data-mode="homework"
+                    aria-pressed="false">
+
+                <span class="category-icon homework-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="5" y="4"
+                              width="14" height="18" rx="2"/>
+
+                        <rect x="9" y="2"
+                              width="6" height="4" rx="1"/>
+
+                        <path d="m8 12 2 2 5-5M8 18h8"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="category-content">
+                    <strong>Kodused ülesanded</strong>
+                    <small>Lahenda ja esita õpetajale</small>
+                </span>
+
+            </button>
+
+        </section>
+
+        <!-- FILTRID -->
 
         <section id="materials" class="materials">
 
-            <h2>Leia ülesanne</h2>
+            <div class="filters">
 
-            <p class="section-description">
-                Vali õppeaine ja klass, et leida sobivad ülesanded.
-            </p>
+                <div class="filter-group">
 
-            <div class="filter-group">
+                    <h3>Õppeaine</h3>
 
-                <h3 id="subject-label">1. Vali õppeaine</h3>
+                    <div id="subject-buttons"
+                         class="filter-buttons"></div>
 
-                <div id="subject-buttons"
-                     class="filter-buttons"></div>
+                </div>
 
-                <select id="subject-select"
-                        class="mobile-select"
-                        aria-labelledby="subject-label">
-                </select>
+                <div class="filter-group">
 
-            </div>
+                    <h3>Klass</h3>
 
-            <div class="filter-group">
+                    <div id="grade-buttons"
+                         class="filter-buttons"></div>
 
-                <h3 id="grade-label">2. Vali klass</h3>
-
-                <div id="grade-buttons"
-                     class="filter-buttons"></div>
-
-                <select id="grade-select"
-                        class="mobile-select"
-                        aria-labelledby="grade-label">
-                </select>
+                </div>
 
             </div>
 
         </section>
 
+        <!-- ÜLESANDED -->
 
-        <!-- TASKS -->
-
-        <section id="results" class="results" hidden>
+        <section id="results" class="results">
 
             <div class="results-header">
 
-                <h2 id="results-title"></h2>
+                <div>
+                    <h2 id="results-title">
+                        Viimased tunniülesanded
+                    </h2>
 
-                <span id="results-count"
-                      class="results-count"
-                      aria-live="polite">
-                </span>
+                    <p id="results-count"
+                       class="results-count"
+                       aria-live="polite"></p>
+                </div>
+
+                <button type="button"
+                        id="show-all"
+                        class="show-all-button"
+                        aria-controls="task-list"
+                        aria-expanded="false"
+                        hidden>
+
+                    Vaata kõiki →
+
+                </button>
 
             </div>
 
             <div id="task-list" class="task-list"></div>
 
         </section>
-
 
         <!-- ABOUT -->
 
@@ -150,35 +213,15 @@
                 interaktiivseid ülesandeid.
             </p>
 
-            <div class="access-info">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-
-                    <rect x="4" y="10"
-                          width="16" height="12" rx="3"/>
-
-                    <path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/>
-
-                </svg>
-
-                <p>
-                    Ülesande avamiseks kasuta õpetaja antud koodi.
-                </p>
-
+            <div id="access-info" class="access-info">
+                Tunniülesanded on vabalt kasutatavad.
+                Koduste ülesannete avamiseks kasuta
+                õpetaja antud ligipääsukoodi.
             </div>
 
         </section>
 
     </main>
-
-
-    <!-- FOOTER -->
 
     <footer class="footer">
 
@@ -188,76 +231,6 @@
         </div>
 
     </footer>
-
-
-    <!-- ACCESS CODE WINDOW -->
-
-    <dialog id="access-dialog" class="access-dialog"
-            aria-labelledby="dialog-title">
-
-        <div class="dialog-content">
-
-            <button type="button"
-                    id="close-dialog"
-                    class="close-button"
-                    aria-label="Sulge">
-                &times;
-            </button>
-
-            <div class="dialog-icon" aria-hidden="true">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
-
-                    <rect x="4" y="10"
-                          width="16" height="12" rx="3"/>
-
-                    <path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/>
-
-                </svg>
-
-            </div>
-
-            <h2 id="dialog-title"></h2>
-
-            <p class="dialog-description">
-                Sisesta õpetaja antud ligipääsukood.
-            </p>
-
-            <form id="access-form">
-
-                <label for="access-code">
-                    Ligipääsukood
-                </label>
-
-                <input type="password"
-                       id="access-code"
-                       placeholder="Sisesta kood"
-                       autocomplete="off"
-                       autocapitalize="off"
-                       spellcheck="false"
-                       required>
-
-                <p id="access-message"
-                   class="access-message"
-                   role="status"></p>
-
-                <button type="submit"
-                        class="primary-button">
-
-                    Ava ülesanne
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </dialog>
 
 </body>
 </html>
