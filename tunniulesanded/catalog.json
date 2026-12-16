@@ -1,12 +1,11 @@
 [
     {
-        "id": "6-ringi-pindala",
+        "id": "6-ringjoon-ja-ring",
         "subject": "matemaatika",
         "grade": 6,
-        "title": "Ringi pindala",
-        "description": "Harjuta ringi pindala arvutamist.",
+        "title": "Ringjoon ja ring",
+        "description": "Valemite treening: raadius, diameeter, ringjoone pikkus ja ringi pindala.",
         "createdAt": "2026-12-16",
-        "cover": "tunniulesanded/matemaatika/6-klass/ringi-pindala/cover.webp",
-        "url": "tunniulesanded/matemaatika/6-klass/ringi-pindala/index.html"
+        "url": "tunniulesanded/matemaatika/6-klass/ringjoon-ja-ring/index.html"
     }
 ]
