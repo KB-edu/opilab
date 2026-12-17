@@ -1,11 +1,21 @@
 [
+  {
+    "id": "6-ringjoon-ja-ring-01",
+    "subject": "matemaatika",
+    "grade": 6,
+    "title": "Ringjoon ja ring – I",
+    "description": "Valemite treening: raadius, diameeter, ringjoone pikkus ja ringi pindala.",
+    "createdAt": "2026-12-16",
+    "url": "tunniulesanded/matemaatika/6-klass/ringjoon-ja-ring/01-ulesanne.html"
+  },
+  
     {
-        "id": "6-ringjoon-ja-ring-01",
-        "subject": "matemaatika",
-        "grade": 6,
-        "title": "Ringjoon ja ring – I",
-        "description": "Valemite treening: raadius, diameeter, ringjoone pikkus ja ringi pindala.",
-        "createdAt": "2026-12-16",
-        "url": "tunniulesanded/matemaatika/6-klass/ringjoon-ja-ring/01-ulesanne.html"
-    }
+    "id": "5-geomeetria-ja-andmed-01",
+    "subject": "matemaatika",
+    "grade": 5,
+    "title": "Geomeetria ja andmed – I",
+    "description": "Mõõteskaalad, sirglõigud, arvandmed, diagrammid ja tekstülesanded.",
+    "createdAt": "2026-12-17",
+    "url": "tunniulesanded/matemaatika/5-klass/geomeetria-ja-andmed/01-ulesanne.html"
+  }
 ]
