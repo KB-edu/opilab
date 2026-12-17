@@ -110,100 +110,6 @@ input.answer:focus,select.answer:focus{outline:2px solid #75a8ee;outline-offset:
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.side{position:static;order:2}.side-list{grid-template-columns:repeat(2,minmax(0,1fr))}.side-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.lesson{padding:10px 10px 24px}.hero{padding:19px 16px;min-height:0}.hero-art{display:none}.header{padding:12px}.back{font-size:11px}.section-panel{padding:12px}.task{padding:12px}.choices{grid-template-columns:1fr 1fr;gap:7px}.choice{padding:8px;font-size:14px}.match-grid,.match-head{gap:7px}.pair-button{padding:8px;font-size:12px}.pair-button .pair-badge{width:20px;height:20px}.page{width:40px;height:44px}.nav{justify-content:center}.nav .pages{order:3;flex-basis:100%}.nav .btn{flex:1}.report-grid{grid-template-columns:1fr 1fr}.axis{margin-left:12px;margin-right:12px}.pick-axis .tick-button{width:40px;height:40px;min-height:40px}.mark-label{font-size:11px}.xlabels{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-/* Lesson revision: visual-first cards, sticky teaching materials and glass details. */
-.section-panel{overflow:visible}
-.task{background:linear-gradient(150deg,#fff 70%,#f9fcff);box-shadow:0 6px 20px #254c7e0b}
-.task-context{font-weight:550;line-height:1.55;font-size:15px;margin:0 0 15px!important;color:#274461!important}
-.task-questions{min-width:0}.task-questions>.field:first-child{margin-top:0}
-.task-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
-.task-visual{min-width:0;position:sticky;top:14px;align-self:start}
-.task-visual .figure,.task-visual .chart{margin:0}.task-visual .axis{margin-left:10px;margin-right:10px}
-.task-visual .chart{min-width:0}
-.task .field-label{font-size:15px;line-height:1.45;color:#244363}
-.task-questions>.field+.field{padding-top:13px;border-top:1px solid #e8eff8;margin-top:15px}
-.task-questions>.field .figure{margin-top:8px}
-.figure,.chart,.book-cards{
- background:radial-gradient(ellipse at top left,#ffffffc9,transparent 65%),linear-gradient(145deg,#f3f8ff,#eaf5fa);
- border:1px solid #d5e5f4;border-radius:17px;
- box-shadow:inset 0 1px 0 #fff,0 6px 15px #325e8c11;
-}
-.figure{padding:14px 10px 9px}
-.ruler-figure .axis{border:1px solid #d0e1f4;border-radius:10px;background:linear-gradient(180deg,#ffffffb3,#e5f1fc);box-shadow:inset 0 1px 0 #fff}
-.ruler-figure .axis .baseline{height:2px}
-.pick-axis .tick-button{border:1px solid #c5d7ee;background:linear-gradient(145deg,#fff,#edf3fb);box-shadow:0 2px 6px #254c7e15,inset 0 1px 0 #fff}
-.pick-axis .tick-button[aria-pressed=true]{color:#145c70;background:linear-gradient(145deg,#ddfbf4,#dceaff);border:2px solid #20a7a5;box-shadow:0 3px 10px #1f9da735,inset 0 1px 0 #fff}
-.pick-axis .tick-button[aria-pressed=true]::before{border-left:3px solid #18a8a4}
-.pick-axis .pick-dot{position:absolute;top:31px;left:var(--left);transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#79ced0;border:2px solid #fff;box-shadow:0 0 0 1px #20a7a5;pointer-events:none}
-.pick-axis .pick-dot.selected{width:20px;height:20px;top:28px;background:#18b0a7;box-shadow:0 0 0 3px #c5f3ed,0 3px 7px #16807833}
-.field.correct .pick-axis .tick-button[aria-pressed=true]{background:#e5faf3;border-color:#15946d}.field.wrong .pick-axis .tick-button[aria-pressed=true]{background:#fff0f3;border-color:#db6480}
-.thermo-figure{display:flex;flex-direction:column;align-items:center;padding:14px 9px 10px}
-.thermometer{position:relative;width:min(100%,180px);height:250px;filter:drop-shadow(0 5px 8px #31577a13)}
-.thermo-shell{position:absolute;left:29%;top:3%;bottom:3%;width:35%;border-radius:34px;background:linear-gradient(100deg,#d4e4f2,#fff 25%,#edf6ff 70%,#c4daec);border:1px solid #bbd0e4;box-shadow:inset 0 1px 6px #fff,0 2px 5px #204d7e10}
-.thermo-tube{position:absolute;left:calc(46.5% - 8px);top:9%;height:72%;width:16px;border:1px solid #aebfd2;background:linear-gradient(90deg,#dce6ee,#fff 40%,#dae4ef);border-radius:12px;overflow:hidden}
-.thermo-mercury{position:absolute;bottom:0;left:2px;right:2px;height:var(--mercury);background:linear-gradient(90deg,#b92d43,#ff7375 40%,#e24453 75%,#ad2540);border-radius:8px 8px 0 0}
-.thermo-bulb{position:absolute;left:calc(46.5% - 19px);top:78%;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffb4a7 0,#f26765 29%,#d73849 65%,#a5233d 100%);border:3px solid #fefeff;box-shadow:0 0 0 1px #b4c6d9,0 4px 9px #bd334739}
-.thermo-scale{position:absolute;left:55%;right:3%;top:9%;height:72%}
-.thermo-tick{position:absolute;left:0;width:10px;height:1.5px;background:#6986a1;transform:translateY(50%)}
-.thermo-tick.major{width:17px;height:2px;background:#315779}
-.thermo-number{position:absolute;left:22px;transform:translateY(50%);font-size:14px;font-weight:650;color:#315779;white-space:nowrap}
-.thermo-unit{position:absolute;top:0;left:8%;color:#526f8b;font-size:13px;font-weight:750}
-.undo{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;margin-top:13px;background:linear-gradient(150deg,#e9e1ff,#dad0fa);border:1px solid #ac9ce2;color:#53378e;font-weight:750;box-shadow:0 4px 12px #7661bf25,inset 0 1px 0 #fff}
-.undo:disabled{opacity:.55}
-.book-cards{padding:13px}
-.book-title{display:block;color:#2c5078;font-size:15px}
-.data-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0}
-.data-list .book-chip,.book-chip{display:grid;place-items:center;width:100%;height:auto;min-height:42px;border-radius:9px;background:var(--book-bg);color:var(--book-ink);border:1px solid color-mix(in srgb,var(--book-ink) 28%,transparent);box-shadow:inset 0 2px 0 #ffffffc9,0 3px 5px #27486d10;font-size:17px;font-weight:800}
-.book-chip.small{width:42px;min-height:38px}
-.book-caption{margin:7px 0 0!important;font-size:12px;color:#57748f!important;line-height:1.4}
-.book-table-area .data-table{margin-top:10px}
-.book-table-area .chart-btn{min-height:48px;width:100%;background:linear-gradient(145deg,#2c85c4,#078f8a);box-shadow:0 4px 12px #078f8a35,inset 0 1px 0 #ffffff85}
-.book-visual .chart{margin-top:13px}
-.chart{padding:14px 10px 10px}
-.chart-title{font-size:15px;letter-spacing:-.15px;color:#244c79}
-.chart-y,.chart-x{color:#4d6787;font-weight:600}
-.plot{height:200px;background:linear-gradient(0deg,#e8f2f958,#ffffff82);border-color:#9bb0c9;border-left-width:1.5px;border-bottom-width:1.5px;border-radius:0 8px 0 0}
-.gridline{border-top:1px dashed #b3c8dd}
-.bar{width:min(72%,54px);border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#ffffff50 0%,transparent 30%,#0000001b 100%),linear-gradient(180deg,color-mix(in srgb,var(--bar) 74%,white),var(--bar));box-shadow:inset 0 2px 0 #ffffffa1,inset -3px 0 5px #0000000e,3px 2px 6px #3a578d19}
-.bar::before{content:"";position:absolute;inset:2px auto 2px 3px;width:22%;border-radius:8px;background:linear-gradient(180deg,#ffffff50,transparent);pointer-events:none}
-.bar.zero{box-shadow:none}.bar.zero::before{display:none}
-.xlabels{color:#2c4d72}
-.balance-area{padding:15px;border:1px solid #dbe8f6;border-radius:16px;background:radial-gradient(ellipse at top,#f9fdff,#ecf5fb);box-shadow:inset 0 1px 0 white}
-.balance-instrument{position:relative;margin:0 auto 15px;max-width:620px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:5px 0 28px}
-.balance-side{min-width:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:132px;border-radius:14px;transition:transform .28s}
-.balance-side.fixed{transform:translateY(var(--left,0px))}
-.balance-side.open{transform:translateY(var(--right,0px));border:1px dashed #a6cde2;background:#ffffff6b;padding:6px;min-height:132px}
-.balance-side.open.drag-over{background:#d6f7f3;border-color:#0faba2;box-shadow:0 0 0 3px #a5eae2}
-.balance-plate{height:12px;width:100%;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#f1f8fd 0,#b4cce1 27%,#91b0cd 75%,#6a8caa);box-shadow:0 4px 7px #365b7f24}
-.big-weight{width:82px;height:79px;border-radius:12px 12px 9px 9px;display:flex;align-items:center;justify-content:center;position:relative;color:white;text-shadow:0 1px 2px #20344d70;font-size:22px;font-weight:800;background:linear-gradient(135deg,#7b98b9,#3c5a7d 55%,#263d5a);box-shadow:inset 0 2px 0 #ffffff6b,4px 5px 10px #334e6b29;margin-bottom:3px}
-.big-weight::before{content:"";position:absolute;width:27px;height:10px;border:4px solid #6c86a5;border-bottom:0;border-radius:9px 9px 0 0;top:-11px;left:calc(50% - 13px)}
-.balance-hint{font-size:12px;color:#4e7792;text-align:center;padding:5px 2px;font-weight:650}
-.balance-arm{position:absolute;bottom:16px;left:15%;width:70%;height:9px;border-radius:8px;background:linear-gradient(#c0d8ed,#6387b0);transform:rotate(var(--tilt,0deg));transition:transform .28s;z-index:1;box-shadow:0 3px 6px #395c8a15}
-.balance-base{position:absolute;bottom:2px;left:calc(50% - 33px);width:66px;height:24px;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(130deg,#a4c6e2,#5685b4);z-index:0}
-.weight-bank,.selected-weights{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center;align-items:center;min-height:48px;width:100%}
-.weight-bank{padding:10px 5px;border:1px solid #dce8f4;border-radius:12px;background:#ffffffb5;margin-top:6px}
-.weight-bank.drag-over{background:#dcecff;outline:2px solid #83b9e8}
-.weight-chip{display:grid;place-items:center;min-width:51px;height:49px;min-height:44px;padding:3px 6px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid #b3c9df;border-radius:11px 11px 8px 8px;font-size:13px;font-weight:800;color:#21476b;background:linear-gradient(135deg,#fff,#c8def2);box-shadow:inset 0 2px 0 #fff,0 3px 5px #42668b20;cursor:grab}
-.weight-chip.light{background:linear-gradient(135deg,#f8f2ff,#dcd0f6);border-color:#c5b5e7;color:#61498c}
-.weight-chip:active{cursor:grabbing}.selected-weights .weight-chip{min-width:38px;height:37px;min-height:37px;font-size:11px;padding:2px 4px}
-.weight-ghost{position:fixed;z-index:10000;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 9px 20px #274d7955;min-width:55px}
-.balance-message{text-align:center;font-size:13px;font-weight:700;color:#446887;background:#ffffffb8;border-radius:25px;padding:8px 10px;margin-bottom:10px}
-.balance-reset{margin-top:10px;font-size:13px;background:#fff;border:1px solid #becee1;border-radius:10px;padding:8px 14px;min-height:44px;color:#2c5078;font-weight:700}
-.balance-area .bank-label{font-size:13px;font-weight:700;color:#3e5e80;text-align:center}
-.field.correct .balance-area{border-color:#76ccac;background:#f1fff8}.field.wrong .balance-area{border-color:#eb9caf;background:#fff5f7}
-.side{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto}
-.achievements{border-top:1px solid #dce8f4;margin-top:15px;padding-top:13px}
-.achieve-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:9px}
-.achieve-heading h2{margin:0;font-size:15px}.achieve-heading span{font-size:12px;font-weight:750;color:#54728e}
-.badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.medal{min-width:0;display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;padding:8px 3px;border-radius:12px;border:1px solid #dce6f4;background:linear-gradient(145deg,#ffffffce,#e7eef9);box-shadow:inset 0 1px 0 #fff;transition:background .3s}
-.medal-icon{font-size:28px;line-height:1.2;filter:grayscale(1);opacity:.38}.medal-name{font-size:11px;font-weight:750;color:#5a7695;line-height:1.2}
-.medal-status{font-size:10px;color:#6b829b}.medal.earned{background:radial-gradient(ellipse at 20% 5%,#ffffffb5,transparent 60%),linear-gradient(140deg,#d6e8ff,#d8f6f1 57%,#d5cdfa);border-color:#9fc3e9;box-shadow:inset 0 2px 0 white,0 4px 10px #426baf22}
-.medal.earned .medal-icon{filter:drop-shadow(0 4px 4px #33528130);opacity:1}.medal.earned .medal-name{color:#234e78}.medal.earned .medal-status{color:#137d6c;font-weight:750}
-@media(min-width:851px) and (max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr) 205px;gap:12px}.side{padding:12px}.section-panel{padding:17px}.task{padding:14px}.task-split{gap:12px}}
-@media(max-width:850px){.side{max-height:none;overflow:visible}.badge-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:620px){.task-split{grid-template-columns:minmax(0,1fr);gap:12px}.task-visual{position:static;order:-1}.task-visual .thermo-figure{max-width:250px;margin:auto}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-list .book-chip{min-height:39px}.chart .plot{height:165px}.weight-chip{min-width:46px}.task-context{font-size:14px}.balance-area{padding:10px}.balance-instrument{gap:7px}.selected-weights .weight-chip{min-width:35px;font-size:10px}}
-@media(min-width:621px) and (max-height:650px){.task-visual{top:8px}.task-visual .plot{height:155px}.thermometer{height:215px}.side{position:static;max-height:none;overflow:visible}}
-@supports not (background:color-mix(in srgb, white, black)){.bar{background:linear-gradient(90deg,#ffffff50,transparent 45%,#0000001b),var(--bar)}.book-chip{border-color:#b9cde0}}
 </style>
 </head>
 <body>
@@ -211,7 +117,7 @@ input.answer:focus,select.answer:focus{outline:2px solid #75a8ee;outline-offset:
 <main class="lesson">
   <section class="hero"><div><div class="eyebrow">MATEMAATIKA · 5. KLASS · 45 MIN</div><h1>Geomeetria ja andmed – I</h1><p>Uuri jooniseid, leia paarid, arvuta ning koosta diagramm.</p></div><div class="hero-art" aria-hidden="true"><i style="height:35%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:96%"></i></div></section>
   <div class="progress-card"><div class="progress-label"><span id="progress-label">0 / 6 osa läbitud</span><span id="timer">Aeg 00:00</span></div><div class="progress-track" role="progressbar" aria-label="Läbitud osad" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
-  <div class="workspace"><section class="section-panel" id="panel" aria-labelledby="section-title"></section><aside class="side" aria-label="Minu edenemine"><h2>Minu edenemine</h2><div class="side-stats"><div class="side-stat"><strong id="score">0/0</strong><span>õiget vastust</span></div><div class="side-stat"><strong id="done">0/6</strong><span>osa läbitud</span></div></div><ul id="side-list" class="side-list"></ul><div class="achievements"><div class="achieve-heading"><h2>Minu saavutused</h2><span id="badge-count"></span></div><div class="badge-grid" id="badge-grid"></div></div></aside></div>
+  <div class="workspace"><section class="section-panel" id="panel" aria-labelledby="section-title"></section><aside class="side" aria-label="Minu edenemine"><h2>Minu edenemine</h2><div class="side-stats"><div class="side-stat"><strong id="score">0/0</strong><span>õiget vastust</span></div><div class="side-stat"><strong id="done">0/6</strong><span>osa läbitud</span></div></div><ul id="side-list" class="side-list"></ul></aside></div>
   <section id="report" class="report" hidden></section>
   <p class="storage-info" id="storage-info">Tunniülesanne. Vastuseid ei saadeta õpetajale. Selles vahekaardis säilivad need kuni 60 minutit.</p>
 </main>
@@ -219,7 +125,7 @@ input.answer:focus,select.answer:focus{outline:2px solid #75a8ee;outline-offset:
 <script src="../../../storage.js"></script>
 <script>
 'use strict';
-const TASK_ID='5-geomeetria-ja-andmed-01-v2', TTL=60*60*1000;
+const TASK_ID='5-geomeetria-ja-andmed-01-v1', TTL=60*60*1000;
 const $=id=>document.getElementById(id);
 const E=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
 const makeButton=(txt,cls,fn)=>{const b=E('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b;};
@@ -229,35 +135,31 @@ const GEO=(id,label,options,answer)=>({id,label,options,answer,type:'geo'});
 const AXIS=(id,label,answer,axis)=>({id,label,answer,axis,type:'axis'});
 const MATCH=(id,label,left,right,answer)=>({id,label,left,right,answer,type:'match'});
 const SORT=(id,label,values)=>({id,label,values,answer:[...values].sort((a,b)=>a-b),type:'sort'});
-const BALANCE=(id,label,weights,target)=>({id,label,weights,target,answer:weights.map((_,i)=>i).filter(i=>i!==1&&i!==4),type:'balance'});
 const F=(id,prompt,fields,visual=null,info='')=>({id,prompt,fields,visual,info});
 const rawBooks=[2,3,1,2,4,3,2,5,1,3,2,4,1,2,5,3,4,2,1,3];
 const bookCounts=[1,2,3,4,5].map(x=>rawBooks.filter(n=>n===x).length);
 const bookFields=bookCounts.map((n,i)=>NUM('books'+(i+1),'Õpilaste arv: '+(i+1)+' raamatut',n));
 const transportLabels=['Jalgsi','Buss','Ratas','Auto','Tramm'], transportValues=[4,8,6,10,2];
 const sections=[
- {title:'Mõõteskaalad ja arvkiir',minutes:9,info:'Vaata skaalasid, märgi arvud ja tasakaalusta kaal.',tasks:[
- F('s1','',[NUM('s1a','Mitu sentimeetrit on punktist A punktini B?',5,'cm'),NUM('s1b','Millise arvu juures asub punkt B?',7,'cm')],{kind:'axis',min:0,max:10,step:1,major:1,markers:[{value:2,label:'A'},{value:7,label:'B'}],caption:'Joonlaud (cm)',ruler:true}),
- F('s2','',[NUM('s2a','Mitu kraadi on ühe väikese jaotise väärtus?',2,'°C'),NUM('s2b','Mitu kraadi näitab termomeeter?',14,'°C')],{kind:'thermometer',min:0,max:20,step:2,major:10,value:14}),
- F('s3','',[
- AXIS('s3a','Puuduta punkti, kus asub arv 15.',15,{min:0,max:25,step:5,major:10,picks:[5,10,15,20]}),
- AXIS('s3b','Puuduta punkti, kus asub arv 70.',70,{min:0,max:100,step:10,major:20,picks:[30,50,70,90]}),
- AXIS('s3c','Puuduta punkti, kus asub arv 125.',125,{min:100,max:150,step:5,major:20,picks:[105,115,125,140]})]),
- F('s4','',[BALANCE('s4a','Millised vihid tasakaalustavad 5 kg? Vali või lohista vihid paremale kaalukausile. Mõni viht jääb üle.',[500,250,500,500,250,500,500,250,500,500,250,500,500],5000)])]},
- {title:'Punkt, sirglõik, kiir ja sirge',minutes:6,info:'Vali joonis ja ühenda mõisted õigete kirjeldustega.',tasks:[
- F('g1','', [GEO('g1a','Milline joonis kujutab sirglõiku?', ['line','segment','point','ray'],'segment')]),
- F('g2','', [GEO('g2a','Milline joonis kujutab kiirt?', ['point','line','ray','segment'],'ray')]),
- F('g3','',[MATCH('g3a','Leia paarid: puuduta mõistet ja sellele vastavat kirjeldust.',[['seg','Sirglõik'],['ray','Kiir'],['line','Sirge'],['point','Punkt']],[['a','Üks alguspunkt, jätkub ühes suunas'],['b','Üks asukoht, pikkus puudub'],['c','Kaks otspunkti'],['d','Jätkub mõlemas suunas']],{seg:'c',ray:'a',line:'d',point:'b'})]),
- F('g4','',[PICK('g4a','Kumb väide on õige?',['Joonisel on kiir AB.','Joonisel on sirge AB.','Joonisel on sirglõik AB.'],'Joonisel on sirglõik AB.'),PICK('g4b','Millised on lõigu otspunktid?',['A ja B','A ja C','B ja C'],'A ja B')],{kind:'geo',type:'segment',labels:['A','B']})]},
+ {title:'Mõõteskaalad ja arvkiir',minutes:7,info:'Vaata jaotisi, leia ühe jaotise väärtus ning märgi õige koht.',tasks:[
+ F('s1','Uuri joonlauda. Punktist A punktini B on mitu sentimeetrit?',[NUM('s1a','Lõigu pikkus',5,'cm'),NUM('s1b','Punkti B näit',7,'cm')],{kind:'axis',min:0,max:10,step:1,major:1,markers:[{value:2,label:'A'},{value:7,label:'B'}],caption:'Joonlaua skaala (cm)'}),
+ F('s2','Vaata termomeetri skaalat.',[NUM('s2a','Ühe väikese jaotise väärtus',2,'°C'),NUM('s2b','Temperatuur',14,'°C')],{kind:'axis',min:0,max:20,step:2,major:10,markers:[{value:14,label:'●'}],caption:'Termomeetri skaala (°C)'}),
+ F('s3','Leia arvkiirel õige koht.',[AXIS('s3a','Puuduta punkti, kus asub arv 15.',15,{min:0,max:25,step:5,major:10,picks:[5,10,15,20],caption:'Arvkiir'})]),
+ F('s4','Milline jaotis on kaalul?', [NUM('s4a','Ühe jaotise väärtus',50,'g'),NUM('s4b','Kaalu näit',350,'g')],{kind:'axis',min:0,max:500,step:50,major:250,markers:[{value:350,label:'●'}],caption:'Köögi­kaalu skaala (g)'})]},
+ {title:'Punkt, sirglõik, kiir ja sirge',minutes:7,info:'Vali joonis ja ühenda mõisted õigete kirjeldustega.',tasks:[
+ F('g1','Milline joonis kujutab sirglõiku?', [GEO('g1a','Vali üks joonis.', ['line','segment','point','ray'],'segment')]),
+ F('g2','Milline joonis kujutab kiirt?', [GEO('g2a','Vali üks joonis.', ['point','line','ray','segment'],'ray')]),
+ F('g3','Leia paarid.',[MATCH('g3a','Puuduta vasakul mõistet ja seejärel paremal sobivat kirjeldust.',[['seg','Sirglõik'],['ray','Kiir'],['line','Sirge'],['point','Punkt']],[['a','Üks alguspunkt, jätkub ühes suunas'],['b','Üks asukoht, pikkus puudub'],['c','Kaks otspunkti'],['d','Jätkub mõlemas suunas']],{seg:'c',ray:'a',line:'d',point:'b'})]),
+ F('g4','Vaata joonist ja vasta.',[PICK('g4a','Kumb väide on õige?',['Joonisel on kiir AB.','Joonisel on sirge AB.','Joonisel on sirglõik AB.'],'Joonisel on sirglõik AB.'),PICK('g4b','Millised on lõigu otspunktid?',['A ja B','A ja C','B ja C'],'A ja B')],{kind:'geo',type:'segment',labels:['A','B']})]},
  {title:'Lõikude pikkused ja võrdlemine',minutes:6,info:'Kasuta joonist, leia pikkused ja võrdle lõike.',tasks:[
- F('l1','',[NUM('l1a','Kui pikk on lõik AB?',5,'cm'),NUM('l1b','Kui pikk on lõik BC?',6,'cm'),NUM('l1c','Kui pikk on lõik AC?',11,'cm')],{kind:'axis',min:0,max:13,step:1,major:2,markers:[{value:1,label:'A'},{value:6,label:'B'},{value:12,label:'C'}],caption:'Skaala (cm)'}),
+ F('l1','Punktid A, B ja C asuvad samal sirgel. B on A ja C vahel. Leia pikkused.',[NUM('l1a','AB pikkus',5,'cm'),NUM('l1b','BC pikkus',6,'cm'),NUM('l1c','AC pikkus',11,'cm')],{kind:'axis',min:0,max:13,step:1,major:2,markers:[{value:1,label:'A'},{value:6,label:'B'},{value:12,label:'C'}],caption:'Skaala (cm)'}),
  F('l2','Võrdle lõikude pikkusi: AB = 8 cm, CD = 65 mm.',[PICK('l2a','AB … CD',['<','=','>'],'>'),NUM('l2b','Mitu millimeetrit on AB pikem kui CD?',15,'mm')]),
  F('l3','Punkt M asub lõigul KL. KL = 18 cm ja KM = 7 cm.',[NUM('l3a','Kui pikk on lõik ML?',11,'cm')],{kind:'segment3',labels:['K','M','L']}),
- F('l4','Lõigu PQ pikkus on 24 cm. Punkt R on selle keskpunkt.',[NUM('l4a','Kui pikk on lõik PR?',12,'cm'),PICK('l4b','Milline võrdus on õige?',['PR = RQ','PR > RQ','PR < RQ'],'PR = RQ')])]},
- {title:'Arvandmete korrastamine',minutes:8,info:'Järjesta andmed ning loenda, kui mitu korda iga väärtus esineb.',tasks:[
- F('d1','',[SORT('d1a','Järjesta arvud kasvavas järjekorras: puuduta arve väiksemast suuremani.',[12,4,9,4,15,7,10,2])]),
- F('d2','20 õpilast vastasid küsimusele „Mitu raamatut lugesid sel kuul?”',bookFields,{kind:'books'},'Loenda sama arvu ja värviga kaardid. Kirjuta tabelisse, mitu õpilast iga arvu valis. Seejärel koosta diagramm.'),
- F('d3','Kasuta oma tabelit ja diagrammi.',[NUM('d3a','Mitu õpilast luges 2 raamatut?',6,'õpilast'),NUM('d3b','Mitu õpilast osales küsitluses?',20,'õpilast'),NUM('d3c','Mitu õpilast luges vähemalt 4 raamatut?',5,'õpilast')],{kind:'book-summary'})]},
+ F('l4','Lõigu PQ pikkus on 24 cm. Punkt R on selle keskpunkt.',[NUM('l4a','PR pikkus',12,'cm'),PICK('l4b','Milline võrdus on õige?',['PR = RQ','PR > RQ','PR < RQ'],'PR = RQ')])]},
+ {title:'Arvandmete korrastamine',minutes:9,info:'Järjesta andmed ning loenda, kui mitu korda iga väärtus esineb.',tasks:[
+ F('d1','Järjesta arvud kasvavas järjekorras.',[SORT('d1a','Puuduta arve väiksemast suuremani.',[12,4,9,4,15,7,10,2])]),
+ F('d2','Vaata 20 õpilase vastuseid küsimusele „Mitu raamatut lugesid sel kuul?”',bookFields,{kind:'books'},'Täida sagedustabel. Seejärel vajuta „Koosta diagramm”.'),
+ F('d3','Kasuta oma tabelit ja diagrammi.',[NUM('d3a','Mitu õpilast luges 2 raamatut?',6,'õpilast'),NUM('d3b','Mitu õpilast osales küsitluses?',20,'õpilast'),NUM('d3c','Mitu õpilast luges vähemalt 4 raamatut?',5,'õpilast')])]},
  {title:'Diagrammi lugemine',minutes:7,info:'Uuri tulpdiagrammi ja leia andmete põhjal õiged vastused.',tasks:[
  F('c1','Kuidas tulid 30 õpilast täna kooli?',[
  PICK('c1a','Milline liikumisviis oli kõige sagedasem?',transportLabels,'Auto'),
@@ -266,7 +168,7 @@ const sections=[
  NUM('c1d','Mitu õpilast tuli bussi või trammiga kokku?',10,'õpilast'),
  NUM('c1e','Mitu õpilast rohkem tuli autoga kui jalgsi?',6,'õpilast'),
  NUM('c1f','Mitu õpilast tuli ilma mootorsõidukita (jalgsi või rattaga)?',10,'õpilast')],{kind:'chart',title:'Kooli tulemise viis',labels:transportLabels,values:transportValues,max:12,step:2,y:'Õpilaste arv',x:'Liikumisviis'}),
- F('c2','', [PICK('c2a','Milline diagramm sobib kõige paremini eri liikumisviiside õpilaste arvu võrdlemiseks?', ['Tulpdiagramm','Arvkiir','Sirglõik'],'Tulpdiagramm')])]},
+ F('c2','Milline diagramm sobib kõige paremini eri liikumisviiside õpilaste arvu võrdlemiseks?', [PICK('c2a','Vali sobiv vastus.', ['Tulpdiagramm','Arvkiir','Sirglõik'],'Tulpdiagramm')])]},
  {title:'Tekstülesanded',minutes:9,info:'Loe tähelepanelikult. Kasuta antud andmeid ja arvuta.',tasks:[
  F('t1','Matkarajal asuvad parkla A, vaatetorn B ja lõkkekoht C ühel sirgel. B asub A ja C vahel. Parklast vaatetornini on 350 m ning vaatetornist lõkkekohani 450 m.',[PICK('t1a','Milline avaldis annab kauguse A-st C-ni?',['350 + 450','450 − 350','350 × 450'],'350 + 450'),NUM('t1b','Kui pikk on kogu lõik AC?',800,'m'),NUM('t1c','Mitu meetrit läbib matkaja, kui ta läheb A-st C-ni ja tagasi A-sse?',1600,'m')],{kind:'segment3',labels:['A','B','C'],dist:['350 m','450 m']}),
  F('t2','Koolipeol kaaluti õunu. Kaalu skaala näitab 750 g. Õpetaja lisab veel 2 õuna, kumbki massiga 125 g.',[NUM('t2a','Kui palju kaaluvad lisatud õunad kokku?',250,'g'),NUM('t2b','Kui suur on kõigi õunte mass?',1000,'g'),NUM('t2c','Mitu kilogrammi see on?',1,'kg')],{kind:'axis',min:0,max:1000,step:125,major:250,markers:[{value:750,label:'●'}],caption:'Kaalu skaala (g)'}),
@@ -275,68 +177,26 @@ const sections=[
 sections.forEach(s=>s.fields=s.tasks.flatMap(t=>t.fields));
 const allFields=sections.flatMap(s=>s.fields);
 const byId=Object.fromEntries(allFields.map(f=>[f.id,f]));
-function fresh(){return {started:Date.now(),page:0,answers:{},checks:sections.map(()=>({attempts:0,first:{},last:{},corrections:0})),chart:null,report:false,earned:{}};}
+function fresh(){return {started:Date.now(),page:0,answers:{},checks:sections.map(()=>({attempts:0,first:{},last:{},corrections:0})),chart:null,report:false};}
 let state=fresh(), storageOK=true, expired=false;
 try{const old=typeof LessonStorage!=='undefined'?LessonStorage.load(TASK_ID):null;if(old&&Number.isFinite(old.started)&&Date.now()-old.started<TTL&&old.checks?.length===sections.length&&old.answers&&Number.isInteger(old.page)&&old.page>=0&&old.page<sections.length)state=old;else if(typeof LessonStorage==='undefined')storageOK=false;}catch{storageOK=false;}
 function save(){if(expired)return;try{storageOK=typeof LessonStorage!=='undefined'&&LessonStorage.save(TASK_ID,state);}catch{storageOK=false;}if(!storageOK)$('storage-info').textContent='Vastuseid ei saadeta õpetajale. Ajutine salvestamine pole selles brauseris saadaval.';}
 const equal=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
 const parseNumber=v=>{const s=String(v??'').trim().replace(',','.');return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):NaN;};
-const blank=(f,v)=>f.type==='balance'?(!Array.isArray(v)||v.length===0):f.type==='match'?Object.keys(v||{}).length!==f.left.length:f.type==='sort'?(!Array.isArray(v)||v.length!==f.values.length):v===undefined||v===null||String(v).trim()==='';
-function correct(f,v){if(blank(f,v))return false;if(f.type==='number')return Math.abs(parseNumber(v)-f.answer)<1e-8;if(f.type==='balance')return Array.isArray(v)&&new Set(v).size===v.length&&v.every(i=>Number.isInteger(i)&&i>=0&&i<f.weights.length)&&v.reduce((sum,i)=>sum+f.weights[i],0)===f.target;if(f.type==='match')return f.left.every(([key])=>v[key]===f.answer[key]);if(f.type==='sort')return equal(v.map(i=>f.values[i]),f.answer);return String(v)===String(f.answer);}
+const blank=(f,v)=>f.type==='match'?Object.keys(v||{}).length!==f.left.length:f.type==='sort'?(!Array.isArray(v)||v.length!==f.values.length):v===undefined||v===null||String(v).trim()==='';
+function correct(f,v){if(blank(f,v))return false;if(f.type==='number')return Math.abs(parseNumber(v)-f.answer)<1e-8;if(f.type==='match')return f.left.every(([key])=>v[key]===f.answer[key]);if(f.type==='sort')return equal(v.map(i=>f.values[i]),f.answer);return String(v)===String(f.answer);}
 function outcome(f,v){return blank(f,v)?'missing':correct(f,v)?'correct':'wrong';}
 function record(f,v){if(expired)return;state.answers[f.id]=v;state.report=false;$('report').hidden=true;if(f.id.startsWith('books')){state.chart=null;updateBookChart();}const div=$('field-'+f.id);if(div)showFieldFeedback(f,div);updateProgress();save();}
 function result(f){const s=sections.findIndex(x=>x.fields.includes(f));const last=state.checks[s].last[f.id];return last&&equal(last.value,state.answers[f.id])?last.result:null;}
 function showFieldFeedback(f,wrap){const r=result(f);wrap.classList.remove('correct','wrong','missing');const fb=wrap.querySelector('.feedback');if(r)wrap.classList.add(r);if(fb)fb.textContent=r==='correct'?'Õige':r==='wrong'?'Kontrolli ja proovi uuesti.':r==='missing'?'Vastus on veel puudu.':'';const input=wrap.querySelector('input');if(input)input.setAttribute('aria-invalid',r==='wrong'?'true':'false');}
 function complete(s){return sections[s].fields.every(f=>result(f)==='correct');}
 function summary(s){const fs=sections[s].fields;return{right:fs.filter(f=>result(f)==='correct').length,checked:fs.filter(f=>result(f)!==null).length,total:fs.length};}
-function updateProgress(){const done=sections.filter((_,i)=>complete(i)).length,right=allFields.filter(f=>result(f)==='correct').length;$('progress-label').textContent=done+' / '+sections.length+' osa läbitud';$('progress-fill').style.width=(done/sections.length*100)+'%';$('progress-track').setAttribute('aria-valuenow',done);$('score').textContent=right+'/'+allFields.length;$('done').textContent=done+'/'+sections.length;const side=$('side-list');side.replaceChildren(...sections.map((s,i)=>{const li=E('li');li.append(E('span','dot'+(complete(i)?' done':state.checks[i].attempts?' partial':'')),E('span','',s.title));return li;}));document.querySelectorAll('.page').forEach((b,i)=>{b.classList.toggle('done',complete(i));b.classList.toggle('partial',!complete(i)&&!!state.checks[i].attempts);});renderAchievements();const cs=$('check-summary');if(cs){const x=summary(state.page);cs.className='check-summary'+(x.checked===x.total?(x.right===x.total?' good':' bad'):'');cs.textContent=x.checked===x.total?x.right===x.total?'Kõik vastused on õiged!':x.right+' / '+x.total+' õiged. Paranda märgitud vastused.':state.checks[state.page].attempts?'Vajuta uuesti „Kontrolli vastuseid”.':'';}}
-function axis(spec,field=null){const fig=E('figure','figure'+(spec.ruler?' ruler-figure':'')), a=E('div','axis'+(field?' pick-axis':''));a.append(E('div','baseline'),E('div','axis-arrow'));const pct=x=>(x-spec.min)/(spec.max-spec.min)*100;
+function updateProgress(){const done=sections.filter((_,i)=>complete(i)).length,right=allFields.filter(f=>result(f)==='correct').length;$('progress-label').textContent=done+' / '+sections.length+' osa läbitud';$('progress-fill').style.width=(done/sections.length*100)+'%';$('progress-track').setAttribute('aria-valuenow',done);$('score').textContent=right+'/'+allFields.length;$('done').textContent=done+'/'+sections.length;const side=$('side-list');side.replaceChildren(...sections.map((s,i)=>{const li=E('li');li.append(E('span','dot'+(complete(i)?' done':state.checks[i].attempts?' partial':'')),E('span','',s.title));return li;}));document.querySelectorAll('.page').forEach((b,i)=>{b.classList.toggle('done',complete(i));b.classList.toggle('partial',!complete(i)&&!!state.checks[i].attempts);});const cs=$('check-summary');if(cs){const x=summary(state.page);cs.className='check-summary'+(x.checked===x.total?(x.right===x.total?' good':' bad'):'');cs.textContent=x.checked===x.total?x.right===x.total?'Kõik vastused on õiged!':x.right+' / '+x.total+' õiged. Paranda märgitud vastused.':state.checks[state.page].attempts?'Vajuta uuesti „Kontrolli vastuseid”.':'';}}
+function axis(spec,field=null){const fig=E('figure','figure'), a=E('div','axis'+(field?' pick-axis':''));a.append(E('div','baseline'),E('div','axis-arrow'));const pct=x=>(x-spec.min)/(spec.max-spec.min)*100;
 for(let n=spec.min;n<=spec.max+1e-8;n+=spec.step){const major=Math.abs((n-spec.min)/spec.major-Math.round((n-spec.min)/spec.major))<1e-8||n===spec.max;const m=E('span','mark'+(major?' major':''));m.style.left=pct(n)+'%';a.append(m);if(major){const l=E('span','mark-label',String(n).replace('.',','));l.style.left=pct(n)+'%';a.append(l);}}
 for(const m of spec.markers||[]){const point=E('span','marker'),note=E('span','axis-note',m.label);point.style.left=note.style.left=pct(m.value)+'%';a.append(point,note);}
-if(field){const picks=spec.picks||[];picks.forEach((value,i)=>{const dot=E('span','pick-dot'+(state.answers[field.id]===value?' selected':''));dot.style.setProperty('--left',pct(value)+'%');a.append(dot);const b=makeButton(String.fromCharCode(65+i),'tick-button',()=>{record(field,value);a.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));a.querySelectorAll('.pick-dot').forEach(x=>x.classList.toggle('selected',x===dot));});b.style.left=pct(value)+'%';b.setAttribute('aria-label','Valik '+String.fromCharCode(65+i));b.setAttribute('aria-pressed',String(state.answers[field.id]===value));a.append(b);});}
+if(field){const picks=spec.picks||[];picks.forEach((value,i)=>{const b=makeButton(String.fromCharCode(65+i),'tick-button',()=>{record(field,value);a.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});b.style.left=pct(value)+'%';b.setAttribute('aria-label','Valik '+String.fromCharCode(65+i));b.setAttribute('aria-pressed',String(state.answers[field.id]===value));a.append(b);});}
 fig.append(a);if(spec.caption)fig.append(E('figcaption','',spec.caption));return fig;}
-function thermometer(spec){const fig=E('figure','figure thermo-figure'),t=E('div','thermometer');t.append(E('span','thermo-unit','°C'),E('div','thermo-shell'));const tube=E('div','thermo-tube'),mercury=E('div','thermo-mercury');mercury.style.setProperty('--mercury',(spec.value-spec.min)/(spec.max-spec.min)*100+'%');tube.append(mercury);t.append(tube,E('div','thermo-bulb'));const scale=E('div','thermo-scale');for(let n=spec.min;n<=spec.max;n+=spec.step){const major=(n-spec.min)%spec.major===0||n===spec.max;const tick=E('span','thermo-tick'+(major?' major':''));tick.style.bottom=(n-spec.min)/(spec.max-spec.min)*100+'%';scale.append(tick);if(major){const label=E('span','thermo-number',String(n));label.style.bottom=tick.style.bottom;scale.append(label);}}t.append(scale);fig.append(t,E('figcaption','','Termomeeter'));return fig;}
-
-function balanceField(f,wrap){
- const area=E('div','balance-area'),scale=E('div','balance-instrument'),left=E('div','balance-side fixed'),right=E('div','balance-side open'),selectedBox=E('div','selected-weights'),bank=E('div','weight-bank'),status=E('div','balance-message');
- const load=E('div','big-weight','5 kg');left.append(load,E('div','balance-plate'));right.append(E('div','balance-hint','Lohista siia või puuduta vihti'),selectedBox,E('div','balance-plate'));scale.append(left,right,E('div','balance-arm'),E('div','balance-base'));
- const reset=makeButton('↶ Eemalda kõik vihid','balance-reset',()=>choose([]));
- status.setAttribute('role','status');area.append(scale,status,E('div','bank-label','Saadaval olevad vihid'),bank,reset);
- const chosen=()=>Array.isArray(state.answers[f.id])?state.answers[f.id]:[];
- function choose(v){record(f,[...v].sort((a,b)=>a-b));draw();}
- function move(i,toPan){let vals=chosen();if(toPan&&!vals.includes(i))choose([...vals,i]);else if(!toPan&&vals.includes(i))choose(vals.filter(x=>x!==i));}
- function inside(node,x,y){const r=node.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
- function weight(i,onPan){
-  const b=makeButton(f.weights[i]+' g','weight-chip'+(f.weights[i]===250?' light':''),()=>{if(!suppress)move(i,!onPan);});let suppress=false,drag=null;
-  b.setAttribute('aria-label',f.weights[i]+' grammi '+(onPan?'– eemalda kaalukausilt':'– lisa kaalukausile'));
-  b.dataset.weightIndex=String(i);
-  b.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,ghost:null};try{b.setPointerCapture(e.pointerId);}catch{}});
-  b.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<9)return;if(!drag.ghost){drag.ghost=E('div',b.className+' weight-ghost',b.textContent);document.body.append(drag.ghost);suppress=true;}drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';right.classList.toggle('drag-over',inside(right,e.clientX,e.clientY));bank.classList.toggle('drag-over',inside(bank,e.clientX,e.clientY));e.preventDefault();});
-  function stop(e,cancel){if(!drag||drag.id!==e.pointerId)return;const ghost=drag.ghost;drag=null;if(ghost)ghost.remove();right.classList.remove('drag-over');bank.classList.remove('drag-over');if(ghost&&!cancel){if(inside(right,e.clientX,e.clientY))move(i,true);else if(inside(bank,e.clientX,e.clientY))move(i,false);}if(ghost)setTimeout(()=>{suppress=false;},0);}
-  b.addEventListener('pointerup',e=>stop(e,false));b.addEventListener('pointercancel',e=>stop(e,true));
-  return b;
- }
- function draw(){const vals=chosen();bank.replaceChildren();selectedBox.replaceChildren();f.weights.forEach((_,i)=>{if(vals.includes(i))selectedBox.append(weight(i,true));else bank.append(weight(i,false));});
- const sum=vals.reduce((n,i)=>n+f.weights[i],0),diff=sum-f.target,tilt=diff===0?0:Math.sign(diff)*Math.min(7,3+Math.abs(diff)/1000);
- // Heavier side moves down. No numerical sum is shown before checking.
- scale.style.setProperty('--tilt',tilt+'deg');scale.style.setProperty('--left',(-tilt*1.1)+'px');scale.style.setProperty('--right',(tilt*1.1)+'px');
- status.textContent=diff===0?'Kaal on tasakaalus!':diff<0?'Vasak kaalukauss on raskem.':'Parem kaalukauss on raskem.';
- right.setAttribute('aria-label','Parem kaalukauss, '+vals.length+' vihti');reset.disabled=!vals.length;
- }
- draw();wrap.append(area);
-}
-const badgeDefs=[
- ['measure','📏','Mõõtmismeister',()=>complete(0),'Mõõteskaalad ja arvkiir'],
- ['geometry','🧩','Geomeetriatark',()=>complete(1),'Punkt, sirglõik, kiir ja sirge'],
- ['length','🎯','Täpne mõõtja',()=>complete(2),'Lõikude pikkused ja võrdlemine'],
- ['data','📚','Andmekoguja',()=>complete(3),'Arvandmete korrastamine'],
- ['chart','📊','Diagrammiproff',()=>complete(4),'Diagrammi lugemine'],
- ['story','🧠','Nuputaja',()=>complete(5),'Tekstülesanded'],
- ['perfect','⚡','Täistabamus',()=>sections.some((s,i)=>s.fields.every(f=>state.checks[i].first[f.id]===true)),'Üks osa esimesel kontrollil kõik õiged'],
- ['champion','🏆','Matemaatikameister',()=>sections.every((_,i)=>complete(i)),'Kõik osad läbitud']
-];
-function renderAchievements(){const grid=$('badge-grid'),counter=$('badge-count');if(!grid||!counter)return;state.earned ||= {};badgeDefs.forEach(([id,, ,test])=>{if(test())state.earned[id]=true;});const count=badgeDefs.filter(([id])=>state.earned[id]).length;counter.textContent=count+'/'+badgeDefs.length;grid.replaceChildren(...badgeDefs.map(([id,emoji,name,,desc])=>{const earned=!!state.earned[id],tile=E('div','medal'+(earned?' earned':''));tile.setAttribute('title',desc);tile.setAttribute('aria-label',name+': '+desc+', '+(earned?'saavutatud':'veel saavutamata'));tile.append(E('div','medal-icon',emoji),E('span','medal-name',name),E('span','medal-status',earned?'Saavutatud':'Lukus'));return tile;}));}
-
 function geom(type,labels=['A','B']){const g=E('div','geom'+(type==='point'?' single':''));const point=(x,l)=>{const p=E('span','pt'),t=E('span','pt-label',l);p.style.left=t.style.left=x+'%';g.append(p,t);};
 if(type==='point'){point(50,labels[0]);return g;}const stroke=E('div','stroke'+(type==='line'?' long':''));if(type==='ray'){stroke.style.left='15%';stroke.style.right='6%';}g.append(stroke);
 if(type==='segment'){point(15,labels[0]);point(85,labels[1]);}if(type==='ray'){point(15,labels[0]);g.append(E('span','arr right'));}if(type==='line'){g.append(E('span','arr left'),E('span','arr right'));}return g;}
@@ -344,27 +204,24 @@ function segment3(spec){const fig=E('figure','figure');const g=E('div','geom');g
 const barColors=['#4789df','#16a595','#f2ad50','#777cd9','#3aacc9'];
 function chart(spec){const c=E('figure','chart');c.append(E('figcaption','chart-title',spec.title),E('div','chart-y',spec.y||'Õpilaste arv'));const plot=E('div','plot'), labels=E('div','xlabels');plot.style.setProperty('--columns',spec.values.length);labels.style.setProperty('--columns',spec.values.length);
 const max=spec.max||Math.max(1,...spec.values),step=spec.step||Math.max(1,Math.ceil(max/6));for(let n=0;n<=max;n+=step){const l=E('div','gridline');l.style.bottom=n/max*100+'%';l.append(E('span','',String(n)));plot.append(l);}
-spec.values.forEach((v,i)=>{const col=E('div','bar-col'),bar=E('div','bar'+(v===0?' zero':''));bar.style.setProperty('--h',(v/max*100)+'%');bar.style.setProperty('--bar',spec.title==='Loetud raamatud'?bookPalette[i][1]:barColors[i%barColors.length]);if(spec.showValues&&v>0)bar.append(E('span','bar-value',v));col.append(bar);plot.append(col);labels.append(E('span','',spec.labels[i]));});c.append(plot,labels,E('div','chart-x',spec.x||''));return c;}
+spec.values.forEach((v,i)=>{const col=E('div','bar-col'),bar=E('div','bar'+(v===0?' zero':''));bar.style.setProperty('--h',(v/max*100)+'%');bar.style.setProperty('--bar',barColors[i%barColors.length]);if(spec.showValues&&v>0)bar.append(E('span','bar-value',v));col.append(bar);plot.append(col);labels.append(E('span','',spec.labels[i]));});c.append(plot,labels,E('div','chart-x',spec.x||''));return c;}
 function matchField(f,wrap){const area=E('div','match-area');let selected=null;const colors=[['#357cc7','#e8f3ff'],['#158d79','#e0f8ef'],['#a56b20','#fff3dc'],['#8760ba','#f3eaff']];function draw(){area.replaceChildren();const head=E('div','match-head');head.append(E('span','','Mõiste'),E('span','','Kirjeldus'));const grid=E('div','match-grid'),left=E('div','match-col'),right=E('div','match-col');const pairs=state.answers[f.id]||{};
 function styled(btn,key){if(key===undefined)return;const ix=f.left.findIndex(x=>x[0]===key);if(ix<0)return;btn.classList.add('paired');btn.style.setProperty('--pair-color',colors[ix][0]);btn.style.setProperty('--pair-bg',colors[ix][1]);btn.append(E('span','pair-badge',String(ix+1)));}
 f.left.forEach(([key,label])=>{const b=makeButton(label,'pair-button',()=>{selected=selected===key?null:key;draw();const next=area.querySelector('[data-left="'+key+'"]');if(next)next.focus({preventScroll:true});});b.dataset.left=key;b.setAttribute('aria-pressed',String(selected===key));if(pairs[key])styled(b,key);left.append(b);});
 f.right.forEach(([key,label])=>{const b=makeButton(label,'pair-button',()=>{if(!selected){const owner=Object.keys(pairs).find(k=>pairs[k]===key);if(owner){const next={...pairs};delete next[owner];record(f,next);draw();}return;}const next={...pairs};for(const k of Object.keys(next))if(next[k]===key)delete next[k];next[selected]=key;selected=null;record(f,next);draw();});const owner=Object.keys(pairs).find(k=>pairs[k]===key);styled(b,owner);right.append(b);});
 grid.append(left,right);area.append(head,grid,makeButton('Eemalda paarid','pair-reset',()=>{selected=null;record(f,{});draw();}));}
 draw();wrap.append(area);}
-function sortField(f,wrap){const area=E('div','sort-area');function draw(){area.replaceChildren();const chosen=Array.isArray(state.answers[f.id])?state.answers[f.id]:[];const chips=E('div','chips');f.values.forEach((v,i)=>{const b=makeButton(String(v),'chip',()=>{record(f,[...chosen,i]);draw();});b.disabled=chosen.includes(i);chips.append(b);});const slots=E('div','sort-row');f.values.forEach((_,i)=>slots.append(E('span','slot'+(i<chosen.length?' filled':''),i<chosen.length?String(f.values[chosen[i]]):'–')));const undo=makeButton('↶ Eemalda viimane arv','undo',()=>{record(f,chosen.slice(0,-1));draw();});undo.disabled=!chosen.length;area.append(chips,slots,undo);}draw();wrap.append(area);}
+function sortField(f,wrap){const area=E('div','sort-area');function draw(){area.replaceChildren();const chosen=Array.isArray(state.answers[f.id])?state.answers[f.id]:[];const chips=E('div','chips');f.values.forEach((v,i)=>{const b=makeButton(String(v),'chip',()=>{record(f,[...chosen,i]);draw();});b.disabled=chosen.includes(i);chips.append(b);});const slots=E('div','sort-row');f.values.forEach((_,i)=>slots.append(E('span','slot'+(i<chosen.length?' filled':''),i<chosen.length?String(f.values[chosen[i]]):'–')));const undo=makeButton('Võta viimane tagasi','undo',()=>{record(f,chosen.slice(0,-1));draw();});undo.disabled=!chosen.length;area.append(chips,slots,undo);}draw();wrap.append(area);}
 function field(f,compact=false){const w=E('div','field');w.id='field-'+f.id;const label=E('label','field-label',f.label);label.id='label-'+f.id;if(!compact)w.append(label);
 if(f.type==='number'){const row=E('div','numrow'),i=E('input','answer');i.type='text';i.inputMode='decimal';i.autocomplete='off';i.id='input-'+f.id;i.setAttribute('aria-label',f.label);label.htmlFor=i.id;i.value=state.answers[f.id]??'';i.addEventListener('input',()=>record(f,i.value));row.append(i);if(f.unit&&!compact)row.append(E('span','unit',f.unit));w.append(row);}
 if(f.type==='choice'||f.type==='geo'){const list=E('div','choices');list.setAttribute('role','group');list.setAttribute('aria-label',f.label);f.options.forEach((v,index)=>{const b=makeButton(f.type==='geo'?'':v,f.type==='geo'?'option-card':'choice',()=>{record(f,v);list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});if(f.type==='geo'){const name='Joonis '+String.fromCharCode(65+index);b.append(geom(v),E('span','geo-card-label',name));b.setAttribute('aria-label',name);}b.setAttribute('aria-pressed',String(state.answers[f.id]===v));list.append(b);});w.append(list);}
-if(f.type==='axis')w.append(axis(f.axis,f));if(f.type==='match')matchField(f,w);if(f.type==='sort')sortField(f,w);if(f.type==='balance')balanceField(f,w);
+if(f.type==='axis')w.append(axis(f.axis,f));if(f.type==='match')matchField(f,w);if(f.type==='sort')sortField(f,w);
 const feedback=E('div','feedback');feedback.setAttribute('aria-live','polite');w.append(feedback);showFieldFeedback(f,w);return w;}
-const bookPalette=[['#dceaff','#255bb4'],['#dcf7ed','#137c68'],['#fff0d4','#a96b12'],['#eee5ff','#7650b6'],['#d9f3fa','#16829f']];
-function bookChip(n,small=false){const tile=E('span','book-chip'+(small?' small':''),String(n));tile.style.setProperty('--book-bg',bookPalette[n-1][0]);tile.style.setProperty('--book-ink',bookPalette[n-1][1]);return tile;}
-function bookCards(){const card=E('div','book-cards');card.append(E('strong','book-title','Õpilaste vastused'));const chips=E('div','data-list');rawBooks.forEach(n=>chips.append(bookChip(n)));card.append(chips,E('p','book-caption','Iga kaart tähistab ühe õpilase vastust.'));return card;}
-function bookTable(t){const div=E('div','book-table-area'),table=E('table','data-table'),head=E('thead'),hr=E('tr');hr.append(E('th','','Raamatuid'),E('th','','Mitu õpilast?'));head.append(hr);const body=E('tbody');t.fields.forEach((f,i)=>{const row=E('tr'),a=E('td'),b=E('td');a.append(bookChip(i+1,true));b.append(field(f,true));row.append(a,b);body.append(row);});table.append(head,body);div.append(table);const btn=makeButton('Koosta diagramm','chart-btn',()=>{const values=bookFields.map(f=>parseNumber(state.answers[f.id]));if(values.some(n=>!Number.isInteger(n)||n<0||n>20)){$('chart-message').textContent='Täida kõik viis lahtrit täisarvudega 0–20.';return;}state.chart=values;updateBookChart();save();});const msg=E('p','chart-stale');msg.id='chart-message';msg.setAttribute('aria-live','polite');div.append(btn,msg);return div;}
-function bookVisual(primary){const div=E('div','book-visual');if(primary)div.append(bookCards());const out=E('div');out.id=primary?'book-chart':'book-chart-copy';div.append(out);return div;}
-function updateBookChart(){const msg=$('chart-message');const outs=[$('book-chart'),$('book-chart-copy')].filter(Boolean);if(msg)msg.textContent=Array.isArray(state.chart)?'Diagramm põhineb sinu sisestatud andmetel.':'Sisesta tabelisse arvud ja vajuta „Koosta diagramm”.';outs.forEach(out=>{out.replaceChildren();if(!Array.isArray(state.chart)){if(out.id==='book-chart-copy')out.append(bookCards());return;}const mx=Math.max(2,...state.chart);const step=mx>10?5:mx>6?2:1,max=Math.ceil((mx+1)/step)*step;out.append(chart({title:'Loetud raamatud',labels:['1','2','3','4','5'],values:state.chart,max,step,y:'Õpilaste arv',x:'Loetud raamatute arv',showValues:true}));});}
-function taskVisual(v){if(v.kind==='axis')return axis(v);if(v.kind==='thermometer')return thermometer(v);if(v.kind==='geo'){const fig=E('figure','figure');fig.append(geom(v.type,v.labels));return fig;}if(v.kind==='segment3')return segment3(v);if(v.kind==='chart')return chart(v);if(v.kind==='books')return bookVisual(true);if(v.kind==='book-summary')return bookVisual(false);return null;}
-function renderTask(t,index){const box=E('article','task');box.setAttribute('aria-label','Ülesanne '+(index+1));const v=t.visual,visual=v?taskVisual(v):null;const questions=E('div','task-questions');if(t.prompt)questions.append(E('p','task-context',t.prompt));if(t.info)questions.append(E('p','instruction',t.info));if(v?.kind==='books')questions.append(bookTable(t));else t.fields.forEach(f=>questions.append(field(f)));if(visual){const grid=E('div','task-split'),right=E('div','task-visual');right.append(visual);grid.append(questions,right);box.append(grid);}else box.append(questions);return box;}
+function bookTable(t){const div=E('div');const chips=E('div','data-list');rawBooks.forEach(n=>chips.append(E('span','',n)));div.append(chips);const table=E('table','data-table'),head=E('thead'),hr=E('tr');hr.append(E('th','','Raamatute arv'),E('th','','Õpilaste arv'));head.append(hr);const body=E('tbody');t.fields.forEach((f,i)=>{const row=E('tr'),a=E('td','',String(i+1)),b=E('td');b.append(field(f,true));row.append(a,b);body.append(row);});table.append(head,body);div.append(table);const btn=makeButton('Koosta diagramm','chart-btn',()=>{const values=bookFields.map(f=>parseNumber(state.answers[f.id]));if(values.some(n=>!Number.isInteger(n)||n<0||n>20)){$('chart-message').textContent='Täida kõik viis lahtrit täisarvudega 0–20.';return;}state.chart=values;updateBookChart();save();});const msg=E('p','chart-stale');msg.id='chart-message';msg.setAttribute('aria-live','polite');const out=E('div');out.id='book-chart';div.append(btn,msg,out);return div;}
+function updateBookChart(){const out=$('book-chart'),msg=$('chart-message');if(!out||!msg)return;out.replaceChildren();if(!Array.isArray(state.chart)){msg.textContent='Diagramm koostatakse sinu tabeli põhjal.';return;}msg.textContent='Diagramm põhineb sinu sisestatud andmetel.';const mx=Math.max(2,...state.chart);const step=mx>10?5:mx>6?2:1,max=Math.ceil((mx+1)/step)*step;out.append(chart({title:'Loetud raamatud',labels:['1','2','3','4','5'],values:state.chart,max,step,y:'Õpilaste arv',x:'Loetud raamatute arv',showValues:true}));}
+function renderTask(t,index){const box=E('article','task');const h=E('h3');h.append(E('span','n',(index+1)+'.'),document.createTextNode(' '+t.prompt));box.append(h);if(t.info)box.append(E('p','instruction',t.info));const v=t.visual;
+if(v?.kind==='axis')box.append(axis(v));if(v?.kind==='geo'){const fig=E('figure','figure');fig.append(geom(v.type,v.labels));box.append(fig);}if(v?.kind==='segment3')box.append(segment3(v));if(v?.kind==='chart')box.append(chart(v));
+if(v?.kind==='books')box.append(bookTable(t));else t.fields.forEach(f=>box.append(field(f)));return box;}
 function go(i){state.page=i;state.report=false;$('report').hidden=true;render();save();$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
 function check(){if(expired)return;const c=state.checks[state.page],s=sections[state.page];c.attempts++;s.fields.forEach(f=>{const value=state.answers[f.id];const r=outcome(f,value);if(c.attempts===1)c.first[f.id]=r==='correct';else if(c.last[f.id]&&c.last[f.id].result!=='correct'&&r==='correct')c.corrections++;c.last[f.id]={value:value??null,result:r};const w=$('field-'+f.id);if(w)showFieldFeedback(f,w);});updateProgress();save();}
 function render(){const p=$('panel'),s=sections[state.page];p.replaceChildren();const intro=E('div','section-intro');const num=E('div','section-num',state.page+1),copy=E('div');const h=E('h2','',s.title);h.id='section-title';copy.append(h,E('p','',s.minutes+' min · '+s.info));intro.append(num,copy);p.append(intro);s.tasks.forEach((t,i)=>p.append(renderTask(t,i)));const row=E('div','checkrow');row.append(makeButton('Kontrolli vastuseid','btn primary',check));const cs=E('div','check-summary');cs.id='check-summary';cs.setAttribute('role','status');row.append(cs);p.append(row);
