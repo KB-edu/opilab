@@ -216,13 +216,13 @@ input.answer:focus,select.answer:focus{outline:2px solid #75a8ee;outline-offset:
 @media(min-width:621px) and (max-height:650px){.task-visual{top:8px}.task-visual .plot{height:155px}.thermometer{height:215px}.side{position:static;max-height:none;overflow:visible}}
 @supports not (background:color-mix(in srgb, white, black)){.bar{background:linear-gradient(90deg,#ffffff50,transparent 45%,#0000001b),var(--bar)}.book-chip{border-color:#b9cde0}}
 
-.teacher-tools{margin:18px 0 0;padding-top:12px;border-top:1px solid #e8eef5;text-align:right}
-.teacher-tools>summary{display:inline-block;cursor:pointer;color:#627891;font-size:12px;font-weight:650;padding:9px 5px}
+header{position:relative;z-index:20}.header{flex-wrap:wrap}.header .back{margin-left:auto}.teacher-host{flex:none;margin-left:0}.teacher-tools{position:relative;margin:0;text-align:right}
+.teacher-tools>summary{display:flex;align-items:center;min-height:42px;cursor:pointer;color:#526e93;font-size:12px;font-weight:700;padding:8px 12px;border:1px solid #dfe8f3;border-radius:999px;background:#ffffffb8;white-space:nowrap;box-shadow:0 2px 6px #284d7e0b}.teacher-tools>summary:focus-visible{outline:2px solid #397bd8;outline-offset:2px}
 .teacher-tools>summary::marker{content:''}
 .teacher-tools>summary::-webkit-details-marker{display:none}
 .teacher-tools>summary::after{content:' ···';font-weight:800;letter-spacing:1px}
 .teacher-tools[open]>summary{color:#315d9c}
-.teacher-reset-form{width:min(100%,390px);margin:8px 0 0 auto;padding:14px;text-align:left;background:linear-gradient(145deg,#f9fbff,#eef4fb);border:1px solid #dce7f3;border-radius:13px;box-shadow:inset 0 1px 0 white}
+.teacher-reset-form{position:absolute;top:calc(100% + 8px);right:0;width:min(350px,calc(100vw - 28px));margin:0;padding:14px;text-align:left;background:linear-gradient(145deg,#fbfdff,#eef4fb);border:1px solid #dce7f3;border-radius:13px;box-shadow:0 12px 30px #254c7e29,inset 0 1px 0 white;z-index:21}
 .teacher-reset-form label{display:block;color:#36516f;font-size:13px;font-weight:700;margin-bottom:6px}
 .teacher-reset-form .pin-entry{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .teacher-reset-form input{width:125px;max-width:100%;height:44px;border:1px solid #b9c9de;border-radius:9px;padding:8px 10px;font:inherit;color:#223f63;background:white}
@@ -233,10 +233,11 @@ input.answer:focus,select.answer:focus{outline:2px solid #75a8ee;outline-offset:
 .teacher-reset-confirm{margin-top:11px;padding-top:10px;border-top:1px solid #dce7f3}
 .teacher-reset-confirm p{font-size:13px;color:#623247;margin:0 0 9px}
 .teacher-reset-confirm .teacher-confirm-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:480px){.header{gap:7px}.teacher-host{margin-left:auto}.teacher-tools>summary{padding:7px 10px}.header .back{font-size:11px;padding:8px 10px}}
 </style>
 </head>
 <body>
-<header><div class="header"><a class="brand" href="../../../../index.html">Õpi<span>Lab</span></a><a class="back" href="../../../../index.html">← Tagasi ülesannete juurde</a></div></header>
+<header><div class="header"><a class="brand" href="../../../../index.html">Õpi<span>Lab</span></a><a class="back" href="../../../../index.html">← Tagasi ülesannete juurde</a><div id="teacher-host" class="teacher-host"></div></div></header>
 <main class="lesson">
   <section class="hero"><div><div class="eyebrow">MATEMAATIKA · 5. KLASS · 45 MIN</div><h1>Geomeetria ja andmed – I</h1><p>Uuri jooniseid, leia paarid, arvuta ning koosta diagramm.</p></div><div class="hero-art" aria-hidden="true"><i style="height:35%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:96%"></i></div></section>
   <div class="progress-card"><div class="progress-label"><span id="progress-label">0 / 6 osa läbitud</span><span id="timer">Aeg 00:00</span></div><div class="progress-track" role="progressbar" aria-label="Läbitud osad" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
@@ -447,23 +448,23 @@ function render(){
  const p=$('panel'),s=sections[state.page];p.replaceChildren();const intro=E('div','section-intro');const num=E('div','section-num',state.page+1),copy=E('div');const h=E('h2','',s.title);h.id='section-title';copy.append(h,E('p','',s.minutes+' min · '+s.info));intro.append(num,copy);p.append(intro);s.tasks.forEach((t,i)=>p.append(renderTask(t,i)));const row=E('div','checkrow');row.append(makeButton('Kontrolli vastuseid','btn primary',check));const cs=E('div','check-summary');cs.id='check-summary';cs.setAttribute('role','status');row.append(cs);p.append(row);
  const nav=E('div','nav'),prev=makeButton('← Eelmine','btn',()=>go(state.page-1));prev.disabled=state.page===0;const pages=E('div','pages');sections.forEach((x,i)=>{const b=makeButton(String(i+1),'page'+(i===state.page?' current':''),()=>go(i));if(i===state.page)b.setAttribute('aria-current','page');pages.append(b);});const next=state.page===sections.length-1?makeButton('Vaata kokkuvõtet','btn finish',report):makeButton('Järgmine →','btn finish',()=>go(state.page+1));next.id='next-section';nav.append(prev,pages,next);p.append(nav);updateBookChart();updateProgress();
 }
-function report(){if(expired||!unlocked(sections.length)){state.report=false;$('report').hidden=true;return;}state.report=true;const r=$('report');r.replaceChildren();const h=E('h2','','Minu kokkuvõte');const checked=allFields.filter(f=>result(f)!==null).length,right=allFields.filter(f=>result(f)==='correct').length,first=sections.reduce((n,s,i)=>n+s.fields.filter(f=>state.checks[i].first[f.id]===true).length,0),attempted=sections.reduce((n,s,i)=>n+(state.checks[i].attempts?s.fields.length:0),0);const grid=E('div','report-grid');[[right+'/'+allFields.length,'Õiged vastused'],[Math.round(right/allFields.length*100)+'%','Kogu töö tulemus'],[attempted?Math.round(first/attempted*100)+'%':'–','Esimesel kontrollil õiged']].forEach(([v,l])=>{const a=E('div','report-stat');a.append(E('strong','',v),E('span','',l));grid.append(a);});const table=E('table','report-table'),tr=E('tr');['Osa','Õigeid','Kontrollimisi'].forEach(x=>tr.append(E('th','',x)));const thead=E('thead');thead.append(tr);const b=E('tbody');sections.forEach((s,i)=>{const x=summary(i),rr=E('tr');rr.append(E('td','',s.title),E('td','',x.right+'/'+x.total),E('td','',state.checks[i].attempts));b.append(rr);});table.append(thead,b);r.append(h,teacherWarning(),grid,table,E('p','',checked<allFields.length?'Mõni vastus on veel kontrollimata. Võid minna tagasi ja jätkata.':'Võid minna tagasi ja oma vastuseid parandada.'),teacherTools());r.hidden=false;save();r.scrollIntoView({behavior:'smooth',block:'start'});}
+function report(){if(expired||!unlocked(sections.length)){state.report=false;$('report').hidden=true;return;}state.report=true;const r=$('report');r.replaceChildren();const h=E('h2','','Minu kokkuvõte');const checked=allFields.filter(f=>result(f)!==null).length,right=allFields.filter(f=>result(f)==='correct').length,first=sections.reduce((n,s,i)=>n+s.fields.filter(f=>state.checks[i].first[f.id]===true).length,0),attempted=sections.reduce((n,s,i)=>n+(state.checks[i].attempts?s.fields.length:0),0);const grid=E('div','report-grid');[[right+'/'+allFields.length,'Õiged vastused'],[Math.round(right/allFields.length*100)+'%','Kogu töö tulemus'],[attempted?Math.round(first/attempted*100)+'%':'–','Esimesel kontrollil õiged']].forEach(([v,l])=>{const a=E('div','report-stat');a.append(E('strong','',v),E('span','',l));grid.append(a);});const table=E('table','report-table'),tr=E('tr');['Osa','Õigeid','Kontrollimisi'].forEach(x=>tr.append(E('th','',x)));const thead=E('thead');thead.append(tr);const b=E('tbody');sections.forEach((s,i)=>{const x=summary(i),rr=E('tr');rr.append(E('td','',s.title),E('td','',x.right+'/'+x.total),E('td','',state.checks[i].attempts));b.append(rr);});table.append(thead,b);r.append(h,teacherWarning(),grid,table,E('p','',checked<allFields.length?'Mõni vastus on veel kontrollimata. Võid minna tagasi ja jätkata.':'Võid minna tagasi ja oma vastuseid parandada.'));r.hidden=false;save();r.scrollIntoView({behavior:'smooth',block:'start'});}
 
 function teacherTools(){
  const details=E('details','teacher-tools'),summary=E('summary','','Õpetajale'),form=E('form','teacher-reset-form'),label=E('label','','Õpetaja PIN-kood'),entry=E('div','pin-entry'),pin=E('input'),message=E('p','teacher-reset-message');
  pin.id='teacher-pin';pin.type='password';pin.inputMode='numeric';pin.autocomplete='off';pin.maxLength=4;pin.placeholder='PIN';label.htmlFor=pin.id;
  const unlock=E('button','btn primary','Ava');unlock.type='submit';message.setAttribute('role','status');
  const confirmArea=E('div','teacher-reset-confirm'),actions=E('div','teacher-confirm-actions');
- const clear=makeButton('Kustuta tulemused','teacher-clear',()=>{if(!authorized||expired||!state.report||!unlocked(sections.length))return;authorized=false;if(authTimeout!==null)clearTimeout(authTimeout);authTimeout=null;resetLessonForTeacher();});
+ const clear=makeButton('Kustuta tulemused','teacher-clear',()=>{if(!authorized)return;lock();details.open=false;resetLessonForTeacher();});
  const cancel=makeButton('Loobu','teacher-cancel',()=>lock());actions.append(clear,cancel);confirmArea.append(E('p','','Kustutatakse selle vahekaardi vastused, punktid ja saavutused. Alustada saab uuesti.'),actions);
  let authorized=false,authTimeout=null;
  function lock(){authorized=false;if(authTimeout!==null)clearTimeout(authTimeout);authTimeout=null;pin.value='';entry.hidden=false;label.hidden=false;confirmArea.hidden=true;message.textContent='';}
- form.addEventListener('submit',e=>{e.preventDefault();if(authorized||expired||!state.report)return;if(pin.value.trim()!==TEACHER_PIN){message.textContent='Vale PIN-kood.';pin.value='';pin.focus();return;}authorized=true;pin.value='';label.hidden=true;entry.hidden=true;confirmArea.hidden=false;message.textContent='';authTimeout=setTimeout(lock,30000);clear.focus();});
+ form.addEventListener('submit',e=>{e.preventDefault();if(authorized)return;if(pin.value.trim()!==TEACHER_PIN){message.textContent='Vale PIN-kood.';pin.value='';pin.focus();return;}authorized=true;pin.value='';label.hidden=true;entry.hidden=true;confirmArea.hidden=false;message.textContent='';authTimeout=setTimeout(lock,30000);clear.focus();});
  details.addEventListener('toggle',()=>{if(!details.open)lock();});
  confirmArea.hidden=true;entry.append(pin,unlock);form.append(label,entry,message,confirmArea);details.append(summary,form);return details;
 }
 function resetLessonForTeacher(){
- if(expired||!state.report||!unlocked(sections.length))return;
+ expired=false;
  try{if(typeof LessonStorage!=='undefined')LessonStorage.clear(TASK_ID);}catch{}
  state=fresh();notice='';missingIds.clear();const r=$('report');r.hidden=true;r.replaceChildren();
  render();save();timer();$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
@@ -471,6 +472,7 @@ function resetLessonForTeacher(){
 
 function teacherWarning(){const note=E('div','teacher-note');const icon=E('span','teacher-warning-icon','⚠️');icon.setAttribute('aria-hidden','true');note.append(icon,E('strong','','Näita kokkuvõtet õpetajale. Ära sulge vahekaarti enne, kui õpetaja on tulemusi vaadanud.'));note.setAttribute('role','alert');return note;}
 function timer(){const elapsed=Math.max(0,Math.floor((Date.now()-state.started)/1000));if(elapsed>=3600&&!expired){expired=true;try{if(typeof LessonStorage!=='undefined')LessonStorage.clear(TASK_ID);}catch{}state=fresh();notice='';missingIds.clear();$('report').hidden=true;$('panel').replaceChildren(E('h2','','Tunni aeg on lõppenud.'),E('p','','Ajutised vastused kustutati.'),makeButton('Alusta uuesti','btn primary',()=>{expired=false;state=fresh();render();save();timer();}));updateProgress();$('timer').textContent='Aeg 60:00';return;}if(!expired)$('timer').textContent='Aeg '+String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');}
+$('teacher-host').replaceChildren(teacherTools());
 render();save();timer();setInterval(timer,1000);if(state.report)report();
 </script>
 </body>
