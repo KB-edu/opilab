@@ -1,8 +1,8 @@
 "use strict";
 
 const subjects = [
-  { id: "matemaatika", name: "Matemaatika", grades: [5, 6, 8] }
-  { id:  "informaatika", name: "Informaatika", grades: [7] }
+  { id: "matemaatika", name: "Matemaatika", grades: [5, 6, 8] },
+  { id: "informaatika", name: "Informaatika", grades: [7] }
 ];
 
 const folders = {
