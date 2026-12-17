@@ -1,1 +1,363 @@
-test
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf3fb">
+<title>Exceliga tutvumine – Salapildid | ÕpiLab</title>
+<style>
+:root{--ink:#193352;--muted:#60758d;--blue:#2768bc;--blue-dark:#23549c;--line:#dce7f1;--green:#147d65;--shadow:0 12px 32px #244a7810;--paper:#fff;--cell:38px;--gutter:35px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 2% 5%,#d1e4ff 0,transparent 43%),radial-gradient(ellipse at 92% 23%,#dcf7ee 0,transparent 42%),#edf4fb;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #3888dc;outline-offset:3px}button:focus:not(:focus-visible){outline:none}
+.topbar{border-bottom:1px solid #fff;background:#ffffffb8;backdrop-filter:blur(16px)}.topbar-inner{max-width:1320px;margin:auto;padding:14px 25px;display:flex;align-items:center;gap:16px;justify-content:space-between}.brand{font-size:25px;font-weight:800;letter-spacing:-1.3px;color:#213b60;text-decoration:none}.brand span{color:#2c7bcc}.crumb{font-size:13px;font-weight:650;color:var(--muted);flex:1}.teacher{border:1px solid #cbd9e6;background:#fff;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:650}
+main{max-width:1320px;margin:0 auto;padding:22px 24px 40px}.hero{position:relative;overflow:hidden;padding:22px 29px;background:linear-gradient(112deg,#244d9e 0%,#397cc0 68%,#43a5a2);border-radius:23px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 12px 28px #315cac30}.hero-kicker{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:#e3efff}.hero h1{font-size:clamp(26px,3.8vw,40px);line-height:1.13;margin:5px 0 7px;letter-spacing:-.7px}.hero p{margin:0;font-size:15px;color:#f1f8ff}.hero-art{display:grid;grid-template-columns:repeat(5,16px);grid-template-rows:repeat(3,16px);gap:4px;padding:13px;border:1px solid #ffffff63;border-radius:15px;background:#ffffff20;transform:rotate(-5deg);flex:none}.hero-art i{border-radius:4px;background:#ffffff35;border:1px solid #ffffff45}.hero-art i:nth-child(3n){background:#bff4ef}.hero-art i:nth-child(4n){background:#ffdf91}.hero-art i:nth-child(5n){background:#fff}
+.progress{background:#ffffffd9;border:1px solid white;padding:12px 17px;border-radius:16px;box-shadow:var(--shadow);margin:15px 0;display:grid;gap:7px}.progress-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700}.progress-row span:first-child{color:#34587f}.progress-track{height:8px;background:#e6edf6;border-radius:99px;overflow:hidden}.progress-fill{background:linear-gradient(90deg,#397bd8,#10aa89);height:100%;width:0;transition:width .25s;border-radius:99px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:15px}.tab{background:#ffffffa8;border:1px solid #dce7f3;border-radius:13px;text-align:left;padding:10px 11px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;min-height:54px}.tab .num{border-radius:9px;display:grid;place-items:center;flex:none;width:27px;height:27px;background:#edf3fc;color:#4271aa;font-size:12px}.tab.current{background:#f8fbff;border-color:#76a7df;box-shadow:inset 0 0 0 1px #76a7df}.tab.current .num{background:#306dc2;color:white}.tab.done .num{background:#dff7ef;color:#107454}.tab:disabled{opacity:1}.tab.locked{background:#e8eef5b8;border-color:#d6e0ea;color:#718295;cursor:not-allowed}.tab.locked .num{background:#dce5ef;color:#788ba0}.tab-copy{display:grid;min-width:0;gap:2px;line-height:1.2}.tab-state{font-size:10px;font-weight:650;color:#778ca0}.tab.done .tab-state{color:#147d65}.tab.current .tab-state{color:#2c68b6}.lock-mark{position:relative;width:13px;height:10px;border:1.7px solid currentColor;border-radius:2px;margin-top:5px}.lock-mark::before{content:"";position:absolute;width:7px;height:7px;border:1.7px solid currentColor;border-bottom:0;border-radius:6px 6px 0 0;left:1.3px;top:-7px}.lock-mark::after{content:"";position:absolute;left:4px;top:3px;width:2px;height:3px;background:currentColor;border-radius:2px}.path-note{font-size:12px;color:#53708e;margin:-6px 0 10px 2px}.stage-label.complete-label{background:#def6eb;color:#107454}.tab:not(.locked):hover{border-color:#76a7df}
+.lesson-card{border:1px solid #fff;border-radius:21px;background:#ffffffeb;box-shadow:var(--shadow);padding:22px}.stage-head{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:17px}.stage-head h2{margin:0 0 3px;font-size:24px;line-height:1.22;letter-spacing:-.4px}.stage-head p{margin:0;color:var(--muted);font-size:14px}.stage-label{background:#e7f2fe;color:#285d9f;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:750;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(270px,1fr);gap:16px;align-items:start}.sheet{border:1px solid #cbdce5;border-radius:14px;overflow:hidden;background:#fff;min-width:0}.sheet-title{display:flex;align-items:center;gap:9px;padding:11px 14px;background:#edf8f3;border-bottom:1px solid #dcebe3;color:#226854;font-weight:750}.sheet-logo{display:grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:2px}.sheet-logo i{background:#328871;border-radius:1px}.sheet-title .subtitle{font-size:11px;color:#5a7b71;font-weight:600;margin-left:auto}
+.toolbar{padding:10px 12px;border-bottom:1px solid #e0e9ed;background:#fafdfb}.tool-label{font-size:12px;color:#4e6f67;font-weight:700;margin-bottom:7px;display:block}.palette{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.color-btn{display:flex;align-items:center;gap:5px;padding:6px 8px;min-height:37px;border:1px solid #dbe5e1;border-radius:9px;background:#fff;font-size:11.5px;font-weight:650}.color-btn:hover:not(:disabled){background:#eef8f3;border-color:#85b4a1}.swatch{flex:none;width:17px;height:17px;background:var(--swatch);border:1px solid #0e2f4025;border-radius:4px}.no-fill .swatch{background:linear-gradient(135deg,#fff 45%,#da5960 46%,#da5960 54%,#fff 55%)}.actionbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid #dce5e8;background:#fff}.name-form{display:flex;align-items:center;gap:6px;margin:0}.name-form label{font-size:12px;font-weight:650;color:#637c70}.name-form input{width:93px;min-width:0;padding:6px 8px;height:35px;border:1px solid #baccbf;border-radius:6px;color:#28483c;font-weight:750;text-transform:uppercase;background:#f8fcf9}.small-btn{padding:6px 9px;border:1px solid #d3e2d9;border-radius:7px;background:#f8fbf9;font-size:12px;font-weight:670;min-height:35px}.small-btn:hover:not(:disabled){background:#e7f4ed}.selection-info{font-size:12px;color:#637c70;font-weight:650;margin-left:auto;max-width:100%}.name-error{min-height:0;font-size:12px;font-weight:650;color:#ad334e;padding:0 12px}.name-error:not(:empty){padding:8px 12px}
+.sheet-scroll{overflow:auto;max-height:620px;overscroll-behavior:contain;background:#f7faf9}.grid{--columns:9;display:grid;grid-template-columns:var(--gutter) repeat(var(--columns),var(--cell));width:max-content;margin:0 auto;user-select:none;touch-action:pan-x pan-y;outline:none;border-right:1px solid #d9e2dd;border-bottom:1px solid #d9e2dd;position:relative}.grid:focus-visible{outline:2px solid #247a64;outline-offset:-2px}.grid>div{border-right:1px solid #dce5e0;border-bottom:1px solid #dce5e0;display:grid;place-items:center;min-width:0;height:var(--cell);line-height:1}.grid .corner,.grid .colhead,.grid .rowhead{background:#eef3f1;color:#667970;font-size:12px;font-weight:700;cursor:default}.grid .corner,.grid .colhead{height:30px;position:sticky;top:0;z-index:3}.grid .rowhead{position:sticky;left:0;z-index:2}.grid .corner{left:0;z-index:4}.grid .header-highlight{background:#d2eddf;color:#1b7159}.grid .cell{background:#fff;position:relative;cursor:cell}.grid .cell.selected{box-shadow:inset 0 0 0 1px #269879;z-index:1}.grid .cell.selected:after{content:"";position:absolute;inset:1px;background:#37ad8a26;pointer-events:none}.grid .cell.active{box-shadow:inset 0 0 0 2.5px #176e55;z-index:2}.grid .cell.active:after{background:transparent}.grid .cell:focus{outline:none}.sheet-footer{display:flex;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid #dce7e1;background:#f9fcfa;font-size:12px;color:#688178}.worksheet-tab{background:white;border:1px solid #dce9e2;border-bottom:3px solid #2a9271;border-radius:7px 7px 2px 2px;padding:6px 10px;color:#2c6e5c;font-weight:700}.sheet-footer .saved{margin-left:auto}
+.right-panel{border:1px solid var(--line);border-radius:15px;background:#f8fbff;padding:15px;min-width:0}.right-panel h3{margin:0 0 8px;font-size:17px}.right-panel .steps{padding:0 0 0 21px;margin:7px 0 11px;font-size:13px;color:#45617e}.steps li{padding:2px 0}.legend{border:1px solid #dce8f6;background:#fff;border-radius:12px;padding:11px;font-size:13px;color:#496681;margin:0 0 12px}.legend strong{color:#2d5a91}.legend code{font:inherit;font-weight:700;color:#2a609f;background:#edf4ff;padding:1px 5px;border-radius:4px}.rules{display:grid;gap:8px}.rule{background:#fff;border:1px solid #dfe8f3;border-radius:11px;padding:10px 11px}.rule-head{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:13px;font-weight:750}.rule-status{margin-left:auto;font-size:12px;color:#70849a;white-space:nowrap;font-weight:650}.rule.complete{border-color:#b3dfcf;background:#f5fcf8}.rule.complete .rule-status{color:#127453}.rule-cells{display:flex;flex-wrap:wrap;gap:5px}.rule-cells code{font:650 12px/1.3 "Segoe UI",Arial,sans-serif;padding:4px 6px;border-radius:5px;border:1px solid #e0eaf5;background:#f5f8fd;color:#395f8e}.rule-cells code.met{background:#def5e9;border-color:#bedfcf;color:#286e51}.notice{font-size:12.5px;color:#657c91;margin:10px 0 0}.guide{margin:0 0 12px;font-size:13px;color:#567085}.free-fields{display:grid;gap:11px;margin:12px 0}.free-fields label{font-weight:700;font-size:13px}.free-fields input{width:100%;margin-top:5px;border:1px solid #c7d8e9;border-radius:9px;background:#fff;padding:9px 10px}.free-counter{padding:10px 12px;background:#fff;border:1px solid #e0e9f4;border-radius:10px;display:flex;justify-content:space-between;gap:8px;font-size:13px}.free-counter strong{color:#2b609e}
+.footer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}.primary,.secondary{padding:11px 18px;font-size:14px;font-weight:730;min-height:45px;border-radius:11px}.primary{background:linear-gradient(135deg,#397fd6,#255db1);color:white;border:0;box-shadow:0 5px 12px #2469b427}.primary:hover:not(:disabled){background:#245ba9}.secondary{border:1px solid #c7d9ec;background:white;color:#365b83}.feedback{flex:1;min-width:190px;font-size:13px;font-weight:670;color:#60758c}.feedback.good{color:#107452}.feedback.bad{color:#a73549}.feedback.hint{color:#886016}
+.result{display:none;margin-top:17px;padding:20px;background:#fff;border:1px solid white;border-radius:21px;box-shadow:var(--shadow)}.result.shown{display:block}.result h2{font-size:24px;margin:0 0 4px}.result p{margin:0 0 15px;color:var(--muted)}.mini-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.mini-card{border:1px solid #dbe7f0;border-radius:13px;background:#f8fbfe;padding:13px;text-align:center}.mini-card h3{margin:7px 0 0;font-size:14px}.mini-grid{display:grid;width:max-content;max-width:100%;margin:auto;border-top:1px solid #e4e9e9;border-left:1px solid #e4e9e9}.mini-cell{width:10px;height:10px;border-right:1px solid #e4e9e9;border-bottom:1px solid #e4e9e9}.bottom-note{text-align:center;color:#6d849e;margin-top:18px;font-size:12px}
+dialog{max-width:min(420px,calc(100% - 28px));border:1px solid #d4e4ee;border-radius:19px;padding:23px;color:var(--ink);box-shadow:0 18px 50px #183e6b35}dialog::backdrop{background:#152c4b60;backdrop-filter:blur(3px)}dialog h2{margin:0;font-size:22px}dialog p{font-size:14px;color:var(--muted)}dialog input{width:100%;padding:11px;border:1px solid #c3d6e8;border-radius:9px}dialog .footer-actions{justify-content:flex-end}#teacher-error{color:#ae3d56;font-size:13px;margin:6px 0}
+[hidden]{display:none!important}.progress-timer{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.expired-card h2{margin:0 0 7px;font-size:24px}.expired-card p{color:var(--muted);margin:0 0 16px}.teacher:hover{background:#edf4ff;border-color:#95b9de}
+@media(min-width:1250px){:root{--cell:40px}}
+@media(max-width:1000px){.workspace{grid-template-columns:minmax(0,1fr) minmax(245px,.8fr)}:root{--cell:32px;--gutter:30px}.tab{font-size:11px;gap:5px;padding:9px 7px}}
+@media(max-width:760px){main{padding:13px 10px 25px}.topbar-inner{padding:12px 13px;gap:8px}.crumb{font-size:11px}.hero{padding:17px 19px;border-radius:17px}.hero-art{display:none}.hero p{font-size:13px}.lesson-card{padding:13px;border-radius:16px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{min-height:47px;font-size:12px}.workspace{grid-template-columns:minmax(0,1fr)}.right-panel{grid-row:1}.right-panel .steps{margin-bottom:8px}.stage-head{align-items:flex-start}.stage-head h2{font-size:21px}.stage-head p{font-size:13px}.stage-label{font-size:10px}.sheet-scroll{max-height:530px}.mini-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-cell{width:8px;height:8px}.result{padding:15px}.selection-info{margin-left:0}.color-btn{font-size:11px;padding:5px 7px}:root{--cell:33px;--gutter:28px}}
+@media(max-width:430px){.crumb{display:none}.grid{margin-left:0}.name-form input{width:79px}.actionbar{gap:5px}.hero h1{font-size:26px}.mini-cell{width:7px;height:7px}.tab .num{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../../../" aria-label="ÕpiLabi avaleht">Õpi<span>Lab</span></a><span class="crumb">Tunniülesanded / Informaatika / 7. klass</span><button class="teacher" id="teacher-open" type="button" title="Kustuta tunnitöö tulemused">Õpetajale</button></div></header>
+<main>
+<section class="hero"><div><div class="hero-kicker">Informaatika · 7. klass · Tunnitöö</div><h1>Exceliga tutvumine</h1><p>Õpi leidma lahtreid, valima vahemikke ja kasutama täitevärvi. Avasta salapildid!</p></div><div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<div class="progress"><div class="progress-row"><span>Minu edusammud</span><span class="progress-timer" id="timer">Aega jäänud 120:00</span><span id="progress-text">0 / 6 tehtud</span></div><div class="progress-track" role="progressbar" aria-label="Tunnitöö edenemine" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+<p class="path-note" id="path-note">Järgmine ülesanne avaneb automaatselt, kui eelmine on õigesti tehtud.</p>
+<nav class="tabs" id="tabs" aria-label="Tunnitöö osad"></nav>
+<section class="lesson-card" id="lesson">
+<div class="stage-head"><div><h2 id="stage-title"></h2><p id="stage-description"></p></div><span class="stage-label" id="stage-level"></span></div>
+<div class="workspace">
+<div class="sheet">
+<div class="sheet-title"><span class="sheet-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Tabelitöölaud</span><span class="subtitle">Harjutuskeskkond</span></div>
+<div class="toolbar"><span class="tool-label">Täitevärv (Fill Color) — vali pärast lahtrite märgistamist</span><div class="palette" id="palette"></div></div>
+<div class="actionbar"><form id="name-form" class="name-form"><label for="name-box">Nimeväli</label><input id="name-box" aria-label="Lahtri või vahemiku aadress" type="text" spellcheck="false" autocapitalize="characters" autocomplete="off" maxlength="15" value="A1"><button type="submit" class="small-btn" id="select-address">Vali</button></form><button class="small-btn" id="undo" type="button">Võta tagasi</button><span class="selection-info" id="selection-info">Valitud: A1</span></div>
+<div class="name-error" id="name-error" role="status"></div>
+<div class="sheet-scroll" id="sheet-scroll"><div class="grid" id="grid" tabindex="0" role="grid" aria-label="Tabel, lahtrite valimiseks kasuta hiirt või nooleklahve"></div></div>
+<div class="sheet-footer"><span class="worksheet-tab" id="worksheet-tab">Tööleht 1</span><span class="saved" id="storage-status">Ajutiselt salvestatud selles vahekaardis</span></div>
+</div>
+<aside class="right-panel" id="instructions"></aside>
+</div>
+<div class="footer-actions"><button class="primary" id="check" type="button">Kontrolli tööd</button><button class="secondary" id="next" type="button" hidden>Järgmine ülesanne</button><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>
+</section>
+<section class="lesson-card expired-card" id="expired-card" hidden><h2>Tunni aeg on lõppenud.</h2><p>120 minutit on möödunud. Kõik ajutised tulemused on kustutatud.</p><button class="primary" type="button" id="restart">Alusta uuesti</button></section>
+<section class="result" id="result"><h2>Tunnitöö lõpetatud!</h2><p>Kõik kuus ülesannet on tehtud. Näita oma tulemust õpetajale.</p><div class="mini-gallery" id="gallery"></div></section>
+<div class="bottom-note">Tulemused säilivad ainult selles vahekaardis kuni 120 minutit. Neid ei saadeta õpetajale.</div>
+</main>
+<dialog id="teacher-dialog"><form id="teacher-form"><h2>Õpetaja vaade</h2><p>Kustutatakse selle vahekaardi kõik tunnitöö tulemused, värvitud lahtrid ja edenemine. Alustada saab uuesti.</p><label for="teacher-pin">Õpetaja kood</label><input id="teacher-pin" type="password" inputmode="numeric" autocomplete="off" required><div id="teacher-error" role="alert"></div><div class="footer-actions"><button class="secondary" type="button" id="teacher-cancel">Loobu</button><button class="primary" type="submit">Kustuta tulemused</button></div></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const PALETTE=[
+ {id:"red",label:"Punane",hex:"#f05264"},
+ {id:"yellow",label:"Kollane",hex:"#ffd45b"},
+ {id:"green",label:"Roheline",hex:"#33b578"},
+ {id:"brown",label:"Pruun",hex:"#946146"},
+ {id:"lightblue",label:"Helesinine",hex:"#a6dbf3"},
+ {id:"blue",label:"Sinine",hex:"#437bdd"},
+ {id:"orange",label:"Oranž",hex:"#f69a41"},
+ {id:"black",label:"Must",hex:"#293645"},
+ {id:"purple",label:"Lilla",hex:"#a47ad9"}];
+const COLOR=Object.fromEntries(PALETTE.map(c=>[c.id,c]));
+const STAGES=[
+ {title:"Lahter ja vahemik",tab:"Alustame",description:"Proovi, kuidas valida ja värvida üks lahter ning terve vahemik.",level:"Soojendus",cols:7,rows:7,solution:"Harjutus",rules:[
+  ["yellow","B3"],["blue","D2:D4"],["green","E6:G6"],["red","A1:B2"]]},
+ {title:"Salapilt 1",tab:"Salapilt 1",description:"Värvi õiged lahtrid ja vaata, milline kujund tekib.",level:"Lihtne",cols:8,rows:8,solution:"Süda",rules:[
+  ["red","B1 C1 E1 F1 A2:G2 A3:G3 B4:F4 C5:E5 D6"]]},
+ {title:"Salapilt 2",tab:"Salapilt 2",description:"Seekord kasuta kahte täitevärvi ja jälgi täpselt vahemikke.",level:"Keskmine",cols:9,rows:10,solution:"Kingitus",rules:[
+  ["yellow","B4:C4 F4:G4 B5:C5 F5:G5 B7:C7 F7:G7 B8:C8 F8:G8"],
+  ["red","C1 F1 D2 E2 B3:G3 B6:G6 D4:E4 D5:E5 D7:E7 D8:E8"]]},
+ {title:"Salapilt 3",tab:"Salapilt 3",description:"Kasuta eri värve ja pikemaid lahtrivahemikke.",level:"Keskmine",cols:10,rows:12,solution:"Jõulukuusk",rules:[
+  ["yellow","E1"],["green","E2 D3:F3 C4:G4 D5:F5 C6:G6 B7:H7 C8:G8 B9:H9"],["brown","E10:E11"]]},
+ {title:"Salapilt 4",tab:"Salapilt 4",description:"Nelja värviga ja rohkemate lahtritega salapilt. Töötle üks värv korraga.",level:"Proovikivi",cols:11,rows:14,solution:"Lumememm",rules:[
+  ["black","D1:G2 C3:H3 E5 G5 F10 F12"],
+  ["lightblue","D4:G4 C5 D5 F5 H5 C6:E6 G6:H6 D7:G7 D9 F9:G9 C10:E10 G10:H10 B11:I11 B12:E12 G12:I12 C13:H13"],
+  ["orange","F6"],["red","C8:H8 E9"]]},
+ {title:"Loo oma salapilt",tab:"Minu pilt",description:"Nüüd saad ise kujundada oma pildi ja sellele nime anda.",level:"Loovülesanne",cols:12,rows:15,solution:"Minu salapilt",free:true}
+];
+const KEY="opilab-informaatika-7-excel-salapildid-v1";
+const SESSION_MS=120*60*1000;
+const TEACHER_PIN="1726"; // Vaheta soovi korral. Kood on kliendipoolne, mitte turvaline autentimine.
+let active=0,selection={r1:1,c1:1,r2:1,c2:1},anchor={r:1,c:1},drag=null,storageAvailable=true,expired=false,nextTimer=null;
+const history=STAGES.map(()=>[]);
+function addr(r,c){return String.fromCharCode(64+c)+r}
+function parseAddress(s,stage){
+ const m=s.trim().toUpperCase().replace(/\s/g,"").match(/^([A-Z])(\d{1,2})(?::([A-Z])(\d{1,2}))?$/);
+ if(!m)return null;
+ const a={r:+m[2],c:m[1].charCodeAt(0)-64},b=m[3]?{r:+m[4],c:m[3].charCodeAt(0)-64}:a;
+ if([a,b].some(p=>p.r<1||p.r>stage.rows||p.c<1||p.c>stage.cols))return null;
+ return {r1:Math.min(a.r,b.r),c1:Math.min(a.c,b.c),r2:Math.max(a.r,b.r),c2:Math.max(a.c,b.c)};
+}
+function rangeCells(s){const out=[];for(let r=s.r1;r<=s.r2;r++)for(let c=s.c1;c<=s.c2;c++)out.push(addr(r,c));return out}
+function rangeLabel(s){const a=addr(s.r1,s.c1),b=addr(s.r2,s.c2);return a===b?a:a+":"+b}
+function stageTarget(stage){const target={};if(stage.free)return target;for(const [color,group] of stage.rules){for(const token of group.split(" ")){const rect=parseAddress(token,stage);if(!rect)throw new Error("Vigane vahemik "+token);for(const a of rangeCells(rect)){if(a in target)throw new Error("Korduv lahter "+a);target[a]=color}}}return target}
+STAGES.forEach(s=>s.target=stageTarget(s));
+function emptyState(){return {startedAt:Date.now(),active:0, boards:STAGES.map(()=>({cells:{},complete:false,name:""}))}}
+function score(board,stage){
+ if(stage.free){const colors=new Set(Object.values(board.cells));return {correct:Object.keys(board.cells).length,colors:colors.size,ok:Object.keys(board.cells).length>=15&&colors.size>=2&&board.name.trim().length>0}}
+ let correct=0,missing=0,wrong=0;
+ for(const [a,c] of Object.entries(stage.target)){if(board.cells[a]===c)correct++;else if(board.cells[a])wrong++;else missing++}
+ for(const a of Object.keys(board.cells))if(!stage.target[a])wrong++;
+ return {correct,missing,wrong,total:Object.keys(stage.target).length,ok:missing===0&&wrong===0}
+}
+function load(){
+ const out=emptyState();try{
+  // Kustuta varasema versiooni püsiv salvestus; uus töö on vahekaardipõhine.
+  try{localStorage.removeItem(KEY)}catch(e){}
+  const raw=JSON.parse(sessionStorage.getItem(KEY)||"null");
+  if(!raw||!Array.isArray(raw.boards)||!Number.isFinite(raw.startedAt)||raw.startedAt>Date.now()){sessionStorage.removeItem(KEY);return out;}
+  if(Date.now()-raw.startedAt>=SESSION_MS){sessionStorage.removeItem(KEY);expired=true;return out;}
+  out.startedAt=raw.startedAt;
+  let previous=true;
+  STAGES.forEach((s,i)=>{const b=raw.boards[i];if(!b||typeof b!=="object")return;
+   for(const [a,c] of Object.entries(b.cells||{})){const rect=parseAddress(a,s);if(rect&&rangeCells(rect).length===1&&rangeLabel(rect)===a&&COLOR[c])out.boards[i].cells[a]=c}
+   out.boards[i].name=typeof b.name==="string"?b.name.slice(0,80):"";
+   out.boards[i].complete=previous&&b.complete===true&&score(out.boards[i],s).ok;
+   previous=out.boards[i].complete;
+  });
+  const first=out.boards.findIndex(b=>!b.complete),max=first<0?STAGES.length-1:first;
+  out.active=Number.isInteger(raw.active)?Math.max(0,Math.min(max,raw.active)):Math.max(0,first);
+ }catch(e){storageAvailable=false}return out
+}
+let state=load();active=state.active;
+function storageStatus(){
+ $("storage-status").textContent=storageAvailable?"Ajutiselt salvestatud selles vahekaardis":"Salvestamine pole saadaval";
+}
+function clearSavedResults(){try{sessionStorage.removeItem(KEY)}catch(e){}try{localStorage.removeItem(KEY)}catch(e){}}
+function save(){
+ if(expired)return;
+ try{sessionStorage.setItem(KEY,JSON.stringify(state));storageAvailable=true}catch(e){storageAvailable=false}
+ storageStatus();
+}
+function resetState(){
+ cancelAutoAdvance();clearSavedResults();state=emptyState();active=0;anchor={r:1,c:1};selection={r1:1,c1:1,r2:1,c2:1};drag=null;history.forEach(h=>h.length=0);
+}
+function showExpired(){
+ expired=true;resetState();
+ if($("teacher-dialog").open)$("teacher-dialog").close();
+ $("teacher-pin").value="";$("teacher-error").textContent="";
+ // Eemalda ka peidetud vaates olevad vanad lahtrid ja pildid.
+ renderStage();
+ $("grid").replaceChildren();$("instructions").replaceChildren();$("tabs").hidden=true;$("path-note").hidden=true;$("lesson").hidden=true;$("expired-card").hidden=false;
+ $("timer").textContent="Aega jäänud 00:00";
+}
+function timer(){
+ if(expired)return false;
+ const remaining=state.startedAt+SESSION_MS-Date.now();
+ if(remaining<=0){showExpired();return false;}
+ const seconds=Math.ceil(remaining/1000);
+ $("timer").textContent="Aega jäänud "+String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ return true;
+}
+function restartLesson(message=""){
+ resetState();expired=false;$("tabs").hidden=false;$("path-note").hidden=false;$("lesson").hidden=false;$("expired-card").hidden=true;
+ renderStage();save();timer();
+ $("sheet-scroll").scrollTop=0;$("sheet-scroll").scrollLeft=0;
+ if(message)setFeedback(message,"good");
+}
+function create(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function setFeedback(msg="",type=""){$("feedback").textContent=msg;$("feedback").className="feedback"+(type?" "+type:"")}
+function completedCount(){return state.boards.filter(b=>b.complete).length}
+function unlocked(i){return i===0||state.boards.slice(0,i).every(b=>b.complete)}
+function renderProgress(){
+ const count=completedCount();$("progress-text").textContent=count+" / "+STAGES.length+" tehtud";$("progress-fill").style.width=(count/STAGES.length*100)+"%";$("progress-track").setAttribute("aria-valuenow",count);
+ $("tabs").replaceChildren(...STAGES.map((s,i)=>{
+  const locked=!unlocked(i),done=state.boards[i].complete;
+  const b=create("button","tab"+(active===i?" current":"")+(done?" done":"")+(locked?" locked":""));b.type="button";b.disabled=locked;
+  if(active===i)b.setAttribute("aria-current","step");
+  const status=locked?"Lukus":done?"Tehtud":active===i?"Pooleli":"Avatud";
+  b.setAttribute("aria-label",s.tab+" — "+status);
+  if(locked)b.title="Lõpeta eelmine ülesanne, et see avada.";
+  const mark=create("span","num",locked?"":done?"✓":String(i+1));mark.setAttribute("aria-hidden","true");
+  if(locked)mark.append(create("span","lock-mark"));
+  const copy=create("span","tab-copy");copy.append(create("span","tab-title",s.tab),create("span","tab-state",status));
+  b.append(mark,copy);b.addEventListener("click",()=>goTo(i));return b
+ }))
+}
+function renderPalette(){
+ const b=state.boards[active];$("palette").replaceChildren(...[...PALETTE,{id:"clear",label:"Täitevärvita",hex:"#fff"}].map(c=>{
+  const button=create("button","color-btn"+(c.id==="clear"?" no-fill":""));button.type="button";button.disabled=b.complete;button.setAttribute("aria-label",c.label+" – täida valitud lahtrid");
+  const swatch=create("span","swatch");swatch.style.setProperty("--swatch",c.hex);swatch.setAttribute("aria-hidden","true");button.append(swatch,create("span","",c.label));button.addEventListener("click",()=>fill(c.id));return button
+ }))
+}
+function renderGrid(){
+ const grid=$("grid"),s=STAGES[active];grid.replaceChildren();grid.style.setProperty("--columns",s.cols);grid.setAttribute("aria-rowcount",s.rows);grid.setAttribute("aria-colcount",s.cols);grid.setAttribute("aria-readonly",state.boards[active].complete);
+ const frag=document.createDocumentFragment(),corner=create("div","corner","");corner.setAttribute("aria-hidden","true");frag.append(corner);
+ for(let c=1;c<=s.cols;c++){const h=create("div","colhead",String.fromCharCode(64+c));h.dataset.col=c;h.setAttribute("role","columnheader");frag.append(h)}
+ for(let r=1;r<=s.rows;r++){
+  const h=create("div","rowhead",String(r));h.dataset.row=r;h.setAttribute("role","rowheader");frag.append(h);
+  for(let c=1;c<=s.cols;c++){const a=addr(r,c),cell=create("div","cell");cell.dataset.address=a;cell.dataset.r=r;cell.dataset.c=c;cell.id="cell-"+a;cell.setAttribute("role","gridcell");cell.setAttribute("aria-rowindex",r);cell.setAttribute("aria-colindex",c);frag.append(cell)}
+ }grid.append(frag);paintGrid()
+}
+function paintGrid(){
+ const b=state.boards[active],grid=$("grid");
+ grid.querySelectorAll(".cell").forEach(cell=>{
+  const {address:a,r,c}=cell.dataset;const color=COLOR[b.cells[a]];
+  cell.style.backgroundColor=color?color.hex:"#ffffff";cell.title=a+(color?" · "+color.label:" · täitevärvita");
+  cell.setAttribute("aria-label",cell.title);const sel=+r>=selection.r1&&+r<=selection.r2&&+c>=selection.c1&&+c<=selection.c2;
+  cell.classList.toggle("selected",sel);cell.setAttribute("aria-selected",String(sel));cell.classList.toggle("active",+r===selection.r1&&+c===selection.c1);
+ });
+ grid.querySelectorAll(".colhead").forEach(h=>h.classList.toggle("header-highlight",+h.dataset.col>=selection.c1&&+h.dataset.col<=selection.c2));
+ grid.querySelectorAll(".rowhead").forEach(h=>h.classList.toggle("header-highlight",+h.dataset.row>=selection.r1&&+h.dataset.row<=selection.r2));
+ grid.setAttribute("aria-activedescendant","cell-"+addr(selection.r1,selection.c1));
+ const selected=rangeLabel(selection);$("name-box").value=selected;$("selection-info").textContent="Valitud: "+selected+" ("+rangeCells(selection).length+" lahtrit)";
+ $("undo").disabled=b.complete||!history[active].length;
+}
+function setSelection(a,b=a){
+ selection={r1:Math.min(a.r,b.r),c1:Math.min(a.c,b.c),r2:Math.max(a.r,b.r),c2:Math.max(a.c,b.c)};
+ $("name-error").textContent="";paintGrid()
+}
+function renderInstructions(){
+ const s=STAGES[active],b=state.boards[active],wrap=$("instructions");wrap.replaceChildren();
+ wrap.append(create("h3","","Juhend"));
+ if(!s.free){
+  const list=create("ol","steps");["Vali lahter või lohista üle vahemiku.","Klõpsa ülal sobival täitevärvil.","Korda, kuni kõik antud lahtrid on värvitud."].forEach(t=>list.append(create("li","",t)));wrap.append(list);
+  if(active===0){
+   const box=create("div","legend");box.innerHTML="<strong>Veerg</strong> on tähistatud tähega (A, B, C). <strong>Rida</strong> on tähistatud numbriga (1, 2, 3). <strong>Lahter</strong> asub rea ja veeru ristumiskohas. <code>B3</code> on veeru B ja rea 3 lahter.<br><br><strong>Vahemik</strong> <code>A1:B2</code> sisaldab nelja lahtrit. Kogu vahemiku saab valida ka nimevälja abil.";
+   wrap.append(box)
+  }else{
+   const box=create("div","legend");box.innerHTML="Näiteks <code>B4:D4</code> tähendab lahtreid B4, C4 ja D4. Vali vahemik hiirega või kirjuta selle aadress nimeväljale.";wrap.append(box)
+  }
+  const rules=create("div","rules");for(const [color,group] of s.rules){
+   const rule=create("div","rule");rule.dataset.color=color;
+   const head=create("div","rule-head"),swatch=create("span","swatch");swatch.style.setProperty("--swatch",COLOR[color].hex);head.append(swatch,create("span","",COLOR[color].label),create("span","rule-status",""));
+   const cells=create("div","rule-cells");for(const token of group.split(" ")){const code=create("code","",token);code.dataset.range=token;cells.append(code)}rule.append(head,cells);rules.append(rule)
+  }wrap.append(rules,create("p","notice","Värvimata lahtrid peavad jääma valgeks. Kui eksid, kasuta täitevärvita nuppu või võta viimane toiming tagasi."));
+ }else{
+  wrap.append(create("p","guide","Loo äratuntav pilt vähemalt 15 värvitud lahtrist. Kasuta vähemalt kahte erinevat värvi ja anna pildile nimi."));
+  const fields=create("div","free-fields");
+  for(const [label,id] of [["Värvitud lahtrid","free-count"],["Erinevad värvid","free-colors"]]){
+   const counter=create("div","free-counter");const number=create("strong","");number.id=id;counter.append(create("span","",label),number);fields.append(counter)
+  }
+  const label=create("label","","Pildi nimi"),input=create("input");input.id="free-name";input.type="text";input.maxLength=80;input.placeholder="Kirjuta oma pildi nimi";input.value=b.name;input.disabled=b.complete;label.append(input);fields.append(label);wrap.append(fields);
+  input.addEventListener("input",()=>{if(!timer())return;b.name=input.value;save();setFeedback()})
+ }
+ updateInstructions();
+}
+function updateInstructions(){
+ const s=STAGES[active],b=state.boards[active];
+ if(s.free){const res=score(b,s);$("free-count").textContent=res.correct+" / 15";$("free-colors").textContent=res.colors+" / 2";return}
+ document.querySelectorAll(".rule").forEach(rule=>{
+  const color=rule.dataset.color;let count=0,total=0;
+  rule.querySelectorAll("code").forEach(code=>{
+   const cells=rangeCells(parseAddress(code.dataset.range,s));const met=cells.filter(a=>b.cells[a]===color).length;count+=met;total+=cells.length;code.classList.toggle("met",met===cells.length)
+  });
+  rule.querySelector(".rule-status").textContent=count+" / "+total;rule.classList.toggle("complete",count===total)
+ })
+}
+function renderStage(){
+ const s=STAGES[active],b=state.boards[active];
+ $("stage-title").textContent=s.title;$("stage-description").textContent=s.description;$("stage-level").textContent=b.complete?"Valmis":s.level;$("stage-level").classList.toggle("complete-label",b.complete);$("worksheet-tab").textContent="Tööleht "+(active+1);
+ $("name-box").disabled=false;$("select-address").disabled=false;$("name-error").textContent="";
+ renderPalette();renderGrid();renderInstructions();renderProgress();renderResult();
+ $("check").hidden=b.complete;$("next").hidden=!b.complete||active===STAGES.length-1;
+ if(b.complete)setFeedback(s.free?"Loovülesanne on tehtud!":active===0?"Väga hea! Lahtrid ja vahemikud on õigesti värvitud.":"Õige! Salapildil on "+s.solution.toLowerCase()+".","good");else setFeedback();
+ storageStatus();
+}
+function cancelAutoAdvance(){if(nextTimer!==null){clearTimeout(nextTimer);nextTimer=null}}
+function goTo(i){if(!timer()||i<0||i>=STAGES.length||!unlocked(i))return;cancelAutoAdvance();active=i;state.active=i;anchor={r:1,c:1};selection={r1:1,c1:1,r2:1,c2:1};drag=null;save();renderStage();$("sheet-scroll").scrollTop=0;$("sheet-scroll").scrollLeft=0;autoCheck()}
+function fill(color){
+ if(!timer())return;
+ const b=state.boards[active];if(b.complete)return;
+ const changes={};for(const a of rangeCells(selection)){const before=b.cells[a]||null,after=color==="clear"?null:color;if(before===after)continue;changes[a]=before;if(after)b.cells[a]=after;else delete b.cells[a]}
+ if(!Object.keys(changes).length)return;
+ history[active].push(changes);if(history[active].length>100)history[active].shift();save();paintGrid();updateInstructions();setFeedback();autoCheck()
+}
+function undo(){
+ if(!timer())return;
+ const b=state.boards[active];if(b.complete||!history[active].length)return;
+ const changes=history[active].pop();for(const [a,c] of Object.entries(changes)){if(c)b.cells[a]=c;else delete b.cells[a]}
+ save();paintGrid();updateInstructions();setFeedback("Viimane muudatus võeti tagasi.","hint");autoCheck()
+}
+function check(){
+ if(!timer())return;
+ const b=state.boards[active],s=STAGES[active];if(b.complete)return;const res=score(b,s);
+ if(!res.ok){
+  if(s.free){const todo=[];if(res.correct<15)todo.push("värvi veel vähemalt "+(15-res.correct)+" lahtrit");if(res.colors<2)todo.push("kasuta vähemalt kahte värvi");if(!b.name.trim())todo.push("lisa pildi nimi");setFeedback("Palun "+todo.join(", ")+".","hint")}
+  else setFeedback("Õigesti värvitud: "+res.correct+" / "+res.total+". "+(res.missing?"Täida veel "+res.missing+" lahtrit. ":"")+(res.wrong?"Paranda "+res.wrong+" vale või üleliigselt värvitud lahtrit. ":"")+"Proovi uuesti.",res.wrong?"bad":"hint");return
+ }
+ completeStage()
+}
+function autoCheck(){
+ const s=STAGES[active],b=state.boards[active];
+ // Loovülesande lõpetab õpilane ise, et saaks pilti täiendada ja nime lõpuni kirjutada.
+ if(!s.free&&!b.complete&&score(b,s).ok)completeStage()
+}
+function completeStage(){
+ if(!timer())return;
+ const from=active,s=STAGES[from],b=state.boards[from];
+ if(b.complete||!score(b,s).ok)return;
+ cancelAutoAdvance();
+ b.complete=true;
+ const hasNext=from<STAGES.length-1;
+ // Salvesta kohe järgmine etapp, kuid lase õpilasel valmis pilti korraks näha.
+ if(hasNext)state.active=from+1;
+ save();renderStage();
+ if(!hasNext){$("result").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const success=from===0?"Väga hea! Lahtrid ja vahemikud on õigesti värvitud.":"Õige! Salapildil on "+s.solution.toLowerCase()+".";
+ setFeedback(success+" Järgmine ülesanne avaneb kohe…","good");
+ nextTimer=setTimeout(()=>{
+  nextTimer=null;
+  if(timer()&&active===from&&state.boards[from].complete&&unlocked(from+1)){
+   goTo(from+1);
+   if(!state.boards[active].complete){setFeedback("Eelmine ülesanne tehtud. Jätka järgmisega!","good");$("lesson").scrollIntoView({behavior:"smooth",block:"start"})}
+  }
+ },2500);
+}
+function renderResult(){
+ const show=completedCount()===STAGES.length;$("result").classList.toggle("shown",show);
+ if(!show){$("gallery").replaceChildren();return;}
+ $("gallery").replaceChildren(...STAGES.map((s,i)=>{
+  const b=state.boards[i],card=create("div","mini-card"),mini=create("div","mini-grid");mini.style.gridTemplateColumns="repeat("+s.cols+",1fr)";
+  for(let r=1;r<=s.rows;r++)for(let c=1;c<=s.cols;c++){const x=create("div","mini-cell");x.style.backgroundColor=COLOR[b.cells[addr(r,c)]]?.hex||"#fff";mini.append(x)}
+  card.append(mini,create("h3","",s.free?b.name:s.solution));return card
+ }))
+}
+$("name-form").addEventListener("submit",event=>{
+ event.preventDefault();if(!timer())return;const s=STAGES[active],rect=parseAddress($("name-box").value,s);if(!rect){$("name-error").textContent="Sisesta lahter A1–"+addr(s.rows,s.cols)+" või vahemik, näiteks B2:D4.";return;}
+ anchor={r:rect.r1,c:rect.c1};setSelection(anchor,{r:rect.r2,c:rect.c2});$("grid").focus({preventScroll:true});$("cell-"+addr(rect.r1,rect.c1)).scrollIntoView({block:"nearest",inline:"nearest"})
+});
+function gridPoint(target){const cell=target?.closest?.(".cell");return cell?{r:+cell.dataset.r,c:+cell.dataset.c}:null}
+$("grid").addEventListener("pointerdown",event=>{
+ if(!timer()||(event.button!==0&&event.pointerType==="mouse"))return;const p=gridPoint(event.target);if(!p)return;
+ if(event.pointerType==="mouse"){event.preventDefault();$("grid").focus({preventScroll:true})}
+ if(!event.shiftKey)anchor=p;setSelection(anchor,p);drag={id:event.pointerId,type:event.pointerType};
+ if(event.pointerType==="mouse")try{$("grid").setPointerCapture(event.pointerId)}catch(e){}
+});
+$("grid").addEventListener("pointermove",event=>{if(!drag||drag.id!==event.pointerId||drag.type==="touch")return;const p=gridPoint(document.elementFromPoint(event.clientX,event.clientY));if(p)setSelection(anchor,p)});
+function endDrag(event){if(drag?.id===event.pointerId)drag=null}
+$("grid").addEventListener("pointerup",endDrag);$("grid").addEventListener("pointercancel",endDrag);$("grid").addEventListener("lostpointercapture",endDrag);
+$("grid").addEventListener("keydown",event=>{
+ const moves={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};if(!moves[event.key])return;
+ event.preventDefault();if(!timer())return;const s=STAGES[active],d=moves[event.key];
+ const r=event.shiftKey?(anchor.r===selection.r1?selection.r2:selection.r1):selection.r1,c=event.shiftKey?(anchor.c===selection.c1?selection.c2:selection.c1):selection.c1;
+ const p={r:Math.max(1,Math.min(s.rows,r+d[0])),c:Math.max(1,Math.min(s.cols,c+d[1]))};if(!event.shiftKey)anchor=p;setSelection(anchor,p);$("cell-"+addr(p.r,p.c)).scrollIntoView({block:"nearest",inline:"nearest"})
+});
+$("undo").addEventListener("click",undo);$("check").addEventListener("click",check);
+$("next").addEventListener("click",()=>{goTo(active+1);$("lesson").scrollIntoView({behavior:"smooth",block:"start"})});
+$("teacher-open").addEventListener("click",()=>{cancelAutoAdvance();$("teacher-pin").value="";$("teacher-error").textContent="";$("teacher-dialog").showModal();$("teacher-pin").focus()});
+$("teacher-cancel").addEventListener("click",()=>$("teacher-dialog").close());
+$("teacher-form").addEventListener("submit",e=>{e.preventDefault();if($("teacher-pin").value.trim()!==TEACHER_PIN){$("teacher-error").textContent="Vale kood.";return}
+ if(!window.confirm("Kas kustutada selle vahekaardi kõik tunnitöö tulemused?"))return;
+ $("teacher-dialog").close();$("teacher-pin").value="";restartLesson("Tulemused kustutatud.")
+});
+$("restart").addEventListener("click",()=>restartLesson());
+if(expired)showExpired();else{renderStage();save();timer();autoCheck();}
+setInterval(timer,1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)timer()});
+window.addEventListener("focus",timer);
+window.addEventListener("pageshow",timer);
+</script>
+</body>
+</html>
