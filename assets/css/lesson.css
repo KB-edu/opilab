@@ -310,3 +310,19 @@ body.opilab-lesson .opilab-language-control label { color: var(--lesson-muted); 
   body.opilab-lesson :is(.header,.topbar-inner) { flex-wrap: wrap; gap: 8px; }
   body.opilab-lesson :is(.progress-card,.progress) { padding: 12px 14px; margin: 13px 0; border-radius: 16px; }
 }
+
+/* Shared teacher tools. */
+body.opilab-lesson .teacher-btn{border:1px solid #dce5f1;background:white;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+body.opilab-lesson .teacher-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 15px;padding:12px 15px;border:1px solid #b9ddcd;background:#edf9f2;border-radius:13px;color:#22674f;font-size:13px;font-weight:650}
+body.opilab-lesson .teacher-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.opilab-lesson .teacher-banner button{padding:7px 12px;min-height:37px;border:1px solid #b5d7c6;border-radius:10px;background:white;color:#22674f;font-weight:700;cursor:pointer}
+body.opilab-lesson #teacher-dialog{color:var(--lesson-ink);padding:22px;border:1px solid #fff;border-radius:20px;background:#fff;box-shadow:0 20px 70px #1a36564d;width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
+body.opilab-lesson #teacher-dialog::backdrop{background:#172e5077;backdrop-filter:blur(4px)}
+body.opilab-lesson #teacher-dialog h2{margin:0 0 12px;font-size:22px}
+body.opilab-lesson #teacher-dialog label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}
+body.opilab-lesson #teacher-dialog input{width:100%;border:1px solid #c9d9ec;border-radius:10px;padding:10px;color:var(--lesson-ink);background:#f8fbff;font-size:16px}
+body.opilab-lesson #teacher-dialog .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+body.opilab-lesson #teacher-dialog button{padding:10px 14px;min-height:42px}
+body.opilab-lesson #teacher-message{color:#a42e48;font-weight:650;font-size:13px}
+body.opilab-lesson :is(#teacher-dialog,.teacher-banner) button.danger{background:#a63d47!important;color:#fff!important;border:1px solid #a63d47;border-radius:10px;font-weight:700}
+body.opilab-lesson .teacher-host{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
