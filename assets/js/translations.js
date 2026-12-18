@@ -10,13 +10,23 @@ const NOTE="opilab-translation";
 const ignore=".opilab-translation,.opilab-language-control,[data-i18n-ignore]";
 const SEL=[
  "h1","h2","h3:not(.question-title)","h4","p","summary",
- ".question-title > span:not(.q-num)","label:not(.choice)",".choice > span",
- "button:not(.step):not(.hot-dot):not(.order-arrow):not(.range-nudge)",
+ ".question-title > span:not(.q-num)","label:not(.choice):not(.radio-option)",".choice > span",
+ "button:not(.step):not(.hot-dot):not(.order-arrow):not(.range-nudge):not(.section-head):not(.tab):not(.color-btn):not(.achievement-button):not(.emoji-choice):not(.cell)",
  ".step-title",".step-meta",".term > b",".hot-info > strong",".order-text",
  ".mechanic-label",".mechanic-count",".range-value",".word-count",
  ".hero-kicker",".crumb","#progress-text","#timer",".time-badge",
  ".teacher-banner > span",".footer",".callout",".chart-key > div > span:last-child",
- ".statbar > span:first-child",".bars > b",".metric > span",".report-answer > b",".feedback"
+ ".statbar > span:first-child",".bars > b",".metric > span",".report-answer > b",".feedback",
+ ".eyebrow",".back","footer",".storage-info",".side-stat > span",".side-list li > span:last-child",
+ ".report-stat > span",".achievement-name",".achievement-count",".achievement-info",".head-text > strong",".head-text > small",
+ ".radio-option > span",".emoji-choice > span:not(.emoji)","figcaption","th","td",".field small",
+ ".ref-item > small",".ref-item > strong",".stat > small",".saved-banner",".teacher-note > strong",".teacher-note",
+ ".field-label",".balance-hint",".bank-label",".balance-status",".balance-message",".chart-y",".chart-x",".xlabels > span",
+ ".match-head > span",".book-title",".question-legend > span",".check-summary","#progress-label",
+ ".tab-title",".tab-state",".stage-label",".sheet-title > span:not(.sheet-logo)",".tool-label",".color-btn > span:not(.swatch)",
+ ".selection-info",".name-error",".worksheet-tab",".saved",".legend",".path-note",".steps > li",
+ ".rule-head > span:not(.swatch):not(.rule-status)",".free-counter > span",".bottom-note",".progress-row > span",
+ "#question-counter",".given > span"
 ].join(",");
 const STYLE=`
 .opilab-language-control{display:flex;align-items:center;gap:6px;flex:none;color:#37596c;white-space:nowrap;font-size:12px;font-weight:700}
@@ -24,6 +34,14 @@ const STYLE=`
 .opilab-language-control label{font-size:12px;color:#607584}
 .opilab-translation{display:block;color:#64727d!important;font-size:.84em!important;font-style:italic!important;font-weight:400!important;letter-spacing:normal!important;text-transform:none!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:3px 0 0!important;min-width:0;text-shadow:none!important}
 .opilab-translation:empty{display:none!important}
+.color-btn>span:not(.swatch),.radio-option>span,.emoji-choice>span:not(.emoji),.head-text,.tab-copy{min-width:0}
+.sheet-title:has(.opilab-translation){flex-wrap:wrap}
+.pair-button:has(>.opilab-translation){flex-wrap:wrap}
+.pair-button>.opilab-translation{flex-basis:100%}
+.achievement-name .opilab-translation{font-size:.76em!important}
+.teacher-banner>span{min-width:0;flex:1}
+.xlabels>span>.opilab-translation{font-size:10px!important}
+
 .hero .opilab-translation{color:#d9e7ea!important}.hero h1 .opilab-translation{font-size:.46em!important;font-weight:500!important}
 .teacher-btn .opilab-translation{font-size:10px!important}.step-title .opilab-translation{font-size:11px!important}.step-meta .opilab-translation{font-size:10px!important}
 .pair-tile:has(>.opilab-translation){flex-wrap:wrap}.pair-tile>.opilab-translation,.section-title>.opilab-translation{flex-basis:100%;margin-top:0!important;order:3}
@@ -42,7 +60,7 @@ function source(el){
  for(const n of el.childNodes||[]){
   if(n.nodeType===3){out+=n.nodeValue||"";continue}
   if(n.nodeType!==1)continue;
-  if(n.matches(ignore+",.q-num,.pair-marker,.step-no,select,input,textarea,img,canvas,svg"))continue;
+  if(n.matches(ignore+",.q-num,.qnum,.pair-marker,.pair-badge,.step-no,.section-number,.emoji,.achievement-medal,.swatch,select,input,textarea,img,canvas,svg"))continue;
   if(n.tagName==="BR"){out+=" ";continue}
   out+=source(n)
  }
@@ -58,6 +76,30 @@ function mount(options={}){
   const exact=pick(dictionary[k]||lower.get(k.toLocaleLowerCase("et")));if(exact)return exact;
   const L=(en,uk,ru,vi)=>pick([en,uk,ru,vi]);
   let m;
+  // Numeric and composed UI strings. Translate only known interface text.
+  if((m=k.match(/^(\d+) \/ (\d+) (osa läbitud|tehtud|märki kogutud)$/))) {
+   const units={"osa läbitud":["sections completed","розділів пройдено","частей пройдено","phần đã hoàn thành"],tehtud:["completed","виконано","выполнено","đã hoàn thành"],"märki kogutud":["badges earned","значків отримано","значков получено","huy hiệu đạt được"]};
+   return m[1]+" / "+m[2]+" "+pick(units[m[3]]);
+  }
+  if((m=k.match(/^(\d+) min · (.+)$/))){const t=translate(m[2]);if(t)return L(m[1]+" min",m[1]+" хв",m[1]+" мин",m[1]+" phút")+" · "+t}
+  if((m=k.match(/^(\d+)\. (.+)$/))){const t=translate(m[2]);if(t)return m[1]+". "+t}
+  if((m=k.match(/^Õpilaste arv: (\d+) raamatut$/)))return L("Number of pupils: "+m[1]+" books","Кількість учнів: "+m[1]+" книжок","Количество учеников: "+m[1]+" книг","Số học sinh: "+m[1]+" cuốn sách");
+  if((m=k.match(/^(Küsimus|Arvutus|Tööleht|Ülesanne) (\d+)(.*)$/))){const t=translate(m[1]);if(t)return t+" "+m[2]+m[3]}
+  if((m=k.match(/^Kontrollimata · (\d+) min$/)))return translate("Kontrollimata ·")+" "+L(m[1]+" min",m[1]+" хв",m[1]+" мин",m[1]+" phút");
+  if((m=k.match(/^Kõik õige · (\d+)\. kontroll$/)))return L("All correct · check "+m[1],"Усе правильно · перевірка "+m[1],"Всё верно · проверка "+m[1],"Tất cả đúng · lần kiểm tra "+m[1]);
+  if((m=k.match(/^(\d+) viga · paranda vastused$/)))return L(m[1]+" errors · correct the answers",m[1]+" помилок · виправ відповіді",m[1]+" ошибок · исправь ответы",m[1]+" lỗi · sửa đáp án");
+  if((m=k.match(/^(\d+\s*\/\s*\d+) (õiged\. .+)$/))){const t=translate(m[2]);if(t)return m[1]+" "+t}
+  if((m=k.match(/^Kontroll nr (\d+): (\d+\/\d+) õiget vastust\. (.+)$/))){let t=translate(m[3]);const d=m[3].match(/^(\d+) viga\. (.+)$/);if(!t&&d){t=d[1]+" "+translate("viga. "+d[2])}return L("Check no. ","Перевірка № ","Проверка № ","Kiểm tra số ")+m[1]+": "+m[2]+" "+L("correct answers.","правильних відповідей.","верных ответов.","câu đúng.")+(t?" "+t:"")}
+  if((m=k.match(/^(Saavutatud:|Lukus:) (.+)$/))){const t=translate(m[2]);if(t)return translate(m[1])+" "+t}
+  if((m=k.match(/^Parandamata vastused \((\d+)\)$/)))return translate("Parandamata vastused (")+m[1]+")";
+  if((m=k.match(/^Valitud: ([A-Z]+\d+(?::[A-Z]+\d+)?)(?: \((\d+) lahtrit\))?$/)))return L("Selected: ","Вибрано: ","Выбрано: ","Đã chọn: ")+m[1]+(m[2]?" ("+m[2]+" "+L("cells","клітинок","ячеек","ô")+")":"");
+  if((m=k.match(/^Sisesta lahter A1–([A-Z]+\d+) või vahemik, näiteks B2:D4\.$/)))return translate("Sisesta lahter A1–")+m[1]+" "+translate("või vahemik, näiteks B2:D4.");
+  if((m=k.match(/^Õige! Salapildil on (.+)\.(?: (Järgmine ülesanne avaneb kohe…))?$/))){const t=translate(m[1]);return translate("Õige! Salapildil on")+(t?" "+t+".":" "+m[1]+".")+(m[2]?" "+translate(m[2]):"")}
+  if(k==="Väga hea! Lahtrid ja vahemikud on õigesti värvitud. Järgmine ülesanne avaneb kohe…")return translate("Väga hea! Lahtrid ja vahemikud on õigesti värvitud.")+" "+translate("Järgmine ülesanne avaneb kohe…");
+  if((m=k.match(/^Õigesti värvitud: (\d+ \/ \d+)\. (.*)Proovi uuesti\.$/))){let t=translate("Õigesti värvitud:")+" "+m[1]+". ";const missing=m[2].match(/Täida veel (\d+) lahtrit\./),wrong=m[2].match(/Paranda (\d+) vale või üleliigselt värvitud lahtrit\./);if(missing)t+=L("Fill another "+missing[1]+" cells. ","Заповни ще "+missing[1]+" клітинок. ","Заполни ещё "+missing[1]+" ячеек. ","Tô thêm "+missing[1]+" ô. ");if(wrong)t+=L("Correct "+wrong[1]+" incorrectly or extra coloured cells. ","Виправ "+wrong[1]+" неправильних або зайвих клітинок. ","Исправь "+wrong[1]+" неверных или лишних ячеек. ","Sửa "+wrong[1]+" ô tô sai hoặc thừa. ");return t+translate("Proovi uuesti.")}
+  if((m=k.match(/^Palun (.+)\.$/))){const parts=m[1].split(", "),out=parts.map(x=>{const n=x.match(/^värvi veel vähemalt (\d+) lahtrit$/);return n?L("colour at least "+n[1]+" more cells","зафарбуй ще щонайменше "+n[1]+" клітинок","закрась ещё не менее "+n[1]+" ячеек","tô thêm ít nhất "+n[1]+" ô"):translate(x)});if(out.every(Boolean))return translate("Palun")+" "+out.join(", ")+"."}
+  if((m=k.match(/^(Antud:|Leida:) (.+)$/)))return translate(m[1])+" "+m[2];
+  if((m=k.match(/^((?:🔥|🤔|😵‍💫) )(.+)$/u))){const t=translate(m[2]);if(t)return m[1]+t}
   if((m=k.match(/^(\d+) \/ (\d+) osa tehtud$/)))return L(`${m[1]} / ${m[2]} sections completed`,`${m[1]} / ${m[2]} розділів виконано`,`${m[1]} / ${m[2]} разделов выполнено`,`Đã hoàn thành ${m[1]} / ${m[2]} phần`);
   if((m=k.match(/^Aega jäänud (\d+:\d+)$/)))return L(`Time remaining ${m[1]}`,`Залишилося ${m[1]}`,`Осталось ${m[1]}`,`Còn lại ${m[1]}`);
   if((m=k.match(/^(\d+) min · (Tehtud|Lukus|Avatud)$/)))return L(`${m[1]} min`,`${m[1]} хв`,`${m[1]} мин`,`${m[1]} phút`)+" · "+translate(m[2]);
@@ -84,13 +126,14 @@ function mount(options={}){
  function directNote(el){return Array.from(el.children||[]).find(n=>n.classList.contains(NOTE)&&!n.classList.contains("opilab-select-translation"))}
  function setNote(el,value){
   let n=directNote(el);
+  if(value===source(el))value="";
   if(!value){if(n)n.remove();return}
   if(!n){n=document.createElement("span");n.className=NOTE;el.append(n)}
   if(n.lang!==lang)n.lang=lang;
   if(n.textContent!==value)n.textContent=value
  }
  function optionLabel(opt){
-  if(!opt.hasAttribute("data-opilab-original"))opt.setAttribute("data-opilab-original",opt.textContent||"");
+  if(!opt.hasAttribute("data-opilab-original")){const value=opt.value;opt.setAttribute("data-opilab-original",opt.textContent||"");if(!opt.hasAttribute("value"))opt.value=value;}
   return opt.getAttribute("data-opilab-original")
  }
  function decorateSelect(sel){
@@ -104,7 +147,7 @@ function mount(options={}){
   let n=sel.nextElementSibling;
   if(!n?.classList.contains("opilab-select-translation"))n=null;
   const current=sel.selectedOptions?.[0],value=current?translate(optionLabel(current)):"";
-  if(!value||inCloze||sel.value==="-1"){if(n)n.remove();return}
+  if(!value||inCloze||sel.value==="-1"||sel.value===""){if(n)n.remove();return}
   if(!n){n=document.createElement("span");n.className=NOTE+" opilab-select-translation";sel.after(n)}
   if(n.lang!==lang)n.lang=lang;if(n.textContent!==value)n.textContent=value
  }
