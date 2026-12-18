@@ -1,1 +1,312 @@
-lesson.css
+/* ÕpiLab — common visual identity for all lesson pages.
+   Load after theme.css, components.css and any lesson-specific styles.
+   Keep the task layouts, feedback and interactive mechanics in their own CSS. */
+
+:root {
+  --lesson-hero-start: #2351ac;
+  --lesson-hero-mid: #4389d1;
+  --lesson-hero-end: #65b9ce;
+  --lesson-hero-gradient: linear-gradient(115deg, var(--lesson-hero-start), var(--lesson-hero-mid) 72%, var(--lesson-hero-end));
+  --lesson-primary-gradient: linear-gradient(135deg, #367bdc, #2258b5);
+  --lesson-primary-hover: linear-gradient(135deg, #2d6ac7, #194a9d);
+  --lesson-progress-gradient: linear-gradient(90deg, #397bd8, #12a996);
+  --lesson-ink: #172e50;
+  --lesson-muted: #52657e;
+  --lesson-accent: #285fcb;
+  --lesson-accent-dark: #173d79;
+  --lesson-border: #dce5f1;
+  --lesson-accent-light: #e6efff;
+  --lesson-card: rgba(255,255,255,.91);
+  --lesson-card-radius: 20px;
+  --lesson-banner-radius: 25px;
+  --lesson-card-shadow: 0 12px 30px #254c7e15, inset 0 1px 0 #fff;
+  --lesson-page-background:
+    radial-gradient(circle at 10% 15%, rgba(176,222,255,.95) 0, rgba(176,222,255,.35) 18%, transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(196,214,255,.9) 0, rgba(196,214,255,.28) 20%, transparent 44%),
+    radial-gradient(circle at 78% 78%, rgba(255,226,189,.75) 0, rgba(255,226,189,.24) 16%, transparent 40%),
+    linear-gradient(135deg,#edf4ff 0%,#dee9ff 26%,#f3efff 58%,#eef9ff 100%);
+}
+
+/* Brand, typography and page background. */
+body.opilab-lesson {
+  --ink: var(--lesson-ink);
+  --text: var(--lesson-ink);
+  --muted: var(--lesson-muted);
+  --blue: var(--lesson-accent);
+  --blue-dark: var(--lesson-accent-dark);
+  --line: var(--lesson-border);
+  --paper: #fff;
+  --shadow: var(--lesson-card-shadow);
+  min-height: 100vh;
+  color: var(--lesson-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
+  background: var(--lesson-page-background);
+  background-attachment: fixed;
+}
+
+body.opilab-lesson > header {
+  background: rgba(255,255,255,.72);
+  border-bottom: 1px solid rgba(255,255,255,.9);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  box-shadow: 0 12px 28px rgba(72,97,151,.08);
+}
+
+body.opilab-lesson :is(.header,.topbar-inner) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body.opilab-lesson .brand {
+  color: var(--lesson-ink);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  text-decoration: none;
+  flex: none;
+}
+body.opilab-lesson .brand span { color: #3266cc; }
+body.opilab-lesson .crumb { color: var(--lesson-muted); min-width: 0; }
+body.opilab-lesson :is(.teacher-btn,.teacher,.teacher-tools > summary,.back) {
+  color: var(--lesson-accent-dark);
+  background: #ffffffc9;
+  border: 1px solid #dce5f1;
+  border-radius: 999px;
+  box-shadow: 0 2px 7px #284d7e0b;
+}
+body.opilab-lesson :is(.teacher-btn,.teacher,.teacher-tools > summary,.back):hover {
+  background: #eaf3ff;
+}
+body.opilab-lesson .teacher-btn.teacher-active {
+  background: #dff4e9;
+  border-color: #78bca1;
+  color: #206c55;
+}
+body.opilab-lesson :is(button,input,select,textarea,a,summary):focus-visible {
+  outline: 3px solid #6095e6;
+  outline-offset: 3px;
+}
+
+/* Same banner in every subject, with individual artwork. */
+body.opilab-lesson .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 136px;
+  padding: 24px 28px;
+  background: var(--lesson-hero-gradient);
+  color: #fff;
+  border: 1px solid #ffffffa6;
+  border-radius: var(--lesson-banner-radius);
+  box-shadow: 0 12px 30px #245aa524, inset 0 1px 0 #ffffff66;
+}
+body.opilab-lesson .hero::before,
+body.opilab-lesson .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+body.opilab-lesson .hero::before {
+  width: 330px; height: 330px;
+  right: -60px; top: -155px;
+  background: linear-gradient(135deg,#ffffff33,#9ae6f650);
+  border: 1px solid #ffffff55;
+}
+body.opilab-lesson .hero::after {
+  width: 230px; height: 230px;
+  right: 110px; bottom: -170px;
+  box-shadow: 0 0 0 32px #ffffff13, 0 0 0 64px #ffffff0b;
+}
+body.opilab-lesson .hero > :first-child { min-width: 0; }
+body.opilab-lesson .hero-copy { padding: 0; background: none; flex: 1; }
+body.opilab-lesson .hero :is(.eyebrow,.hero-kicker) {
+  color: #e1efff;
+  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+body.opilab-lesson .hero h1 {
+  font-size: clamp(26px,3.8vw,40px);
+  line-height: 1.13;
+  letter-spacing: -.8px;
+  color: #fff;
+  margin: 7px 0 8px;
+}
+body.opilab-lesson .hero p {
+  color: #f4f9ff;
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.5;
+}
+body.opilab-lesson .hero-image {
+  position: relative;
+  flex: 0 1 32%;
+  width: 32%;
+  max-width: 340px;
+  height: clamp(120px,15vw,164px);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #ffffffa0;
+  border-radius: 16px;
+  background: #ffffff24;
+  box-shadow: 0 5px 16px #113e7730;
+}
+body.opilab-lesson .hero-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+body.opilab-lesson .hero-image::after { display: none; }
+
+/* Shared progress indicators (including HTML progress in 6th grade). */
+body.opilab-lesson :is(.progress-card,.progress) {
+  margin: 17px 0;
+  padding: 14px 18px;
+  display: grid;
+  gap: 7px;
+  background: var(--lesson-card);
+  border: 1px solid #fff;
+  border-radius: var(--lesson-card-radius);
+  box-shadow: var(--lesson-card-shadow);
+  min-width: 0;
+}
+body.opilab-lesson :is(.progress-label,.progress-row) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #284972;
+  margin: 0;
+}
+body.opilab-lesson :is(#timer,.progress-timer) {
+  color: var(--lesson-muted);
+  font-variant-numeric: tabular-nums;
+}
+body.opilab-lesson :is(.progress-track,.progress-card progress) {
+  height: 9px;
+  border-radius: 999px;
+  background: #e6edf8;
+  overflow: hidden;
+}
+body.opilab-lesson .progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lesson-progress-gradient);
+}
+body.opilab-lesson .progress-card progress {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  border: 0;
+  accent-color: var(--lesson-accent);
+}
+body.opilab-lesson .progress-card progress::-webkit-progress-bar { background: #e6edf8; border-radius: 999px; }
+body.opilab-lesson .progress-card progress::-webkit-progress-value { background: var(--lesson-progress-gradient); border-radius: 999px; }
+body.opilab-lesson .progress-card progress::-moz-progress-bar { background: var(--lesson-progress-gradient); border-radius: 999px; }
+
+/* Common surfaces. Keep the existing per-lesson grids and padding. */
+body.opilab-lesson :is(.panel,.section-panel,.lesson-card,.side,.side-card,.reference,.summary-card) {
+  color: var(--lesson-ink);
+  background: var(--lesson-card);
+  border: 1px solid #fff;
+  border-radius: var(--lesson-card-radius);
+  box-shadow: var(--lesson-card-shadow);
+}
+body.opilab-lesson :is(.side,.side-card,.reference) {
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+body.opilab-lesson :is(.question,.task) {
+  border-radius: 15px;
+}
+body.opilab-lesson :is(.q-num,.section-num,.section-number,.tab .num,.step-no,.time-badge,.stage-label) {
+  background: var(--lesson-accent-light);
+  color: var(--lesson-accent-dark);
+}
+body.opilab-lesson :is(.step.active,.tab.current) {
+  background: #f2f7ff;
+  border-color: #78a5e8;
+  box-shadow: inset 0 0 0 1px #78a5e8;
+}
+body.opilab-lesson :is(.step.active .step-no,.tab.current .num) {
+  background: var(--lesson-accent);
+  color: #fff;
+}
+body.opilab-lesson :is(.step.done .step-no,.tab.done .num,.section-head.passed .section-number,.stage-label.complete-label) {
+  color: #117450;
+  background: #e1f4eb;
+}
+body.opilab-lesson :is(.step:disabled .step-no,.tab.locked .num,.section-head:disabled .section-number) {
+  background: #e5eaf2;
+  color: #718295;
+}
+body.opilab-lesson .choice:has(input:checked) {
+  background: #e6efff;
+  border-color: #78a5e8;
+  box-shadow: inset 0 0 0 1px #78a5e8;
+}
+body.opilab-lesson .choice input { accent-color: var(--lesson-accent); }
+
+/* Buttons: shared primary/secondary appearance, untouched danger semantics. */
+body.opilab-lesson :is(button.primary,.btn.primary) {
+  color: #fff;
+  background: var(--lesson-primary-gradient);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #2861c52b, inset 0 1px 0 #ffffff45;
+  font-weight: 700;
+}
+body.opilab-lesson :is(button.primary,.btn.primary):hover:not(:disabled) {
+  background: var(--lesson-primary-hover);
+}
+body.opilab-lesson :is(button.secondary,.btn.next) {
+  background: linear-gradient(145deg,#f6faff,#e6efff);
+  border: 1px solid #c9dcf9;
+  border-radius: 12px;
+  color: var(--lesson-accent-dark);
+  font-weight: 650;
+}
+
+body.opilab-lesson .opilab-language-control select {
+  color: var(--lesson-accent-dark);
+  border-color: #c9dcf9;
+  border-radius: 10px;
+}
+body.opilab-lesson .opilab-language-control label { color: var(--lesson-muted); }
+
+/* Responsive shared banner, without changing each task's responsive layout. */
+@media (max-width: 760px) {
+  body.opilab-lesson .hero {
+    padding: 19px 16px;
+    min-height: 0;
+    border-radius: 18px;
+    gap: 12px;
+  }
+  body.opilab-lesson .hero h1 { font-size: clamp(25px,6vw,32px); }
+  body.opilab-lesson .hero p { font-size: 14px; }
+  body.opilab-lesson .hero:has(.hero-image) { flex-direction: column; align-items: stretch; }
+  body.opilab-lesson .hero-image {
+    width: 100%;
+    flex: none;
+    max-width: none;
+    height: clamp(105px,26vw,152px);
+    border-radius: 12px;
+  }
+  body.opilab-lesson :is(.header,.topbar-inner) { flex-wrap: wrap; gap: 8px; }
+  body.opilab-lesson :is(.progress-card,.progress) { padding: 12px 14px; margin: 13px 0; border-radius: 16px; }
+}
