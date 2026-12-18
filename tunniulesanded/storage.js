@@ -1,6 +1,6 @@
 const LessonStorage = (() => {
     const PREFIX = "opilab_lesson_";
-    const TTL = 60 * 60 * 1000;
+    const TTL = 90 * 60 * 1000;
 
     function clear(taskId) {
         sessionStorage.removeItem(PREFIX + taskId);
@@ -26,6 +26,7 @@ const LessonStorage = (() => {
 
             return saved;
         } catch {
+            try { clear(taskId); } catch {}
             return null;
         }
     }
@@ -57,7 +58,23 @@ const LessonStorage = (() => {
         return saved ? saved.data : null;
     }
 
+    const DIRECT_KEYS = [
+        "opilab-inimeseopetus-8-religioon-01-v2",
+        "opilab-inimeseopetus-8-religioon-01-v1",
+        "opilab-informaatika-7-excel-salapildid-v1"
+    ];
     function cleanup() {
+        for (const key of DIRECT_KEYS) {
+            try {
+                const raw = sessionStorage.getItem(key);
+                if (raw !== null) {
+                    const data = JSON.parse(raw);
+                    if (!Number.isFinite(data?.startedAt) || Date.now() >= data.startedAt + TTL || data.startedAt > Date.now()) sessionStorage.removeItem(key);
+                }
+                // Remove old persistent result copies only, not the language preference.
+                localStorage.removeItem(key);
+            } catch {}
+        }
         for (
             let i = sessionStorage.length - 1;
             i >= 0;
@@ -73,6 +90,11 @@ const LessonStorage = (() => {
 
     cleanup();
     setInterval(cleanup, 1000);
+    if (typeof window !== "undefined") {
+        window.addEventListener("focus", cleanup);
+        window.addEventListener("pageshow", cleanup);
+    }
+    if (typeof document !== "undefined") document.addEventListener("visibilitychange", cleanup);
 
     return {
         save,
