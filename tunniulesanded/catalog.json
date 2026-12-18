@@ -26,4 +26,14 @@
     "createdAt": "2026-12-17",
     "url": "tunniulesanded/informaatika/7-klass/excel/01-ulesanne.html"
   }
+
+  {
+    "id": "8-religioon-01",
+    "subject": "inimeseopetus",
+    "grade": 8,
+    "title": "Religioon ja ühiskond – I",
+    "description": "Religioonid maailmas ja Eestis, usuvabadus ning religiooni roll ühiskonnas.",
+    "createdAt": "2026-12-18",
+    "url": "tunniulesanded/inimeseopetus/8-klass/religioon/01-ulesanne.html"
+  }
 ]
