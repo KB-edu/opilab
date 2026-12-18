@@ -2,7 +2,8 @@
 
 const subjects = [
   { id: "matemaatika", name: "Matemaatika", grades: [5, 6, 8] },
-  { id: "informaatika", name: "Informaatika", grades: [7] }
+  { id: "informaatika", name: "Informaatika", grades: [7] },
+  { id: "inimeseopetus", name: "Inimeseõpetus", grades: [8] }
 ];
 
 const folders = {
